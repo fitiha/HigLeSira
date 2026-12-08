@@ -42,6 +42,9 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# local LLM cache
+data/cache/
+
 # vercel
 .vercel
 
