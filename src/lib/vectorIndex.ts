@@ -61,8 +61,11 @@ export class VectorIndex {
     }));
   }
 
-  async search(query: string): Promise<VectorRankedResult[]> {
-    const queryVec = await embedQuery(query);
+  async search(
+    query: string,
+    bypassCache = false
+  ): Promise<VectorRankedResult[]> {
+    const queryVec = await embedQuery(query, bypassCache);
     return this.searchByVector(queryVec);
   }
 }

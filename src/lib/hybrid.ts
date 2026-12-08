@@ -44,10 +44,11 @@ export async function hybridSearch(
   bm25Index: BM25Index,
   vectorIndex: VectorIndex,
   topK = 5,
-  rrfK = 60
+  rrfK = 60,
+  bypassCache = false
 ): Promise<SearchComparison> {
   const bm25Ranked = bm25Index.search(query);
-  const vectorRanked = await vectorIndex.search(query);
+  const vectorRanked = await vectorIndex.search(query, bypassCache);
 
   const bm25ById = new Map(bm25Ranked.map((r) => [r.chunk.chunk_id, r]));
   const vectorById = new Map(vectorRanked.map((r) => [r.chunk.chunk_id, r]));

@@ -35,11 +35,15 @@ export function l2Normalize(vec: number[]): number[] {
   return vec.map((v) => v / norm);
 }
 
-export async function embedQuery(query: string): Promise<number[]> {
+export async function embedQuery(
+  query: string,
+  bypassCache = false
+): Promise<number[]> {
   const raw = await embedText(query, {
     model: EMBEDDING_MODEL,
     taskType: "RETRIEVAL_QUERY",
     outputDimensionality: EMBEDDING_DIMENSION,
+    bypassCache,
   });
   return l2Normalize(raw);
 }

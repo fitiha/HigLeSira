@@ -24,6 +24,15 @@ export interface PipelineOptions {
   synonymsPath?: string;
   rulesDir?: string;
   promptsDir?: string;
+  bypassCache?: boolean;
+}
+
+export interface AppliedRuleSummary {
+  id: string;
+  outcome: string;
+  article_refs: string[];
+  plain_explanation: string;
+  verified: boolean;
 }
 
 export interface PipelineResult {
@@ -32,6 +41,9 @@ export interface PipelineResult {
   pre_verification_answer?: GeneratedAnswer;
   retrieved_articles: number[];
   allowed_articles?: number[];
+  chapters_display?: string[];
+  rules_used?: AppliedRuleSummary[];
+  has_unverified_rules?: boolean;
   gate_result: ApplicabilityAssessment | null;
   verifier_report: VerifierReport;
   latency_ms: number;
@@ -134,7 +146,7 @@ function loadMatchingRulesText(
   profile: UserProfile,
   activeTopics: string[],
   rulesDir?: string
-): { rulesText: string; ruleArticles: number[] } {
+): { rulesText: string; ruleArticles: number[]; rulesUsed: AppliedRuleSummary[] } {
   const dir = rulesDir ?? path.resolve(process.cwd(), "data/rules");
   const timeLimits = JSON.parse(
     fs.readFileSync(path.join(dir, "time_limits.json"), "utf-8")
@@ -151,6 +163,7 @@ function loadMatchingRulesText(
   );
 
   const ruleArticleSet = new Set<number>();
+  const rulesUsed: AppliedRuleSummary[] = [];
   const collectRefs = (refs: string[]) => {
     for (const ref of refs) {
       const m = ref.match(/\d+/);
@@ -161,6 +174,13 @@ function loadMatchingRulesText(
   const lines: string[] = [];
   for (const r of matchedTime) {
     collectRefs(r.article_refs);
+    rulesUsed.push({
+      id: r.id,
+      outcome: r.outcome,
+      article_refs: r.article_refs,
+      plain_explanation: r.plain_explanation,
+      verified: r.verified,
+    });
     const tag = r.verified ? "[Verified]" : "[Unverified rule]";
     lines.push(
       `${tag} (${r.id}) ${r.article_refs.join(", ")}: ${r.outcome} — ${r.plain_explanation}`
@@ -168,6 +188,13 @@ function loadMatchingRulesText(
   }
   for (const r of matchedCheck) {
     collectRefs(r.article_refs);
+    rulesUsed.push({
+      id: r.id,
+      outcome: r.outcome,
+      article_refs: r.article_refs,
+      plain_explanation: r.plain_explanation,
+      verified: r.verified,
+    });
     const tag = r.verified ? "[Verified]" : "[Unverified rule]";
     lines.push(`${tag} (${r.id}) ${r.article_refs.join(", ")}: ${r.plain_explanation}`);
     if (r.what_to_document?.length) {
@@ -183,6 +210,7 @@ function loadMatchingRulesText(
   return {
     rulesText: lines.length > 0 ? lines.join("\n") : "No matching rules.",
     ruleArticles: Array.from(ruleArticleSet),
+    rulesUsed,
   };
 }
 
@@ -212,6 +240,8 @@ export async function runPipeline(
     options.embeddingsPath ??
     path.resolve(process.cwd(), "data/processed/embeddings.json");
 
+  const bypassCache = options.bypassCache ?? false;
+
   if (version === "v1") {
     const template = loadPrompt("v1_plain.txt", options.promptsDir);
     const prompt = template
@@ -221,6 +251,7 @@ export async function runPipeline(
     const gen = await generateTextWithUsage(prompt, {
       model: GENERATION_MODEL,
       temperature: 0,
+      bypassCache,
     });
     const answer = parseJsonAnswer(gen.text);
     const verifier_report = verifyAnswerCitations(answer, {
@@ -246,7 +277,7 @@ export async function runPipeline(
       fs.readFileSync(embeddingsPath, "utf-8")
     ) as EmbeddingsFile;
     const vectorIndex = new VectorIndex(chunks, embeddings);
-    const ranked = await vectorIndex.search(question);
+    const ranked = await vectorIndex.search(question, bypassCache);
     const top5Chunks = ranked.slice(0, 5).map((r) => r.chunk);
     const retrievedArticles = Array.from(
       new Set(top5Chunks.map((c) => c.article_number))
@@ -260,6 +291,7 @@ export async function runPipeline(
     const gen = await generateTextWithUsage(prompt, {
       model: GENERATION_MODEL,
       temperature: 0,
+      bypassCache,
     });
     const answer = parseJsonAnswer(gen.text);
     const verifier_report = verifyAnswerCitations(answer, {
@@ -329,11 +361,12 @@ export async function runPipeline(
     chunksPath,
     embeddingsPath,
     synonymsPath: options.synonymsPath,
+    bypassCache,
   });
 
   const retrievedChunks = scoped.hybridTop.map((r) => r.chunk);
   const retrievedArticles = retrievedChunks.map((c) => c.article_number);
-  const { rulesText, ruleArticles } = loadMatchingRulesText(
+  const { rulesText, ruleArticles, rulesUsed } = loadMatchingRulesText(
     profile,
     scoped.route.topics,
     options.rulesDir
@@ -352,6 +385,7 @@ export async function runPipeline(
   const gen = await generateTextWithUsage(prompt, {
     model: GENERATION_MODEL,
     temperature: 0,
+    bypassCache,
   });
   const preVerificationAnswer = parseJsonAnswer(gen.text);
   const rawReport = verifyAnswerCitations(preVerificationAnswer, {
@@ -370,6 +404,9 @@ export async function runPipeline(
     pre_verification_answer: preVerificationAnswer,
     retrieved_articles: retrievedArticles,
     allowed_articles: allowedArticles,
+    chapters_display: scoped.chapters_display,
+    rules_used: rulesUsed,
+    has_unverified_rules: rulesUsed.some((r) => !r.verified),
     gate_result: gate,
     verifier_report: updatedReport,
     latency_ms: Date.now() - start,

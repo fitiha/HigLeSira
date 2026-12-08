@@ -30,6 +30,7 @@ export interface ScopedSearchOptions {
   chunksPath?: string;
   embeddingsPath?: string;
   synonymsPath?: string;
+  bypassCache?: boolean;
 }
 
 export async function scopedSearch(
@@ -47,7 +48,12 @@ export async function scopedSearch(
     path.resolve(process.cwd(), "data/processed/embeddings.json");
 
   const applicability = assessApplicability(profile, articlesPath);
-  const route = await routeProfileToChapters(profile, question, articlesPath);
+  const route = await routeProfileToChapters(
+    profile,
+    question,
+    articlesPath,
+    options.bypassCache ?? false
+  );
   const { expandedQuery, matchedTerms } = expandQuery(
     question,
     options.synonymsPath
@@ -88,7 +94,8 @@ export async function scopedSearch(
     bm25,
     vectorIndex,
     topK,
-    60
+    60,
+    options.bypassCache ?? false
   );
 
   return {

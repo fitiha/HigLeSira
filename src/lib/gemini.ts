@@ -134,6 +134,7 @@ export interface EmbedOptions {
   outputDimensionality?: number;
   title?: string;
   minDelayMs?: number;
+  bypassCache?: boolean;
 }
 
 export async function embedText(
@@ -144,6 +145,7 @@ export async function embedText(
   const taskType = options.taskType ?? "RETRIEVAL_DOCUMENT";
   const outputDimensionality = options.outputDimensionality ?? 768;
   const minDelayMs = options.minDelayMs ?? DEFAULT_MIN_DELAY_MS;
+  const bypassCache = options.bypassCache ?? false;
 
   const key = cacheKey({
     kind: "embed",
@@ -154,9 +156,11 @@ export async function embedText(
     text,
   });
 
-  const cached = readCache<{ values: number[] }>(key);
-  if (cached && Array.isArray(cached.values)) {
-    return cached.values;
+  if (!bypassCache) {
+    const cached = readCache<{ values: number[] }>(key);
+    if (cached && Array.isArray(cached.values)) {
+      return cached.values;
+    }
   }
 
   const ai = getClient();
@@ -177,7 +181,9 @@ export async function embedText(
     return vec;
   }, minDelayMs);
 
-  writeCache(key, { values });
+  if (!bypassCache) {
+    writeCache(key, { values });
+  }
   return values;
 }
 
@@ -186,6 +192,7 @@ export interface GenerateOptions {
   systemInstruction?: string;
   temperature?: number;
   minDelayMs?: number;
+  bypassCache?: boolean;
 }
 
 export interface TokenUsage {
@@ -205,6 +212,7 @@ export async function generateTextWithUsage(
 ): Promise<GenerateResult> {
   const model = options.model ?? GENERATION_MODEL;
   const minDelayMs = options.minDelayMs ?? DEFAULT_MIN_DELAY_MS;
+  const bypassCache = options.bypassCache ?? false;
 
   const key = cacheKey({
     kind: "generate_v2",
@@ -214,9 +222,11 @@ export async function generateTextWithUsage(
     prompt,
   });
 
-  const cached = readCache<GenerateResult>(key);
-  if (cached && typeof cached.text === "string" && cached.usage) {
-    return cached;
+  if (!bypassCache) {
+    const cached = readCache<GenerateResult>(key);
+    if (cached && typeof cached.text === "string" && cached.usage) {
+      return cached;
+    }
   }
 
   const ai = getClient();
@@ -245,7 +255,9 @@ export async function generateTextWithUsage(
     };
   }, minDelayMs);
 
-  writeCache(key, result);
+  if (!bypassCache) {
+    writeCache(key, result);
+  }
   return result;
 }
 

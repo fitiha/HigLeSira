@@ -102,7 +102,8 @@ const VALID_TOPICS: Exclude<Situation, "other">[] = [
 ];
 
 async function classifyQuestionWithGemini(
-  text: string
+  text: string,
+  bypassCache = false
 ): Promise<Exclude<Situation, "other">[]> {
   if (!text.trim()) return [];
   const prompt = `Classify the following Ethiopian labour law question into one or more of these exact topic keys:
@@ -116,6 +117,7 @@ Question: ${text}`;
     const raw = await generateText(prompt, {
       model: GENERATION_MODEL,
       temperature: 0,
+      bypassCache,
     });
     const match = raw.match(/\{[\s\S]*\}/);
     if (!match) return [];
@@ -134,7 +136,8 @@ Question: ${text}`;
 export async function routeProfileToChapters(
   profile: UserProfile,
   question: string,
-  articlesPath?: string
+  articlesPath?: string,
+  bypassCache = false
 ): Promise<TopicRoute> {
   const allChapters = loadChaptersFromArticles(articlesPath);
   const map = getSituationChapterMap(articlesPath);
@@ -144,7 +147,10 @@ export async function routeProfileToChapters(
   );
 
   const combinedText = [profile.free_text, question].filter(Boolean).join(" ").trim();
-  const classifiedTopics = await classifyQuestionWithGemini(combinedText);
+  const classifiedTopics = await classifyQuestionWithGemini(
+    combinedText,
+    bypassCache
+  );
   const usedLlmClassifier = combinedText.length > 0;
 
   const activeTopics = Array.from(
