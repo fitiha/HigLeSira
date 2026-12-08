@@ -16,7 +16,7 @@ Return ONLY valid JSON matching this exact schema (no markdown fences):
     { "claim": "string", "article": 0, "sub_article": "string (optional)", "quote": "string" }
   ],
   "checklist": [
-    { "item": "string", "article": 0 }
+    { "item": "string", "article": "number | null (use null for general practice items not stated in the law; never use 0)" }
   ],
   "deadlines": [
     { "text": "string", "article": 0 }

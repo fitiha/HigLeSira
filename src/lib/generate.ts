@@ -31,6 +31,7 @@ export interface PipelineResult {
   answer: GeneratedAnswer;
   pre_verification_answer?: GeneratedAnswer;
   retrieved_articles: number[];
+  allowed_articles?: number[];
   gate_result: ApplicabilityAssessment | null;
   verifier_report: VerifierReport;
   latency_ms: number;
@@ -133,7 +134,7 @@ function loadMatchingRulesText(
   profile: UserProfile,
   activeTopics: string[],
   rulesDir?: string
-): string {
+): { rulesText: string; ruleArticles: number[] } {
   const dir = rulesDir ?? path.resolve(process.cwd(), "data/rules");
   const timeLimits = JSON.parse(
     fs.readFileSync(path.join(dir, "time_limits.json"), "utf-8")
@@ -149,14 +150,24 @@ function loadMatchingRulesText(
     ruleMatchesProfile(r, profile, activeTopics)
   );
 
+  const ruleArticleSet = new Set<number>();
+  const collectRefs = (refs: string[]) => {
+    for (const ref of refs) {
+      const m = ref.match(/\d+/);
+      if (m) ruleArticleSet.add(Number(m[0]));
+    }
+  };
+
   const lines: string[] = [];
   for (const r of matchedTime) {
+    collectRefs(r.article_refs);
     const tag = r.verified ? "[Verified]" : "[Unverified rule]";
     lines.push(
       `${tag} (${r.id}) ${r.article_refs.join(", ")}: ${r.outcome} — ${r.plain_explanation}`
     );
   }
   for (const r of matchedCheck) {
+    collectRefs(r.article_refs);
     const tag = r.verified ? "[Verified]" : "[Unverified rule]";
     lines.push(`${tag} (${r.id}) ${r.article_refs.join(", ")}: ${r.plain_explanation}`);
     if (r.what_to_document?.length) {
@@ -169,7 +180,10 @@ function loadMatchingRulesText(
       lines.push(`  Steps: ${r.steps_in_order.join(" | ")}`);
     }
   }
-  return lines.length > 0 ? lines.join("\n") : "No matching rules.";
+  return {
+    rulesText: lines.length > 0 ? lines.join("\n") : "No matching rules.",
+    ruleArticles: Array.from(ruleArticleSet),
+  };
 }
 
 function formatChunksContext(chunks: Chunk[]): string {
@@ -210,7 +224,7 @@ export async function runPipeline(
     });
     const answer = parseJsonAnswer(gen.text);
     const verifier_report = verifyAnswerCitations(answer, {
-      checkRetrievedContext: false,
+      checkAllowedContext: false,
       articlesPath,
     });
 
@@ -218,6 +232,7 @@ export async function runPipeline(
       version,
       answer,
       retrieved_articles: [],
+      allowed_articles: [],
       gate_result: null,
       verifier_report,
       latency_ms: Date.now() - start,
@@ -248,8 +263,8 @@ export async function runPipeline(
     });
     const answer = parseJsonAnswer(gen.text);
     const verifier_report = verifyAnswerCitations(answer, {
-      retrievedArticles,
-      checkRetrievedContext: true,
+      allowedArticles: retrievedArticles,
+      checkAllowedContext: true,
       articlesPath,
     });
 
@@ -257,6 +272,7 @@ export async function runPipeline(
       version,
       answer,
       retrieved_articles: retrievedArticles,
+      allowed_articles: retrievedArticles,
       gate_result: null,
       verifier_report,
       latency_ms: Date.now() - start,
@@ -289,8 +305,8 @@ export async function runPipeline(
       new Set(gate.quotes.map((q) => q.article_number))
     );
     const verifier_report = verifyAnswerCitations(gateAnswer, {
-      retrievedArticles: retrievedFromGate,
-      checkRetrievedContext: true,
+      allowedArticles: retrievedFromGate,
+      checkAllowedContext: true,
       articlesPath,
     });
 
@@ -299,6 +315,7 @@ export async function runPipeline(
       answer: gateAnswer,
       pre_verification_answer: gateAnswer,
       retrieved_articles: retrievedFromGate,
+      allowed_articles: retrievedFromGate,
       gate_result: gate,
       verifier_report,
       latency_ms: Date.now() - start,
@@ -316,10 +333,13 @@ export async function runPipeline(
 
   const retrievedChunks = scoped.hybridTop.map((r) => r.chunk);
   const retrievedArticles = retrievedChunks.map((c) => c.article_number);
-  const rulesText = loadMatchingRulesText(
+  const { rulesText, ruleArticles } = loadMatchingRulesText(
     profile,
     scoped.route.topics,
     options.rulesDir
+  );
+  const allowedArticles = Array.from(
+    new Set([...retrievedArticles, ...ruleArticles])
   );
 
   const template = loadPrompt("v3_full.txt", options.promptsDir);
@@ -335,8 +355,8 @@ export async function runPipeline(
   });
   const preVerificationAnswer = parseJsonAnswer(gen.text);
   const rawReport = verifyAnswerCitations(preVerificationAnswer, {
-    retrievedArticles,
-    checkRetrievedContext: true,
+    allowedArticles,
+    checkAllowedContext: true,
     articlesPath,
   });
   const { filteredAnswer, updatedReport } = filterV3AnswerByVerifier(
@@ -349,6 +369,7 @@ export async function runPipeline(
     answer: filteredAnswer,
     pre_verification_answer: preVerificationAnswer,
     retrieved_articles: retrievedArticles,
+    allowed_articles: allowedArticles,
     gate_result: gate,
     verifier_report: updatedReport,
     latency_ms: Date.now() - start,
