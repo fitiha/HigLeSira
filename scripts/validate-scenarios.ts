@@ -1,0 +1,103 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { Article } from "../src/lib/chunks.ts";
+
+const CSV_PATH = path.resolve(process.cwd(), "data/eval/scenarios_template.csv");
+const ARTICLES_PATH = path.resolve(process.cwd(), "data/processed/articles.json");
+const OUT_JSON_PATH = path.resolve(process.cwd(), "data/eval/scenarios.json");
+
+function parseCsvLine(line: string): string[] {
+  const fields: string[] = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      fields.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  fields.push(current.trim());
+  return fields;
+}
+
+function main(): void {
+  const articles = JSON.parse(fs.readFileSync(ARTICLES_PATH, "utf-8")) as Article[];
+  const validArticleNumbers = new Set(articles.map((a) => a.article_number));
+
+  const rawLines = fs
+    .readFileSync(CSV_PATH, "utf-8")
+    .split(/\r?\n/)
+    .filter((l) => l.trim().length > 0);
+
+  if (rawLines.length < 2) {
+    throw new Error("CSV must contain a header row and at least one scenario row.");
+  }
+
+  const headers = parseCsvLine(rawLines[0]);
+  const scenarios = [];
+
+  for (let rowIdx = 1; rowIdx < rawLines.length; rowIdx++) {
+    const values = parseCsvLine(rawLines[rowIdx]);
+    if (values.length !== headers.length) {
+      throw new Error(
+        `Row ${rowIdx + 1} has ${values.length} columns, expected ${headers.length}.`
+      );
+    }
+
+    const row: Record<string, unknown> = {};
+    headers.forEach((h, i) => {
+      row[h] = values[i];
+    });
+
+    const goldRaw = String(row.gold_articles ?? "");
+    const goldNums = goldRaw
+      .split(/[;|]/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((s) => Number(s));
+
+    for (const num of goldNums) {
+      if (!Number.isInteger(num) || !validArticleNumbers.has(num)) {
+        throw new Error(
+          `Scenario '${String(row.id)}' references invalid gold article: ${num}`
+        );
+      }
+    }
+
+    if (!["yes", "no", "unclear"].includes(String(row.applies))) {
+      throw new Error(
+        `Scenario '${String(row.id)}' has invalid applies value: ${String(row.applies)}`
+      );
+    }
+
+    row.gold_articles = goldNums;
+    row.situations = String(row.situations ?? "")
+      .split(/[;|]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    scenarios.push(row);
+  }
+
+  fs.writeFileSync(
+    OUT_JSON_PATH,
+    JSON.stringify(scenarios, null, 2) + "\n",
+    "utf-8"
+  );
+  console.log(
+    `Validated ${scenarios.length} scenarios against ${validArticleNumbers.size} articles -> ${OUT_JSON_PATH}`
+  );
+}
+
+main();
