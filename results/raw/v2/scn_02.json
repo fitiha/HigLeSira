@@ -2,19 +2,35 @@
   "version": "v2",
   "answer": {
     "applies": "yes",
-    "summary": "The retrieved context outlines the rules regarding termination of a contract of employment without prior notice, severance pay, compensation, and deadlines under the Labour Proclamation No. 1156/2019.",
+    "summary": "The retrieved provisions outline the rules regarding the termination of a contract of employment without prior notice, the period of notice for terminations with notice, severance pay rights, and compensation entitlements when a worker terminates their employment under specific conditions.",
     "key_points": [
       {
-        "claim": "An employer's right to terminate a contract of employment without notice based on specific grounds lapses after thirty working days from the date the employer knew of the ground for termination.",
+        "claim": "An employer may terminate a contract of employment without prior notice based on specific grounds such as being late, absence, deceit, misappropriation, poor performance, brawls, conviction, or damage to property.",
+        "article": 27,
+        "sub_article": "1",
+        "quote": "Unless otherwise determined by a collective agreement, a contract of employment shall be terminated without prior notice only on the following grounds"
+      },
+      {
+        "claim": "An employer's right to terminate a contract of employment without notice lapses after thirty working days from the date the employer knew of the ground for termination.",
         "article": 27,
         "sub_article": "3",
         "quote": "The right of an employer to terminate contract of employment in accordance with this Article, shall lapse after thrity working days from the date the employer knew the existence of a ground for the termination."
+      },
+      {
+        "claim": "A worker who terminates their contract of employment under Article 32(1) is entitled to severance pay and a payment of compensation equal to thirty times their daily wages of the last week of service.",
+        "article": 41,
+        "sub_article": "1",
+        "quote": "A worker who terminates his contract of employment in accordance with Article 32(1) of this Proclamation shall be entitled, in addition to the severance pay referred to in Article 40 of this Proclamation, to a payment of compensation which shall be thirty times his daily wages of the last week of service."
       }
     ],
     "checklist": [
       {
-        "item": "Check if the dismissal falls under the valid grounds for termination without prior notice by the employer or if it was done in violation of the law.",
+        "item": "Check if the termination falls under the permissible grounds for dismissal without notice under Article 27.",
         "article": 27
+      },
+      {
+        "item": "Check if the worker's termination meets the criteria for termination by the worker without prior notice under Article 32.",
+        "article": 32
       }
     ],
     "deadlines": [
@@ -34,24 +50,63 @@
     39,
     41
   ],
+  "allowed_articles": [
+    32,
+    27,
+    35,
+    39,
+    41
+  ],
   "gate_result": null,
   "verifier_report": {
-    "total_citations": 3,
-    "passed_citations": 3,
+    "total_citations": 6,
+    "passed_citations": 6,
     "failed_citations": 0,
-    "hallucinated_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
     "removed_count": 0,
     "details": [
       {
         "kind": "key_point",
         "index": 0,
         "article": 27,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 27,
         "sub_article": "3",
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 41,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -61,8 +116,23 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 32,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -72,16 +142,18 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       }
     ]
   },
-  "latency_ms": 6276,
+  "latency_ms": 7336,
   "tokens": {
-    "prompt_tokens": 1872,
-    "output_tokens": 327,
-    "total_tokens": 2199
+    "prompt_tokens": 1886,
+    "output_tokens": 603,
+    "total_tokens": 2489
   }
 }

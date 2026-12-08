@@ -2,72 +2,36 @@
   "version": "v3",
   "answer": {
     "applies": "yes",
-    "summary": "As a regular employee with an indefinite contract and 2 years of tenure (1 to 5 years) who has been dismissed without notice, you have specific rights and protections under Ethiopia's Labour Proclamation No. 1156/2019. If the employer terminates your contract without prior notice, they are legally required to provide a written statement specifying the reasons and the date of termination. Depending on whether the dismissal was lawful (based on valid grounds under Article 27) or unlawful, you must adhere to strict legal deadlines for claiming reinstatement or termination payments.",
+    "summary": "As a regular employee with an indefinite contract and 2 years of tenure who has been dismissed, you have rights regarding written statements of termination, potential reinstatement or compensation if the dismissal was unlawful, and specific deadlines for taking legal action.",
     "key_points": [
       {
-        "claim": "The employer must provide a written statement specifying the reasons for and the date of termination when terminating without prior notice.",
+        "claim": "The employer must provide a written statement specifying the reasons for and the date of termination.",
         "article": 27,
         "sub_article": "2/",
         "quote": "Where an employer terminates a contract of employment in accordance with this Article, he shall give written statement specifying the reasons for and the date of termination."
       },
       {
-        "claim": "For a worker with a service period above 1 year and not exceeding 9 years, the standard prior notice period given by the employer is two months.",
-        "article": 35,
-        "sub_article": "1/b",
-        "quote": "Two months, in the case of a worker who has a period of service above one year and not exceeding nine years;"
-      }
-    ],
-    "checklist": [
-      {
-        "item": "Request a written statement specifying the reasons for and the date of termination (Article 27(2)).",
-        "article": 27
-      }
-    ],
-    "deadlines": [],
-    "who_to_approach": [
-      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law)",
-      "Labour division of a competent court (Article 138(1))",
-      "Ministry or appropriate authority labour inspection service (Article 177)"
-    ],
-    "confidence": "high",
-    "cannot_answer": false
-  },
-  "pre_verification_answer": {
-    "applies": "yes",
-    "summary": "As a regular employee with an indefinite contract and 2 years of tenure (1 to 5 years) who has been dismissed without notice, you have specific rights and protections under Ethiopia's Labour Proclamation No. 1156/2019. If the employer terminates your contract without prior notice, they are legally required to provide a written statement specifying the reasons and the date of termination. Depending on whether the dismissal was lawful (based on valid grounds under Article 27) or unlawful, you must adhere to strict legal deadlines for claiming reinstatement or termination payments.",
-    "key_points": [
-      {
-        "claim": "The employer must provide a written statement specifying the reasons for and the date of termination when terminating without prior notice.",
-        "article": 27,
+        "claim": "If a contract of employment is terminated contrary to specified provisions, the labour dispute settlement tribunal may order reinstatement or compensation.",
+        "article": 43,
         "sub_article": "2/",
-        "quote": "Where an employer terminates a contract of employment in accordance with this Article, he shall give written statement specifying the reasons for and the date of termination."
-      },
-      {
-        "claim": "For a worker with a service period above 1 year and not exceeding 9 years, the standard prior notice period given by the employer is two months.",
-        "article": 35,
-        "sub_article": "1/b",
-        "quote": "Two months, in the case of a worker who has a period of service above one year and not exceeding nine years;"
+        "quote": "Without prejudice to Sub-Article (1) of this Article, where a contract of employment is terminated contrary to the provisions of Articles 24, 25, 27, 28 and 29 of this Proclamation, the labour dispute settlement tribunal may order the reinstatement of the worker or the payment of compensation."
       }
     ],
     "checklist": [
       {
-        "item": "Request a written statement specifying the reasons for and the date of termination (Article 27(2)).",
+        "item": "Request written reasons for termination (Article 27(2)) and free certificate of service (Article 12(8)).",
         "article": 27
       },
       {
-        "item": "Track the 7-working-day deadline for receiving your wages and payments connected with termination [Unverified rule].",
+        "item": "Check if wages and termination payments are paid within 7 working days [Unverified rule].",
         "article": 36
       },
       {
-        "item": "Gather your employment contract, payslips, and any relevant records (general practice, not stated in the law).",
-        "article": 0
+        "item": "Attempt workplace/union resolution if applicable (general practice, not stated in the law).",
+        "article": null
       },
       {
-        "item": "File a claim for reinstatement within 3 months if contesting the dismissal [Unverified rule].",
-        "article": 163
-      },
-      {
-        "item": "File a claim for termination payments within 6 months if applicable [Unverified rule].",
+        "item": "File a claim with the labour division court within 3 months for reinstatement (Article 163(2)) or 6 months for termination payments (Article 163(4)) [Unverified rule].",
         "article": 163
       }
     ],
@@ -86,22 +50,93 @@
       }
     ],
     "who_to_approach": [
-      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law)",
-      "Labour division of a competent court (Article 138(1))",
-      "Ministry or appropriate authority labour inspection service (Article 177)"
+      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law).",
+      "Labour division of a competent court (Article 138(1)) or Ministry/appropriate authority labour inspection service (Article 177)."
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and 2 years of tenure who has been dismissed, you have rights regarding written statements of termination, potential reinstatement or compensation if the dismissal was unlawful, and specific deadlines for taking legal action.",
+    "key_points": [
+      {
+        "claim": "The employer must provide a written statement specifying the reasons for and the date of termination.",
+        "article": 27,
+        "sub_article": "2/",
+        "quote": "Where an employer terminates a contract of employment in accordance with this Article, he shall give written statement specifying the reasons for and the date of termination."
+      },
+      {
+        "claim": "If a contract of employment is terminated contrary to specified provisions, the labour dispute settlement tribunal may order reinstatement or compensation.",
+        "article": 43,
+        "sub_article": "2/",
+        "quote": "Without prejudice to Sub-Article (1) of this Article, where a contract of employment is terminated contrary to the provisions of Articles 24, 25, 27, 28 and 29 of this Proclamation, the labour dispute settlement tribunal may order the reinstatement of the worker or the payment of compensation."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request written reasons for termination (Article 27(2)) and free certificate of service (Article 12(8)).",
+        "article": 27
+      },
+      {
+        "item": "Check if wages and termination payments are paid within 7 working days [Unverified rule].",
+        "article": 36
+      },
+      {
+        "item": "Attempt workplace/union resolution if applicable (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "File a claim with the labour division court within 3 months for reinstatement (Article 163(2)) or 6 months for termination payments (Article 163(4)) [Unverified rule].",
+        "article": 163
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination [Unverified rule].",
+        "article": 36
+      },
+      {
+        "text": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination [Unverified rule].",
+        "article": 163
+      },
+      {
+        "text": "Any claim by a worker or employer for any payment arising from termination of the employment contract is barred after 6 months from termination [Unverified rule].",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law).",
+      "Labour division of a competent court (Article 138(1)) or Ministry/appropriate authority labour inspection service (Article 177)."
     ],
     "confidence": "high",
     "cannot_answer": false
   },
   "retrieved_articles": [
     27,
-    35,
+    43,
+    41,
     32,
+    35,
     33,
     39,
+    28
+  ],
+  "allowed_articles": [
+    27,
+    43,
     41,
+    32,
+    35,
+    33,
+    39,
     28,
-    31
+    21,
+    36,
+    38,
+    163,
+    12,
+    138
   ],
   "gate_result": {
     "result": "applies",
@@ -128,11 +163,13 @@
     ]
   },
   "verifier_report": {
-    "total_citations": 10,
-    "passed_citations": 3,
-    "failed_citations": 7,
-    "hallucinated_citations": 1,
-    "removed_count": 7,
+    "total_citations": 8,
+    "passed_citations": 8,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
     "details": [
       {
         "kind": "key_point",
@@ -142,20 +179,24 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "key_point",
         "index": 1,
-        "article": 35,
-        "sub_article": "1/b",
+        "article": 43,
+        "sub_article": "2/",
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -165,108 +206,83 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "checklist",
         "index": 1,
         "article": 36,
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": false,
+        "in_allowed_context": true,
         "quote_found": null,
-        "reasons": [
-          "Article 36 was not in the retrieved context"
-        ]
-      },
-      {
-        "kind": "checklist",
-        "index": 2,
-        "article": 0,
-        "passed": false,
-        "article_exists": false,
-        "sub_article_exists": null,
-        "in_retrieved_context": false,
-        "quote_found": null,
-        "reasons": [
-          "Article 0 does not exist in articles.json",
-          "Article 0 was not in the retrieved context"
-        ]
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       },
       {
         "kind": "checklist",
         "index": 3,
         "article": 163,
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": false,
+        "in_allowed_context": true,
         "quote_found": null,
-        "reasons": [
-          "Article 163 was not in the retrieved context"
-        ]
-      },
-      {
-        "kind": "checklist",
-        "index": 4,
-        "article": 163,
-        "passed": false,
-        "article_exists": true,
-        "sub_article_exists": null,
-        "in_retrieved_context": false,
-        "quote_found": null,
-        "reasons": [
-          "Article 163 was not in the retrieved context"
-        ]
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       },
       {
         "kind": "deadline",
         "index": 0,
         "article": 36,
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": false,
+        "in_allowed_context": true,
         "quote_found": null,
-        "reasons": [
-          "Article 36 was not in the retrieved context"
-        ]
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       },
       {
         "kind": "deadline",
         "index": 1,
         "article": 163,
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": false,
+        "in_allowed_context": true,
         "quote_found": null,
-        "reasons": [
-          "Article 163 was not in the retrieved context"
-        ]
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       },
       {
         "kind": "deadline",
         "index": 2,
         "article": 163,
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": false,
+        "in_allowed_context": true,
         "quote_found": null,
-        "reasons": [
-          "Article 163 was not in the retrieved context"
-        ]
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       }
     ]
   },
-  "latency_ms": 9240,
+  "latency_ms": 11190,
   "tokens": {
-    "prompt_tokens": 3501,
-    "output_tokens": 792,
-    "total_tokens": 4293
+    "prompt_tokens": 3776,
+    "output_tokens": 729,
+    "total_tokens": 4505
   }
 }

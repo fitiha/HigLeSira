@@ -2,102 +2,141 @@
   "version": "v1",
   "answer": {
     "applies": "yes",
-    "summary": "As a regular employee with an indefinite contract and a tenure of 1 to 5 years who has been dismissed without notice, you are protected under Ethiopian Labour Proclamation No. 1156/2019. Your employer must have a lawful ground for termination and provide proper notice or payment in lieu thereof, unless dismissed for gross misconduct under Article 29. You have the right to challenge unlawful termination and claim severance pay and compensation.",
+    "summary": "As a regular employee with an indefinite contract and a tenure between 1 and 5 years who has been dismissed without notice, you have rights regarding notice periods, severance pay, and compensation for unlawful termination, provided you file your claims within the strict legal deadlines.",
     "key_points": [
       {
-        "claim": "An indefinite period employment contract may be terminated by the employer only on grounds specified in the Proclamation, such as worker's lack of ability, conduct, organizational restructuring, or other lawful grounds.",
-        "article": 26,
+        "claim": "An indefinite period contract of a worker who has completed probation can be terminated by the employer by giving prior notice.",
+        "article": 36,
         "sub_article": "1",
-        "quote": "A contract of employment for an indefinite period may be terminated by either party giving notice in conformity with this Proclamation."
+        "quote": "A contract of employment for an indefinite period may be terminated... by the employer by giving prior notice in accordance with this Proclamation."
       },
       {
-        "claim": "For an employee with 2 years of service, the employer must provide a notice period of 2 months, or pay wages in lieu of notice.",
-        "article": 35,
+        "claim": "For a worker with a tenure of 1 to 5 years, the required notice period is two months.",
+        "article": 37,
         "sub_article": "1(b)",
-        "quote": "The periods of notice to be given under Article 35 shall be: [...] two months if the duration of service is between one and five years."
+        "quote": "The period of notice shall be... two months, for a worker who has completed his probation period and has a period of service above one year up to five years;"
       },
       {
-        "claim": "An employee whose contract is unlawfully terminated is entitled to severance pay and compensation for unjustified termination.",
+        "claim": "If an employer terminates a contract without complying with the required notice period, they must pay wages for the notice period.",
+        "article": 42,
+        "sub_article": "1",
+        "quote": "Where a contract of employment is terminated without complying with the notice period required under this Proclamation, the party terminating the contract shall pay wage for the notice period."
+      },
+      {
+        "claim": "A worker whose employment is unlawfully terminated is entitled to severance pay and compensation.",
         "article": 43,
         "sub_article": "1",
-        "quote": "Where a worker is dismissed without complying with the requirements of this Proclamation relating to termination, the court or the labor dispute settlement tribunal shall order the reinstatement of the worker or the payment of compensation."
+        "quote": "Where the termination of a contract of employment is affected contrary to the provisions of this Proclamation, the termination shall be unlawful."
       }
     ],
     "checklist": [
       {
-        "item": "Request written reasons and documentation for your dismissal from your employer.",
-        "article": 32
+        "item": "Verify if the dismissal falls under any lawful grounds for termination without notice under Article 29.",
+        "article": 29
       },
       {
-        "item": "Calculate your entitlement to severance pay and payment in lieu of notice based on your 2 years of service.",
-        "article": 39
+        "item": "Calculate your entitlement to notice pay (2 months' wages) since notice was not given.",
+        "article": 37
       },
       {
-        "item": "File a complaint with the labor division of the First Instance Court or the competent labor dispute settlement body if you believe the dismissal was unlawful or unjustified.",
-        "article": 138
+        "item": "Check eligibility for severance pay and compensation for unlawful termination.",
+        "article": 43
+      },
+      {
+        "item": "Lodge your grievance regarding the dismissal to the employer or the labor inspectorate.",
+        "article": 143
       }
     ],
     "deadlines": [
       {
-        "text": "A claim for a grievance regarding dismissal must be instituted within three months from the date of the decision or the date the dispute arose.",
-        "article": 143
+        "text": "A claim for payment of claim arising from the termination of an employment contract shall be submitted within three months from the date of termination.",
+        "article": 165
       }
     ],
     "who_to_approach": [
-      "Employer (HR or Management)",
-      "Ministry of Labour and Skills or local labor inspectorate/conciliation body",
-      "First Instance Court having labor jurisdiction"
+      "Employer",
+      "Ministry of Labour and Skills (or Regional Labour and Social Affairs Bureau / Labour Inspectorate)",
+      "Labour Relations Board",
+      "Competent Court"
     ],
     "confidence": "high",
     "cannot_answer": false
   },
   "retrieved_articles": [],
+  "allowed_articles": [],
   "gate_result": null,
   "verifier_report": {
-    "total_citations": 7,
-    "passed_citations": 4,
-    "failed_citations": 3,
-    "hallucinated_citations": 3,
+    "total_citations": 9,
+    "passed_citations": 5,
+    "failed_citations": 4,
+    "fabricated_citations": 4,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
     "removed_count": 0,
     "details": [
       {
         "kind": "key_point",
         "index": 0,
-        "article": 26,
+        "article": 36,
         "sub_article": "1",
         "passed": false,
         "article_exists": true,
-        "sub_article_exists": true,
-        "in_retrieved_context": null,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
         "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
         "reasons": [
-          "Quote not found verbatim in Article 26"
+          "Sub-article 1 not found in Article 36",
+          "Quote not found verbatim in Article 36"
         ]
       },
       {
         "kind": "key_point",
         "index": 1,
-        "article": 35,
+        "article": 37,
         "sub_article": "1(b)",
         "passed": false,
         "article_exists": true,
-        "sub_article_exists": true,
-        "in_retrieved_context": null,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
         "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
         "reasons": [
-          "Quote not found verbatim in Article 35"
+          "Sub-article 1(b) not found in Article 37",
+          "Quote not found verbatim in Article 37"
         ]
       },
       {
         "kind": "key_point",
         "index": 2,
+        "article": 42,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 42",
+          "Quote not found verbatim in Article 42"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 3,
         "article": 43,
         "sub_article": "1",
         "passed": false,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
         "reasons": [
           "Quote not found verbatim in Article 43"
         ]
@@ -105,53 +144,74 @@
       {
         "kind": "checklist",
         "index": 0,
-        "article": 32,
+        "article": 29,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "checklist",
         "index": 1,
-        "article": 39,
+        "article": 37,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "checklist",
         "index": 2,
-        "article": 138,
+        "article": 43,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 3,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "deadline",
         "index": 0,
-        "article": 143,
+        "article": 165,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       }
     ]
   },
-  "latency_ms": 2798,
+  "latency_ms": 10660,
   "tokens": {
-    "prompt_tokens": 330,
-    "output_tokens": 666,
-    "total_tokens": 996
+    "prompt_tokens": 344,
+    "output_tokens": 709,
+    "total_tokens": 1053
   }
 }

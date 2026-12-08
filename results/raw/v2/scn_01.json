@@ -1,27 +1,31 @@
 {
   "version": "v2",
   "answer": {
-    "applies": "unclear",
-    "summary": "The Labour Proclamation generally does not apply to contracts of personal service, but the Council of Ministers is empowered to issue regulations governing conditions of work applicable to personal services.",
+    "applies": "no",
+    "summary": "The Ethiopian Labour Proclamation No. 1156/2019 does not apply to contracts of personal service, which includes employment of private service such as cleaning and caretaking for an employer and their family consumption. Therefore, a housemaid's employment relation is excluded from the scope of this Proclamation.",
     "key_points": [
       {
-        "claim": "The Proclamation excludes contracts of personal service from its application.",
+        "claim": "The Labour Proclamation is not applicable to contracts of personal service.",
         "article": 3,
         "sub_article": "2/d",
-        "quote": "This Proclamation shall not, however, be applicable to the following employment relations: ... d) contracts of personal service ;"
+        "quote": "This Proclamation shall not, however, be applicable to the following employment relations: ... d) contracts of personal service"
       },
       {
-        "claim": "The Council of Ministers is required to issue regulations governing conditions of work applicable to personal services.",
-        "article": 3,
-        "sub_article": "3/c",
-        "quote": "the Council of Ministers shall issue Regulation governing conditions of work applicable to personal services"
+        "claim": "Employment of private service includes non-profit cleaning and other related services for the employer and family consumption.",
+        "article": 2,
+        "sub_article": "16",
+        "quote": "“emplyment of private service” means an employment of a non profite careening, cleaning guardianship,gardening, driving and other related services for the employer and his family consumption."
       }
     ],
-    "checklist": [],
+    "checklist": [
+      {
+        "item": "Check if the employment relation falls under contracts of personal service or employment of private service.",
+        "article": 3
+      }
+    ],
     "deadlines": [],
     "who_to_approach": [
-      "Ministry of Labour and Social Affairs",
-      "Appropriate Regional state organ"
+      "Council of Ministers (regarding regulations for personal services)"
     ],
     "confidence": "high",
     "cannot_answer": false
@@ -32,12 +36,20 @@
     12,
     46
   ],
+  "allowed_articles": [
+    3,
+    2,
+    12,
+    46
+  ],
   "gate_result": null,
   "verifier_report": {
-    "total_citations": 2,
-    "passed_citations": 1,
-    "failed_citations": 1,
-    "hallucinated_citations": 1,
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
     "removed_count": 0,
     "details": [
       {
@@ -45,33 +57,48 @@
         "index": 0,
         "article": 3,
         "sub_article": "2/d",
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
-        "quote_found": false,
-        "reasons": [
-          "Quote not found verbatim in Article 3"
-        ]
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       },
       {
         "kind": "key_point",
         "index": 1,
-        "article": 3,
-        "sub_article": "3/c",
+        "article": 2,
+        "sub_article": "16",
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 3,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       }
     ]
   },
-  "latency_ms": 9552,
+  "latency_ms": 9244,
   "tokens": {
-    "prompt_tokens": 2219,
-    "output_tokens": 271,
-    "total_tokens": 2490
+    "prompt_tokens": 2233,
+    "output_tokens": 357,
+    "total_tokens": 2590
   }
 }

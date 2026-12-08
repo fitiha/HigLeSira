@@ -2,10 +2,10 @@
   "version": "v3",
   "answer": {
     "applies": "yes",
-    "summary": "As a pregnant worker under Ethiopia's Labour Proclamation No. 1156/2019, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave [Unverified rule]. Additionally, an employer is explicitly prohibited from terminating your employment contract during your pregnancy and until four months after your confinement.",
+    "summary": "As a pregnant regular employee with an indefinite contract, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave under Article 88(3). Furthermore, under Article 87(6), an employer is strictly prohibited from terminating your contract of employment during your pregnancy and until four months after your confinement. Pregnancy is explicitly protected as a non-legitimate ground for termination under Article 26(2)(d).",
     "key_points": [
       {
-        "claim": "You are granted 30 consecutive days of pre-natal leave with pay and 90 consecutive days of post-natal leave with pay.",
+        "claim": "You are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
         "article": 88,
         "sub_article": "3",
         "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
@@ -15,22 +15,32 @@
         "article": 87,
         "sub_article": "6",
         "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
+      },
+      {
+        "claim": "Pregnancy is not deemed to constitute a legitimate ground for the termination of a contract of employment.",
+        "article": 26,
+        "sub_article": "2(d)",
+        "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: [...] The worker’s Nation, Sex, Religion, Political outlook, Marital status, Race, Color, Family responsibility, Pregnancy Disablement or Social status."
       }
     ],
     "checklist": [
       {
-        "item": "Obtain medical certificate of pregnancy examination / physician recommendation (Article 88(1), 88(2)).",
+        "item": "Obtain medical documentation from a physician for checkups and expected delivery [Unverified rule]",
         "article": 88
       },
       {
-        "item": "Written leave request and employer acknowledgment (general practice, not stated in the law).",
+        "item": "Request paid time off for medical checkups and 30 days pre-natal + 90 days post-natal leave [Unverified rule]",
         "article": 88
+      },
+      {
+        "item": "Submit written leave request and obtain employer acknowledgment (general practice, not stated in the law)",
+        "article": null
       }
     ],
     "deadlines": [
       {
-        "text": "[Unverified rule] Article 88(3): 30 consecutive days pre-natal + 90 consecutive days post-natal with pay — A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
-        "article": 88
+        "text": "Protection from termination lasts during pregnancy and until four months after confinement.",
+        "article": 87
       }
     ],
     "who_to_approach": [
@@ -42,10 +52,10 @@
   },
   "pre_verification_answer": {
     "applies": "yes",
-    "summary": "As a pregnant worker under Ethiopia's Labour Proclamation No. 1156/2019, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave [Unverified rule]. Additionally, an employer is explicitly prohibited from terminating your employment contract during your pregnancy and until four months after your confinement.",
+    "summary": "As a pregnant regular employee with an indefinite contract, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave under Article 88(3). Furthermore, under Article 87(6), an employer is strictly prohibited from terminating your contract of employment during your pregnancy and until four months after your confinement. Pregnancy is explicitly protected as a non-legitimate ground for termination under Article 26(2)(d).",
     "key_points": [
       {
-        "claim": "You are granted 30 consecutive days of pre-natal leave with pay and 90 consecutive days of post-natal leave with pay.",
+        "claim": "You are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
         "article": 88,
         "sub_article": "3",
         "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
@@ -57,26 +67,30 @@
         "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
       },
       {
-        "claim": "Pregnancy is not a legitimate ground for the termination of a contract of employment.",
+        "claim": "Pregnancy is not deemed to constitute a legitimate ground for the termination of a contract of employment.",
         "article": 26,
         "sub_article": "2(d)",
-        "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: [...] d) The worker’s Nation, Sex, Religion, Political outlook, Marital status, Race, Color, Family responsibility, Pregnancy Disablement or Social status."
+        "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: [...] The worker’s Nation, Sex, Religion, Political outlook, Marital status, Race, Color, Family responsibility, Pregnancy Disablement or Social status."
       }
     ],
     "checklist": [
       {
-        "item": "Obtain medical certificate of pregnancy examination / physician recommendation (Article 88(1), 88(2)).",
+        "item": "Obtain medical documentation from a physician for checkups and expected delivery [Unverified rule]",
         "article": 88
       },
       {
-        "item": "Written leave request and employer acknowledgment (general practice, not stated in the law).",
+        "item": "Request paid time off for medical checkups and 30 days pre-natal + 90 days post-natal leave [Unverified rule]",
         "article": 88
+      },
+      {
+        "item": "Submit written leave request and obtain employer acknowledgment (general practice, not stated in the law)",
+        "article": null
       }
     ],
     "deadlines": [
       {
-        "text": "[Unverified rule] Article 88(3): 30 consecutive days pre-natal + 90 consecutive days post-natal with pay — A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
-        "article": 88
+        "text": "Protection from termination lasts during pregnancy and until four months after confinement.",
+        "article": 87
       }
     ],
     "who_to_approach": [
@@ -89,12 +103,32 @@
   "retrieved_articles": [
     88,
     87,
+    43,
     29,
     26,
+    41,
+    27,
+    81
+  ],
+  "allowed_articles": [
+    88,
+    87,
+    43,
+    29,
+    26,
+    41,
+    27,
     81,
+    21,
+    35,
+    36,
+    38,
     77,
-    28,
-    79
+    85,
+    86,
+    163,
+    12,
+    138
   ],
   "gate_result": {
     "result": "applies",
@@ -122,10 +156,12 @@
   },
   "verifier_report": {
     "total_citations": 6,
-    "passed_citations": 5,
-    "failed_citations": 1,
-    "hallucinated_citations": 1,
-    "removed_count": 1,
+    "passed_citations": 6,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
     "details": [
       {
         "kind": "key_point",
@@ -135,8 +171,10 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -147,8 +185,10 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -156,14 +196,14 @@
         "index": 2,
         "article": 26,
         "sub_article": "2(d)",
-        "passed": false,
+        "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
-        "quote_found": false,
-        "reasons": [
-          "Quote not found verbatim in Article 26"
-        ]
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
       },
       {
         "kind": "checklist",
@@ -172,8 +212,10 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -183,27 +225,31 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "deadline",
         "index": 0,
-        "article": 88,
+        "article": 87,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       }
     ]
   },
-  "latency_ms": 16530,
+  "latency_ms": 5074,
   "tokens": {
-    "prompt_tokens": 4003,
-    "output_tokens": 670,
-    "total_tokens": 4673
+    "prompt_tokens": 4084,
+    "output_tokens": 686,
+    "total_tokens": 4770
   }
 }

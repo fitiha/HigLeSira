@@ -66,6 +66,10 @@
     3,
     2
   ],
+  "allowed_articles": [
+    3,
+    2
+  ],
   "gate_result": {
     "result": "unclear",
     "reason": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
@@ -94,7 +98,9 @@
     "total_citations": 3,
     "passed_citations": 3,
     "failed_citations": 0,
-    "hallucinated_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
     "removed_count": 0,
     "details": [
       {
@@ -105,8 +111,10 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -117,8 +125,10 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
@@ -129,13 +139,15 @@
         "passed": true,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": true,
+        "in_allowed_context": true,
         "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       }
     ]
   },
-  "latency_ms": 10,
+  "latency_ms": 8,
   "tokens": {
     "prompt_tokens": 0,
     "output_tokens": 0,

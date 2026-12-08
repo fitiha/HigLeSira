@@ -2,74 +2,86 @@
   "version": "v1",
   "answer": {
     "applies": "yes",
-    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, a pregnant woman worker is entitled to a total of 98 consecutive days of maternity leave (30 days preceding the presumed date of confinement and 68 days after birth). Furthermore, it is strictly prohibited to terminate the employment contract of a female worker due to pregnancy or the delivery of a child.",
+    "summary": "As a pregnant regular employee with an indefinite contract in Ethiopia, you are entitled to a total of 98 consecutive days of maternity leave (composed of prenatal and postnatal leave). Furthermore, it is strictly prohibited to terminate your employment contract due to pregnancy or the taking of maternity leave.",
     "key_points": [
       {
-        "claim": "A pregnant woman is entitled to 30 consecutive days of prenatal leave and 68 consecutive days of postnatal leave, totaling 98 days.",
-        "article": 88,
+        "claim": "A pregnant female worker is entitled to a total of 98 consecutive days of maternity leave: 30 days of prenatal leave and 68 days of postnatal leave.",
+        "article": 33,
         "sub_article": "1",
-        "quote": "A pregnant female worker shall be granted a period of 30 consecutive days of pre-natal leave before the presumed date of confinement and a period of 68 consecutive days of leave after her confinement."
+        "quote": "A pregnant female worker shall be granted a period of 30 consecutive days of prenatal leave before the presumed date of confinement and a period of 68 consecutive days of postnatal leave after her confinement."
       },
       {
-        "claim": "It is prohibited to terminate an employment contract due to pregnancy or delivery.",
+        "claim": "It is prohibited to terminate an employment contract due to pregnancy or maternity leave.",
         "article": 26,
-        "sub_article": "2",
-        "quote": "The following grounds shall not constitute legitimate grounds for the termination of an employment contract: ... b) pregnancy, or delivery of a child;"
+        "sub_article": "2(b)",
+        "quote": "The following grounds shall not constitute legitimate grounds for the termination of a contract of employment... pregnancy, or delivery and maternity leave."
       }
     ],
     "checklist": [
       {
-        "item": "Submit a medical certificate confirming your pregnancy and the presumed date of confinement to your employer to commence pre-natal leave.",
-        "article": 88
+        "item": "Provide a medical certificate confirming your pregnancy and expected date of delivery to your employer.",
+        "article": 33
+      },
+      {
+        "item": "If prenatal leave is exhausted before delivery due to a miscalculated confinement date, take additional leave until confinement, which will be considered as sick leave if certified by a medical practitioner.",
+        "article": 33
       }
     ],
     "deadlines": [
       {
-        "text": "Pre-natal leave begins 30 consecutive days before the presumed date of confinement.",
-        "article": 88
+        "text": "Prenatal leave begins 30 consecutive days before the presumed date of confinement.",
+        "article": 33
       }
     ],
     "who_to_approach": [
       "Employer or HR Department",
-      "Ministry of Labour and Skills (or regional labor bureau)",
-      "Labour Division of the court"
+      "Ministry of Labor and Skills (or regional labor inspectorate)",
+      "Labour Division of the competent court"
     ],
     "confidence": "high",
     "cannot_answer": false
   },
   "retrieved_articles": [],
+  "allowed_articles": [],
   "gate_result": null,
   "verifier_report": {
-    "total_citations": 4,
-    "passed_citations": 2,
+    "total_citations": 5,
+    "passed_citations": 3,
     "failed_citations": 2,
-    "hallucinated_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
     "removed_count": 0,
     "details": [
       {
         "kind": "key_point",
         "index": 0,
-        "article": 88,
+        "article": 33,
         "sub_article": "1",
         "passed": false,
         "article_exists": true,
-        "sub_article_exists": true,
-        "in_retrieved_context": null,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
         "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
         "reasons": [
-          "Quote not found verbatim in Article 88"
+          "Sub-article 1 not found in Article 33",
+          "Quote not found verbatim in Article 33"
         ]
       },
       {
         "kind": "key_point",
         "index": 1,
         "article": 26,
-        "sub_article": "2",
+        "sub_article": "2(b)",
         "passed": false,
         "article_exists": true,
         "sub_article_exists": true,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
         "reasons": [
           "Quote not found verbatim in Article 26"
         ]
@@ -77,31 +89,48 @@
       {
         "kind": "checklist",
         "index": 0,
-        "article": 88,
+        "article": 33,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 33,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       },
       {
         "kind": "deadline",
         "index": 0,
-        "article": 88,
+        "article": 33,
         "passed": true,
         "article_exists": true,
         "sub_article_exists": null,
-        "in_retrieved_context": null,
+        "in_allowed_context": null,
         "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
         "reasons": []
       }
     ]
   },
-  "latency_ms": 5127,
+  "latency_ms": 9162,
   "tokens": {
-    "prompt_tokens": 334,
-    "output_tokens": 453,
-    "total_tokens": 787
+    "prompt_tokens": 348,
+    "output_tokens": 484,
+    "total_tokens": 832
   }
 }
