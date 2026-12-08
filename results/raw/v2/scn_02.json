@@ -1,0 +1,87 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "The retrieved context outlines the rules regarding termination of a contract of employment without prior notice, severance pay, compensation, and deadlines under the Labour Proclamation No. 1156/2019.",
+    "key_points": [
+      {
+        "claim": "An employer's right to terminate a contract of employment without notice based on specific grounds lapses after thirty working days from the date the employer knew of the ground for termination.",
+        "article": 27,
+        "sub_article": "3",
+        "quote": "The right of an employer to terminate contract of employment in accordance with this Article, shall lapse after thrity working days from the date the employer knew the existence of a ground for the termination."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if the dismissal falls under the valid grounds for termination without prior notice by the employer or if it was done in violation of the law.",
+        "article": 27
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "The right of an employer to terminate a contract of employment without notice shall lapse after thirty working days from the date the employer knew the existence of a ground for the termination.",
+        "article": 27
+      }
+    ],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    32,
+    27,
+    35,
+    39,
+    41
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "hallucinated_citations": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 27,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 27,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": true,
+        "quote_found": null,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 27,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": true,
+        "quote_found": null,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6276,
+  "tokens": {
+    "prompt_tokens": 1872,
+    "output_tokens": 327,
+    "total_tokens": 2199
+  }
+}

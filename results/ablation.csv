@@ -1,0 +1,6 @@
+method,n,recall_at_5,hit_at_1
+bm25_only,3,0.6389,0.3333
+vector_only,3,0.8333,0.6667
+hybrid_global,3,0.7500,1.0000
+scoped_hybrid_no_expand,3,0.6667,1.0000
+scoped_hybrid_with_expand,3,0.8333,1.0000

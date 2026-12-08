@@ -1,0 +1,157 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and a tenure of 1 to 5 years who has been dismissed without notice, you are protected under Ethiopian Labour Proclamation No. 1156/2019. Your employer must have a lawful ground for termination and provide proper notice or payment in lieu thereof, unless dismissed for gross misconduct under Article 29. You have the right to challenge unlawful termination and claim severance pay and compensation.",
+    "key_points": [
+      {
+        "claim": "An indefinite period employment contract may be terminated by the employer only on grounds specified in the Proclamation, such as worker's lack of ability, conduct, organizational restructuring, or other lawful grounds.",
+        "article": 26,
+        "sub_article": "1",
+        "quote": "A contract of employment for an indefinite period may be terminated by either party giving notice in conformity with this Proclamation."
+      },
+      {
+        "claim": "For an employee with 2 years of service, the employer must provide a notice period of 2 months, or pay wages in lieu of notice.",
+        "article": 35,
+        "sub_article": "1(b)",
+        "quote": "The periods of notice to be given under Article 35 shall be: [...] two months if the duration of service is between one and five years."
+      },
+      {
+        "claim": "An employee whose contract is unlawfully terminated is entitled to severance pay and compensation for unjustified termination.",
+        "article": 43,
+        "sub_article": "1",
+        "quote": "Where a worker is dismissed without complying with the requirements of this Proclamation relating to termination, the court or the labor dispute settlement tribunal shall order the reinstatement of the worker or the payment of compensation."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request written reasons and documentation for your dismissal from your employer.",
+        "article": 32
+      },
+      {
+        "item": "Calculate your entitlement to severance pay and payment in lieu of notice based on your 2 years of service.",
+        "article": 39
+      },
+      {
+        "item": "File a complaint with the labor division of the First Instance Court or the competent labor dispute settlement body if you believe the dismissal was unlawful or unjustified.",
+        "article": 138
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "A claim for a grievance regarding dismissal must be instituted within three months from the date of the decision or the date the dispute arose.",
+        "article": 143
+      }
+    ],
+    "who_to_approach": [
+      "Employer (HR or Management)",
+      "Ministry of Labour and Skills or local labor inspectorate/conciliation body",
+      "First Instance Court having labor jurisdiction"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 7,
+    "passed_citations": 4,
+    "failed_citations": 3,
+    "hallucinated_citations": 3,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 26,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": null,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 35,
+        "sub_article": "1(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": null,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 35"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 43,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": null,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 43"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 32,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": null,
+        "quote_found": null,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 39,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": null,
+        "quote_found": null,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 138,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": null,
+        "quote_found": null,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": null,
+        "quote_found": null,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 2798,
+  "tokens": {
+    "prompt_tokens": 330,
+    "output_tokens": 666,
+    "total_tokens": 996
+  }
+}

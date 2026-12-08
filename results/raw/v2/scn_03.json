@@ -1,0 +1,160 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopia's Labour Proclamation No. 1156/2019, a pregnant worker is granted 30 consecutive days of pre-natal leave with pay and 90 consecutive days of post-natal leave with pay. Additionally, employers are prohibited from terminating the contract of employment of a woman during her pregnancy and until four months after her confinement, except for specific non-pregnancy-related disciplinary or operational reasons.",
+    "key_points": [
+      {
+        "claim": "Pregnant workers are granted 30 consecutive days of pre-natal leave with pay and 90 consecutive days of post-natal leave with pay.",
+        "article": 88,
+        "sub_article": "3",
+        "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
+      },
+      {
+        "claim": "If a pregnant worker does not deliver within the 30 working days of pre-natal leave, she is entitled to an additional leave until her confinement.",
+        "article": 88,
+        "sub_article": "4",
+        "quote": "Where a pregnant worker does not deliver within the 30 working days of her pre-natal leave, she is entitled to an additional leave until her confinement in accordance with Sub-Article (2) of this Article."
+      },
+      {
+        "claim": "If birth occurs before the expiry of the pre-natal leave, the 90 working days of post-natal leave shall commence.",
+        "article": 88,
+        "sub_article": "4",
+        "quote": "However, if birth takes place before the expiry of the pre-natal leave, the 90 working days of post-natal leave shall commence."
+      },
+      {
+        "claim": "An employer is prohibited from terminating the employment contract of a woman during her pregnancy and until four months after her confinement.",
+        "article": 87,
+        "sub_article": "6",
+        "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
+      },
+      {
+        "claim": "Pregnancy is not a legitimate ground for the termination of a contract of employment.",
+        "article": 26,
+        "sub_article": "2",
+        "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: [...] Pregnancy"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request pre-natal leave of 30 consecutive days with pay.",
+        "article": 88
+      },
+      {
+        "item": "Provide a medical certificate if required for medical examination leave connected with pregnancy.",
+        "article": 88
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    88,
+    87,
+    17,
+    29,
+    26
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 7,
+    "passed_citations": 6,
+    "failed_citations": 1,
+    "hallucinated_citations": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 88,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 88,
+        "sub_article": "4",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 88,
+        "sub_article": "4",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 3,
+        "article": 87,
+        "sub_article": "6",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 4,
+        "article": 26,
+        "sub_article": "2",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": true,
+        "quote_found": null,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": true,
+        "quote_found": null,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 11069,
+  "tokens": {
+    "prompt_tokens": 1462,
+    "output_tokens": 696,
+    "total_tokens": 2158
+  }
+}

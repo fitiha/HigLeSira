@@ -1,0 +1,144 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "unclear",
+    "summary": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+    "key_points": [
+      {
+        "claim": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(2)(d)",
+        "quote": "d) contracts of personal service ;"
+      },
+      {
+        "claim": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(3)(c)",
+        "quote": "c) the Council of Ministers shall issue Regulation\ngoverning conditions of work applicable to personal\nservices"
+      },
+      {
+        "claim": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+        "article": 2,
+        "sub_article": "2(16)",
+        "quote": "16/ “emplyment of private service” means an\nemployment of a non profite careening,\ncleaning guardianship,gardening, driving and\nother related services for the employer and\nhis family consumption."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [
+      "Labour office (to check if a Council of Ministers regulation applies)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "unclear",
+    "summary": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+    "key_points": [
+      {
+        "claim": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(2)(d)",
+        "quote": "d) contracts of personal service ;"
+      },
+      {
+        "claim": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(3)(c)",
+        "quote": "c) the Council of Ministers shall issue Regulation\ngoverning conditions of work applicable to personal\nservices"
+      },
+      {
+        "claim": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+        "article": 2,
+        "sub_article": "2(16)",
+        "quote": "16/ “emplyment of private service” means an\nemployment of a non profite careening,\ncleaning guardianship,gardening, driving and\nother related services for the employer and\nhis family consumption."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [
+      "Labour office (to check if a Council of Ministers regulation applies)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    3,
+    2
+  ],
+  "gate_result": {
+    "result": "unclear",
+    "reason": "Proclamation No. 1156/2019 states that it does not apply to contracts of personal service, and separately provides that the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; please check with the labour office.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(2)(d)",
+        "title": "Scope of Application",
+        "quote": "d) contracts of personal service ;"
+      },
+      {
+        "article_number": 3,
+        "sub_article": "3(3)(c)",
+        "title": "Scope of Application",
+        "quote": "c) the Council of Ministers shall issue Regulation\ngoverning conditions of work applicable to personal\nservices"
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(16)",
+        "title": "Definitions",
+        "quote": "16/ “emplyment of private service” means an\nemployment of a non profite careening,\ncleaning guardianship,gardening, driving and\nother related services for the employer and\nhis family consumption."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "hallucinated_citations": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "3(2)(d)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 3,
+        "sub_article": "3(3)(c)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 2,
+        "sub_article": "2(16)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": true,
+        "quote_found": true,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 10,
+  "tokens": {
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  }
+}

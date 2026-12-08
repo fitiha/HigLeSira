@@ -1,0 +1,10 @@
+topic,version,n,article_hit,applicability_accuracy,hallucination_rate
+applicability,v1,1,1.0000,0.0000,1.0000
+applicability,v2,1,1.0000,1.0000,0.5000
+applicability,v3,1,1.0000,1.0000,0.0000
+dismissed,v1,1,1.0000,1.0000,0.4286
+dismissed,v2,1,1.0000,1.0000,0.0000
+dismissed,v3,1,1.0000,1.0000,0.1000
+pregnancy_maternity,v1,1,1.0000,1.0000,0.5000
+pregnancy_maternity,v2,1,1.0000,1.0000,0.1429
+pregnancy_maternity,v3,1,1.0000,1.0000,0.1667

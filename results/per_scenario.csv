@@ -1,0 +1,13 @@
+id,version,topic,article_hit,recall,precision,hallucination_rate,applicability_accuracy,deadline_accuracy,latency_ms,tokens
+scn_01,v1,applicability,1,0.5000,1.0000,1.0000,0,,4755,541
+scn_01,v2,applicability,1,0.5000,1.0000,0.5000,1,,9552,2490
+scn_01,v3,applicability,1,1.0000,1.0000,0.0000,1,,10,0
+scn_01,v3_pre_verifier,applicability,1,1.0000,1.0000,0.0000,1,,10,0
+scn_02,v1,dismissed,1,0.2500,0.1429,0.4286,1,0,2798,996
+scn_02,v2,dismissed,1,0.2500,1.0000,0.0000,1,0,6276,2199
+scn_02,v3,dismissed,1,0.5000,1.0000,0.1000,1,0,9240,4293
+scn_02,v3_pre_verifier,dismissed,1,1.0000,1.0000,0.1000,1,1,9240,4293
+scn_03,v1,pregnancy_maternity,1,0.6667,1.0000,0.5000,1,1,5127,787
+scn_03,v2,pregnancy_maternity,1,1.0000,1.0000,0.1429,1,1,11069,2158
+scn_03,v3,pregnancy_maternity,1,0.6667,1.0000,0.1667,1,1,16530,4673
+scn_03,v3_pre_verifier,pregnancy_maternity,1,1.0000,1.0000,0.1667,1,1,16530,4673

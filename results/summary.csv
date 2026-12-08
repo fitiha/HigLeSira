@@ -1,0 +1,5 @@
+version,n,article_hit_mean,article_hit_ci_low,article_hit_ci_high,recall_mean,recall_ci_low,recall_ci_high,precision_mean,precision_ci_low,precision_ci_high,hallucination_mean,hallucination_ci_low,hallucination_ci_high,applicability_mean,applicability_ci_low,applicability_ci_high,deadline_accuracy_mean,avg_latency_ms,avg_tokens
+v1,3,1.0000,1.0000,1.0000,0.4722,0.2500,0.6667,0.7143,0.1429,1.0000,0.6429,0.4286,1.0000,0.6667,0.0000,1.0000,0.5000,4227,775
+v2,3,1.0000,1.0000,1.0000,0.5833,0.2500,1.0000,1.0000,1.0000,1.0000,0.2143,0.0000,0.5000,1.0000,1.0000,1.0000,0.5000,8966,2282
+v3_pre_verifier,3,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0.0889,0.0000,0.1667,1.0000,1.0000,1.0000,1.0000,8593,2989
+v3,3,1.0000,1.0000,1.0000,0.7222,0.5000,1.0000,1.0000,1.0000,1.0000,0.0889,0.0000,0.1667,1.0000,1.0000,1.0000,0.5000,8593,2989

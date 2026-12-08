@@ -1,0 +1,53 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "no",
+    "summary": "According to the Ethiopian Labour Proclamation No. 1156/2019, the law does not apply to persons employed in domestic service, which includes housemaids. Therefore, the general provisions of the Labour Proclamation do not cover your employment.",
+    "key_points": [
+      {
+        "claim": "The Labour Proclamation does not apply to domestic service.",
+        "article": 3,
+        "sub_article": "2(h)",
+        "quote": "This Proclamation shall not apply to: [...] a person whose employment relation is governed by special law such as [...] domestic service."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [
+      "Appropriate authorities handling matters outside the general labour proclamation or relevant civil law authorities"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 1,
+    "passed_citations": 0,
+    "failed_citations": 1,
+    "hallucinated_citations": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "2(h)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": null,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 3"
+        ]
+      }
+    ]
+  },
+  "latency_ms": 4755,
+  "tokens": {
+    "prompt_tokens": 324,
+    "output_tokens": 217,
+    "total_tokens": 541
+  }
+}

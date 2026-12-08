@@ -1,0 +1,107 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, a pregnant woman worker is entitled to a total of 98 consecutive days of maternity leave (30 days preceding the presumed date of confinement and 68 days after birth). Furthermore, it is strictly prohibited to terminate the employment contract of a female worker due to pregnancy or the delivery of a child.",
+    "key_points": [
+      {
+        "claim": "A pregnant woman is entitled to 30 consecutive days of prenatal leave and 68 consecutive days of postnatal leave, totaling 98 days.",
+        "article": 88,
+        "sub_article": "1",
+        "quote": "A pregnant female worker shall be granted a period of 30 consecutive days of pre-natal leave before the presumed date of confinement and a period of 68 consecutive days of leave after her confinement."
+      },
+      {
+        "claim": "It is prohibited to terminate an employment contract due to pregnancy or delivery.",
+        "article": 26,
+        "sub_article": "2",
+        "quote": "The following grounds shall not constitute legitimate grounds for the termination of an employment contract: ... b) pregnancy, or delivery of a child;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Submit a medical certificate confirming your pregnancy and the presumed date of confinement to your employer to commence pre-natal leave.",
+        "article": 88
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Pre-natal leave begins 30 consecutive days before the presumed date of confinement.",
+        "article": 88
+      }
+    ],
+    "who_to_approach": [
+      "Employer or HR Department",
+      "Ministry of Labour and Skills (or regional labor bureau)",
+      "Labour Division of the court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "hallucinated_citations": 2,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 88,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": null,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 88"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 26,
+        "sub_article": "2",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_retrieved_context": null,
+        "quote_found": false,
+        "reasons": [
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": null,
+        "quote_found": null,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_retrieved_context": null,
+        "quote_found": null,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5127,
+  "tokens": {
+    "prompt_tokens": 334,
+    "output_tokens": 453,
+    "total_tokens": 787
+  }
+}
