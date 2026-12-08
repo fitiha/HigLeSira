@@ -1,0 +1,232 @@
+[
+  {
+    "id": "chk_worker_dismissed",
+    "conditions": {
+      "role": "worker",
+      "situations": [
+        "dismissed"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 27(2)",
+      "Article 12(8)",
+      "Article 36",
+      "Article 138(1)",
+      "Article 163(2)"
+    ],
+    "plain_explanation": "Steps for a dismissed worker: request written reasons (Art. 27(2)) and service certificate (Art. 12(8)), track the 7-working-day final pay deadline (Art. 36), and file within 3 months for reinstatement (Art. 163(2)) or 6 months for termination pay (Art. 163(4)) at a competent labour division court (Art. 138(1)).",
+    "what_to_document": [
+      "Written statement specifying reasons for and date of termination (Article 27(2)).",
+      "Certificate of service stating type of work, length of service, and wage (Article 12(8)).",
+      "Employment contract, payslips, and attendance/warning records (general practice, not stated in the law)."
+    ],
+    "who_to_approach": [
+      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law).",
+      "Labour division of a competent court (Article 138(1)) or Ministry/appropriate authority labour inspection service (Article 177)."
+    ],
+    "steps_in_order": [
+      "1. Request written reasons for termination (Article 27(2)) and free certificate of service (Article 12(8)).",
+      "2. Check if wages and termination payments are paid within 7 working days (Article 36).",
+      "3. Attempt workplace/union resolution if applicable (general practice, not stated in the law).",
+      "4. File a claim with the labour division court within 3 months for reinstatement (Article 163(2)) or 6 months for termination payments (Article 163(4))."
+    ],
+    "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\n2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+    "verified": false
+  },
+  {
+    "id": "chk_employer_dismissed",
+    "conditions": {
+      "role": "employer",
+      "situations": [
+        "dismissed"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 27(2)",
+      "Article 27(3)",
+      "Article 12(8)",
+      "Article 36"
+    ],
+    "plain_explanation": "Steps for an employer terminating a contract: ensure lawful grounds and act within 30 working days if terminating without notice (Art. 27(3)), give written reasons (Art. 27(2)), issue a free certificate of service (Art. 12(8)), and pay all due amounts within 7 working days (Art. 36).",
+    "what_to_document": [
+      "Written statement specifying reasons for and date of termination (Article 27(2)).",
+      "Written warnings if relying on lateness or absence under Article 27(1)(a)-(b).",
+      "Certificate of service (Article 12(8)) and final settlement receipt (general practice, not stated in the law)."
+    ],
+    "who_to_approach": [
+      "Worker and, where applicable, trade union representatives (general practice, not stated in the law).",
+      "Ministry or appropriate authority if conducting a workforce reduction or suspension (Articles 19, 29)."
+    ],
+    "steps_in_order": [
+      "1. Verify lawful ground and check the 30-working-day lapse rule for termination without notice (Article 27(3)).",
+      "2. Deliver a written statement of reasons and termination date (Article 27(2)).",
+      "3. Issue a free certificate of service (Article 12(8)).",
+      "4. Pay wages and termination dues within 7 working days (Article 36)."
+    ],
+    "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n3/ The right of an employer to terminate contract\nof employment in accordance with this\nArticle, shall lapse after thrity working days\nfrom the date the employer knew the\nexistence of a ground for the termination.\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+    "verified": false
+  },
+  {
+    "id": "chk_worker_unpaid_wages",
+    "conditions": {
+      "role": "worker",
+      "situations": [
+        "unpaid_wages",
+        "overtime"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 12(2)",
+      "Article 55",
+      "Article 163(3)",
+      "Article 177"
+    ],
+    "plain_explanation": "Steps for unpaid wages or overtime: verify wage/overtime records, raise the issue with the employer, and file a claim within 6 months from the date payment became due (Art. 163(3)).",
+    "what_to_document": [
+      "Employment contract, payslips, bank transfer records, and hours/overtime logs (general practice, not stated in the law).",
+      "Employer's register of wages/leave/work records where available (Article 12(7), 12(10))."
+    ],
+    "who_to_approach": [
+      "Employer payroll/HR in writing (general practice, not stated in the law).",
+      "Labour Inspection Service (Article 177) or labour division of a competent court (Article 138(1))."
+    ],
+    "steps_in_order": [
+      "1. Gather contract, payslips, and hours worked records (general practice, not stated in the law).",
+      "2. Send a written payment request to the employer (general practice, not stated in the law).",
+      "3. File a claim within 6 months from the date the wage or overtime payment became due (Article 163(3))."
+    ],
+    "source_quote": "2/ To pay the worker wages and other benefits\nin accordance with this Proclamation or the\ncollective agreement;\n\n3/ Claim by a worker for payment of wage,\nover time or any other payment shall be\nbarred after six months from the date it\nbecomes due.",
+    "verified": false
+  },
+  {
+    "id": "chk_worker_resigning",
+    "conditions": {
+      "role": "worker",
+      "situations": [
+        "resigning"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 31",
+      "Article 33",
+      "Article 34",
+      "Article 12(8)",
+      "Article 36"
+    ],
+    "plain_explanation": "Steps for a resigning worker: give written notice (Art. 34) unless terminating without notice for cause under Art. 32 within 15 working days (Art. 33), obtain a certificate of service (Art. 12(8)), and collect final pay within 7 working days (Art. 36).",
+    "what_to_document": [
+      "Written notice of termination specifying reasons and effective date (Article 34(1)).",
+      "Proof of delivery of notice to the employer (Article 34(2)).",
+      "Certificate of service (Article 12(8))."
+    ],
+    "who_to_approach": [
+      "Employer / immediate supervisor to deliver written notice (Article 34(2)).",
+      "Labour division court if final wages are withheld beyond 7 working days (Articles 36, 38, 138)."
+    ],
+    "steps_in_order": [
+      "1. Prepare and deliver written notice specifying reasons and date (Article 34), or act within 15 working days if resigning for employer fault under Article 32 (Article 33).",
+      "2. Return any employer property to avoid payment extension under Article 36.",
+      "3. Request certificate of service (Article 12(8)) and final payment within 7 working days (Article 36)."
+    ],
+    "source_quote": "A worker's right to terminate his contract of\nemployment in accordance with Article 32 (1) of\nthis Proclamation shall expire after fifteen\nworking days from the date on which the act\noccurred or ceased to exist.\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+    "verified": false
+  },
+  {
+    "id": "chk_employer_resigning",
+    "conditions": {
+      "role": "employer",
+      "situations": [
+        "resigning"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 25(2)",
+      "Article 12(8)",
+      "Article 36"
+    ],
+    "plain_explanation": "Steps for an employer handling a resignation: record any termination by agreement in writing (Art. 25(2)), issue a free certificate of service (Art. 12(8)), and pay due wages/unused leave within 7 working days (Art. 36, 77(4)).",
+    "what_to_document": [
+      "Worker's written resignation notice (Article 34) or written termination agreement (Article 25(2)).",
+      "Certificate of service (Article 12(8)) and final settlement calculation (general practice, not stated in the law)."
+    ],
+    "who_to_approach": [
+      "Worker and HR/payroll to settle final dues and property handover (general practice, not stated in the law)."
+    ],
+    "steps_in_order": [
+      "1. Acknowledge written resignation notice (or execute written agreement under Article 25(2)).",
+      "2. Calculate owed wages and any unused annual leave pay (Article 77(4)).",
+      "3. Issue free certificate of service (Article 12(8)) and pay within 7 working days (Article 36)."
+    ],
+    "source_quote": "2/ termination of employment by agreement\nshall be effective and binding on the\nworker only where it is made in writing.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+    "verified": false
+  },
+  {
+    "id": "chk_worker_pregnancy_maternity",
+    "conditions": {
+      "role": "worker",
+      "situations": [
+        "pregnancy_maternity"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 87",
+      "Article 88(1)",
+      "Article 88(3)",
+      "Article 26(2)(d)"
+    ],
+    "plain_explanation": "Steps for a pregnant worker: obtain medical certificates for checkups and confinement (Art. 88(1)-(2)), request 30 days pre-natal and 90 days post-natal paid leave (Art. 88(3)), and note that pregnancy is not a legitimate ground for termination (Art. 26(2)(d)).",
+    "what_to_document": [
+      "Medical certificate of pregnancy examination / physician recommendation (Article 88(1), 88(2)).",
+      "Written leave request and employer acknowledgment (general practice, not stated in the law)."
+    ],
+    "who_to_approach": [
+      "Employer HR/management to submit medical certificate and leave dates (general practice, not stated in the law).",
+      "Labour Inspection Service (Article 177) or labour division court (Article 138) if leave is denied or dismissal occurs."
+    ],
+    "steps_in_order": [
+      "1. Obtain medical documentation from a physician for checkups and expected delivery (Article 88(1)-(2)).",
+      "2. Request paid time off for medical checkups (Article 88(1)) and 30 days pre-natal + 90 days post-natal leave (Article 88(3)).",
+      "3. If reassigned or dismissed due to pregnancy, seek assistance from Labour Inspection or the labour court (Articles 26(2)(d), 87, 138)."
+    ],
+    "source_quote": "1/ An employer shall grant leave to a pregnant\nworker with pay, for medical examination\nconnected with her pregnancy, provided,\nhowever, that she may be required to\npresent a medical certificate of her examination.\n\n3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.\n\nd) The worker’s Nation, Sex, Religion,\nPolitical outlook, Marital status, Race,\nColor, Family responsibility, Pregnancy\nDisablement or Social status.",
+    "verified": false
+  },
+  {
+    "id": "chk_worker_injury",
+    "conditions": {
+      "role": "worker",
+      "situations": [
+        "injury"
+      ]
+    },
+    "outcome": "checklist",
+    "article_refs": [
+      "Article 95",
+      "Article 96",
+      "Article 105",
+      "Article 12(7)"
+    ],
+    "plain_explanation": "Steps after a workplace injury: seek immediate medical care (Art. 105), ensure the employer records the employment injury (Art. 12(7)), and claim medical/injury benefits regardless of fault (Art. 96).",
+    "what_to_document": [
+      "Employment injury record kept by the employer (Article 12(7)).",
+      "Medical reports, prescriptions, and hospital receipts (general practice, not stated in the law)."
+    ],
+    "who_to_approach": [
+      "Employer / workplace safety officer immediately to report the injury (general practice, not stated in the law).",
+      "Medical board / physician for disablement assessment (Articles 102, 106) and Labour Inspection Service (Article 177)."
+    ],
+    "steps_in_order": [
+      "1. Seek medical care; employer covers medical service expenses under Article 105.",
+      "2. Ensure the injury is logged in the employer's employment injury register (Article 12(7)).",
+      "3. Obtain medical assessment and submit benefit claims under Part Seven, Chapter Three."
+    ],
+    "source_quote": "1/ For the purpose of this Proclamation,\n“occupational injury” means an employment\naccident or occupational disease.\n\nWhere a worker sustains employment injury,\nthe employer shall cover the following medical\nservice expenses:\n1/ General and specialized medical and surgical\ncare;\n2/ Hospital and pharmaceutical care;\n3/ Any necessary prosthetic or orthopedic\nappliances.",
+    "verified": false
+  }
+]
