@@ -58,12 +58,12 @@ async function main(): Promise<void> {
 
   // 2. Short text generation call
   const genResponse = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     contents:
       "In one short sentence, what is Ethiopia's Labour Proclamation No. 1156/2019?",
   });
 
-  console.log("\nGeneration model: gemini-2.5-flash");
+  console.log("\nGeneration model: gemini-3.5-flash-lite");
   console.log("Generation response:", genResponse.text);
 }
 
