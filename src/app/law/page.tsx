@@ -1,0 +1,313 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+
+interface SearchArticleItem {
+  article_number: number;
+  title: string;
+  part: string | null;
+  chapter: string | null;
+  chapter_display: string | null;
+  score?: number;
+  bm25_rank?: number;
+  vector_rank?: number;
+  snippet?: string;
+}
+
+interface ArticleDetail {
+  article_number: number;
+  title: string;
+  part: string | null;
+  chapter_display: string | null;
+  text: string;
+  sub_articles: { number: string; text: string }[];
+}
+
+export default function LawExplorerPage() {
+  const [allArticles, setAllArticles] = useState<SearchArticleItem[]>([]);
+  const [results, setResults] = useState<SearchArticleItem[]>([]);
+  const [query, setQuery] = useState("");
+  const [mode, setMode] = useState<"hybrid" | "keyword" | "vector">("hybrid");
+  const [partFilter, setPartFilter] = useState("");
+  const [chapterFilter, setChapterFilter] = useState("");
+  const [selectedNum, setSelectedNum] = useState<number | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<ArticleDetail | null>(
+    null
+  );
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/search")
+      .then((r) => r.json())
+      .then((d) => {
+        const list = (d.results ?? []) as SearchArticleItem[];
+        setAllArticles(list);
+        setResults(list);
+        if (list.length > 0) setSelectedNum(list[0].article_number);
+      })
+      .catch(() => setError("Could not load articles."));
+  }, []);
+
+  useEffect(() => {
+    if (selectedNum === null) return;
+    fetch(`/api/article/${selectedNum}`)
+      .then((r) => r.json())
+      .then((d) => setSelectedArticle(d as ArticleDetail))
+      .catch(() => setSelectedArticle(null));
+  }, [selectedNum]);
+
+  const parts = useMemo(
+    () => Array.from(new Set(allArticles.map((a) => a.part).filter(Boolean))) as string[],
+    [allArticles]
+  );
+
+  const chapters = useMemo(() => {
+    const filtered = partFilter
+      ? allArticles.filter((a) => a.part === partFilter)
+      : allArticles;
+    const seen = new Map<string, string>();
+    for (const a of filtered) {
+      if (a.chapter) seen.set(a.chapter, a.chapter_display ?? a.chapter);
+    }
+    return Array.from(seen.entries());
+  }, [allArticles, partFilter]);
+
+  const runSearch = async (
+    nextQ = query,
+    nextMode = mode,
+    nextPart = partFilter,
+    nextChapter = chapterFilter
+  ) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const params = new URLSearchParams();
+      if (nextQ.trim()) params.set("q", nextQ.trim());
+      params.set("mode", nextMode);
+      if (nextPart) params.set("part", nextPart);
+      if (nextChapter) params.set("chapter", nextChapter);
+
+      const res = await fetch(`/api/search?${params.toString()}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Search failed.");
+      const list = (data.results ?? []) as SearchArticleItem[];
+      setResults(list);
+      if (list.length > 0) setSelectedNum(list[0].article_number);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Search failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+          Law Explorer
+        </p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+          Labour Proclamation No. 1156/2019
+        </h1>
+        <p className="mt-1 text-sm text-[var(--muted)]">
+          Browse by part and chapter, or search all 193 articles using keyword,
+          meaning-based, or hybrid search.
+        </p>
+      </div>
+
+      {/* Search & Filters */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          runSearch();
+        }}
+        className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3"
+      >
+        <div className="flex flex-wrap gap-2">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search articles (e.g. annual leave, probation, severance)…"
+            className="min-w-[220px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
+          >
+            {loading ? "Searching…" : "Search"}
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5">
+            {(
+              [
+                ["hybrid", "Hybrid"],
+                ["keyword", "Keyword (BM25)"],
+                ["vector", "Meaning (Vector)"],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => {
+                  setMode(m);
+                  if (query.trim()) runSearch(query, m, partFilter, chapterFilter);
+                }}
+                className={`rounded-md px-2.5 py-1 font-medium ${
+                  mode === m
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <select
+            aria-label="Filter by Part"
+            value={partFilter}
+            onChange={(e) => {
+              const p = e.target.value;
+              setPartFilter(p);
+              setChapterFilter("");
+              runSearch(query, mode, p, "");
+            }}
+            className="max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+          >
+            <option value="">All Parts</option>
+            {parts.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Filter by Chapter"
+            value={chapterFilter}
+            onChange={(e) => {
+              const c = e.target.value;
+              setChapterFilter(c);
+              runSearch(query, mode, partFilter, c);
+            }}
+            className="max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+          >
+            <option value="">All Chapters</option>
+            {chapters.map(([raw, disp]) => (
+              <option key={raw} value={raw}>
+                {disp}
+              </option>
+            ))}
+          </select>
+        </div>
+      </form>
+
+      {error && (
+        <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+          {error}
+        </div>
+      )}
+
+      {/* Split List + Article Reader */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-5 space-y-2 max-h-[65vh] overflow-y-auto pr-1">
+          <p className="text-xs font-medium text-[var(--muted)]">
+            Showing {results.length} article{results.length === 1 ? "" : "s"}
+          </p>
+          {results.map((item) => {
+            const active = selectedNum === item.article_number;
+            return (
+              <button
+                key={item.article_number}
+                type="button"
+                onClick={() => setSelectedNum(item.article_number)}
+                className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
+                  active
+                    ? "border-[var(--accent)] bg-[var(--accent)]/10"
+                    : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                    Article {item.article_number}
+                  </span>
+                  {item.score !== undefined && (
+                    <span className="font-mono text-[11px] text-[var(--muted)]">
+                      score {item.score.toFixed(3)}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                  {item.title}
+                </div>
+                {item.chapter_display && (
+                  <div className="mt-1 text-[11px] text-[var(--muted)]">
+                    {item.chapter_display}
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="lg:col-span-7">
+          {selectedArticle ? (
+            <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
+                <div>
+                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                    Article {selectedArticle.article_number}
+                  </span>
+                  <h2 className="mt-1 text-xl font-bold">
+                    {selectedArticle.title}
+                  </h2>
+                  <p className="mt-1 text-xs text-[var(--muted)]">
+                    {[selectedArticle.part, selectedArticle.chapter_display]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                </div>
+                <Link
+                  href={`/law/${selectedArticle.article_number}`}
+                  className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]"
+                >
+                  Permalink →
+                </Link>
+              </div>
+
+              {selectedArticle.sub_articles.length > 0 ? (
+                <div className="space-y-3">
+                  {selectedArticle.sub_articles.map((sub) => (
+                    <div
+                      key={sub.number}
+                      className="rounded-lg bg-[var(--surface-muted)]/60 p-3 text-sm leading-relaxed whitespace-pre-wrap"
+                    >
+                      <span className="font-semibold text-[var(--accent)]">
+                        {sub.number}/{" "}
+                      </span>
+                      {sub.text}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="whitespace-pre-wrap text-sm leading-relaxed">
+                  {selectedArticle.text}
+                </div>
+              )}
+            </article>
+          ) : (
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted)]">
+              Select an article to read its full text.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
