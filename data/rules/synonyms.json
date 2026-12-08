@@ -1,0 +1,22 @@
+{
+  "salary": ["wage", "wages"],
+  "pay": ["wage", "wages", "payment"],
+  "paycheck": ["wage", "wages"],
+  "fired": ["termination", "dismissal"],
+  "sacked": ["termination", "dismissal"],
+  "laid off": ["termination", "reduction of workforce", "redundancy"],
+  "housemaid": ["personal service", "private service"],
+  "domestic worker": ["personal service", "private service"],
+  "maid": ["personal service", "private service"],
+  "resign": ["termination", "notice"],
+  "resignation": ["termination", "notice"],
+  "quit": ["termination", "notice"],
+  "pregnant": ["pregnancy", "maternity"],
+  "maternity": ["maternity", "pregnant", "pre-natal", "post-natal"],
+  "hurt at work": ["occupational injury", "employment injury"],
+  "accident": ["occupational injury", "employment accident"],
+  "time limit": ["period of limitation"],
+  "deadline": ["period of limitation"],
+  "sue": ["claim", "labour division", "labour court"],
+  "severance": ["severance pay"]
+}
