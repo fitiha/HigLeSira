@@ -13,6 +13,7 @@
       2,
       3
     ],
+    "gold_deadline_articles": [],
     "applies": "unclear",
     "expected_deadline": "none",
     "topic": "applicability",
@@ -34,6 +35,10 @@
       36,
       163
     ],
+    "gold_deadline_articles": [
+      36,
+      163
+    ],
     "applies": "yes",
     "expected_deadline": "7 working days for final pay; 3 months for reinstatement; 6 months for termination pay",
     "topic": "dismissed",
@@ -52,6 +57,9 @@
     "gold_articles": [
       26,
       87,
+      88
+    ],
+    "gold_deadline_articles": [
       88
     ],
     "applies": "yes",

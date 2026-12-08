@@ -75,6 +75,21 @@ function main(): void {
       }
     }
 
+    const goldDeadlineRaw = String(row.gold_deadline_articles ?? "");
+    const goldDeadlineNums = goldDeadlineRaw
+      .split(/[;|]/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((s) => Number(s));
+
+    for (const num of goldDeadlineNums) {
+      if (!Number.isInteger(num) || !validArticleNumbers.has(num)) {
+        throw new Error(
+          `Scenario '${String(row.id)}' references invalid gold deadline article: ${num}`
+        );
+      }
+    }
+
     if (!["yes", "no", "unclear"].includes(String(row.applies))) {
       throw new Error(
         `Scenario '${String(row.id)}' has invalid applies value: ${String(row.applies)}`
@@ -82,6 +97,7 @@ function main(): void {
     }
 
     row.gold_articles = goldNums;
+    row.gold_deadline_articles = goldDeadlineNums;
     row.situations = String(row.situations ?? "")
       .split(/[;|]/)
       .map((s) => s.trim())
