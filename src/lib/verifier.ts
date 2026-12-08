@@ -11,7 +11,7 @@ export interface KeyPointItem {
 
 export interface ChecklistItem {
   item: string;
-  article?: number;
+  article?: number | null;
 }
 
 export interface DeadlineItem {
@@ -38,8 +38,10 @@ export interface CitationCheckDetail {
   passed: boolean;
   article_exists: boolean;
   sub_article_exists: boolean | null;
-  in_retrieved_context: boolean | null;
+  in_allowed_context: boolean | null;
   quote_found: boolean | null;
+  is_fabricated: boolean;
+  is_unsupported_context: boolean;
   reasons: string[];
 }
 
@@ -47,7 +49,9 @@ export interface VerifierReport {
   total_citations: number;
   passed_citations: number;
   failed_citations: number;
-  hallucinated_citations: number;
+  fabricated_citations: number;
+  unsupported_context_citations: number;
+  non_legal_items: number;
   removed_count: number;
   details: CitationCheckDetail[];
 }
@@ -76,50 +80,55 @@ function levenshtein(a: string, b: string): number {
     curr[0] = i;
     for (let j = 1; j <= n; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(
-        prev[j] + 1,
-        curr[j - 1] + 1,
-        prev[j - 1] + cost
-      );
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
     }
     [prev, curr] = [curr, prev];
   }
   return prev[n];
 }
 
+function segmentAppearsInArticle(normSeg: string, normA: string): boolean {
+  if (normA.includes(normSeg)) return true;
+
+  const qWords = normSeg.split(" ");
+  const aWords = normA.split(" ");
+  if (qWords.length < 4 || aWords.length < qWords.length) return false;
+
+  const maxEdits = Math.min(3, Math.max(1, Math.floor(normSeg.length * 0.04)));
+  const firstWord = qWords[0];
+  const secondWord = qWords[1];
+
+  for (let i = 0; i <= aWords.length - qWords.length; i++) {
+    if (aWords[i] !== firstWord && aWords[i + 1] !== secondWord) continue;
+    const windowStr = aWords.slice(i, i + qWords.length).join(" ");
+    if (Math.abs(windowStr.length - normSeg.length) > maxEdits) continue;
+    if (levenshtein(normSeg, windowStr) <= maxEdits) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
- * Check if `quote` appears verbatim (or within a tiny edit distance for PDF kerning/typos)
- * inside `articleText`. Never accepts paraphrases.
+ * Split quote on ellipsis ("...", "…") and bracketed edits ("[the worker]"),
+ * requiring every segment of 4+ words to appear verbatim in `articleText`
+ * (after whitespace, quote-mark, and punctuation normalization).
+ * Rejects paraphrases and short (<4 word) fragments.
  */
 export function quoteAppearsInArticle(
   quote: string,
   articleText: string
 ): boolean {
-  const normQ = normalizeForQuoteMatch(quote);
+  const rawSegments = quote.split(/\.\.\.|…|\[[^\]]*\]/g);
   const normA = normalizeForQuoteMatch(articleText);
 
-  if (normQ.length < 10) return false;
-  if (normA.includes(normQ)) return true;
+  const longSegments = rawSegments
+    .map((s) => normalizeForQuoteMatch(s))
+    .filter((s) => s.split(" ").filter(Boolean).length >= 4);
 
-  // Small edit distance check on word-aligned sliding windows
-  const qWords = normQ.split(" ");
-  const aWords = normA.split(" ");
-  if (qWords.length < 3 || aWords.length < qWords.length) return false;
+  if (longSegments.length === 0) return false;
 
-  const maxEdits = Math.min(4, Math.max(1, Math.floor(normQ.length * 0.05)));
-  const firstWord = qWords[0];
-
-  for (let i = 0; i <= aWords.length - qWords.length; i++) {
-    // Anchor on first or second word to keep runtime fast
-    if (aWords[i] !== firstWord && aWords[i + 1] !== qWords[1]) continue;
-    const windowStr = aWords.slice(i, i + qWords.length).join(" ");
-    if (Math.abs(windowStr.length - normQ.length) > maxEdits) continue;
-    if (levenshtein(normQ, windowStr) <= maxEdits) {
-      return true;
-    }
-  }
-
-  return false;
+  return longSegments.every((seg) => segmentAppearsInArticle(seg, normA));
 }
 
 function parseArticleNum(val: unknown): number {
@@ -131,10 +140,7 @@ function parseArticleNum(val: unknown): number {
   return -1;
 }
 
-function checkSubArticleExists(
-  article: Article,
-  subRef: string
-): boolean {
+function checkSubArticleExists(article: Article, subRef: string): boolean {
   const m = subRef.match(/\d+/);
   if (!m) return false;
   const subNum = m[0];
@@ -144,8 +150,8 @@ function checkSubArticleExists(
 export function verifyAnswerCitations(
   answer: GeneratedAnswer,
   options: {
-    retrievedArticles?: number[];
-    checkRetrievedContext: boolean;
+    allowedArticles?: number[];
+    checkAllowedContext: boolean;
     articlesPath?: string;
   }
 ): VerifierReport {
@@ -156,9 +162,10 @@ export function verifyAnswerCitations(
   const byNum = new Map<number, Article>(
     articles.map((a) => [a.article_number, a])
   );
-  const retrievedSet = new Set(options.retrievedArticles ?? []);
+  const allowedSet = new Set(options.allowedArticles ?? []);
 
   const details: CitationCheckDetail[] = [];
+  let nonLegalItems = 0;
 
   // 1. Key points
   (answer.key_points ?? []).forEach((kp, idx) => {
@@ -183,20 +190,25 @@ export function verifyAnswerCitations(
       }
     }
 
-    let in_retrieved_context: boolean | null = null;
-    if (options.checkRetrievedContext) {
-      in_retrieved_context = retrievedSet.has(artNum);
-      if (!in_retrieved_context) {
-        reasons.push(`Article ${artNum} was not in the retrieved context`);
-      }
-    }
-
     const quote_found = article
       ? quoteAppearsInArticle(kp.quote ?? "", `${article.title}\n${article.text}`)
       : false;
     if (!quote_found) {
       reasons.push(`Quote not found verbatim in Article ${artNum}`);
     }
+
+    let in_allowed_context: boolean | null = null;
+    if (options.checkAllowedContext) {
+      in_allowed_context = allowedSet.has(artNum);
+      if (!in_allowed_context) {
+        reasons.push(`Article ${artNum} is outside the allowed context`);
+      }
+    }
+
+    const is_fabricated =
+      !article_exists || sub_article_exists === false || quote_found === false;
+    const is_unsupported_context =
+      !is_fabricated && in_allowed_context === false;
 
     details.push({
       kind: "key_point",
@@ -206,15 +218,21 @@ export function verifyAnswerCitations(
       passed: reasons.length === 0,
       article_exists,
       sub_article_exists,
-      in_retrieved_context,
+      in_allowed_context,
       quote_found,
+      is_fabricated,
+      is_unsupported_context,
       reasons,
     });
   });
 
-  // 2. Checklist items with article
+  // 2. Checklist items (null/undefined article = non-legal item)
   (answer.checklist ?? []).forEach((chk, idx) => {
-    if (chk.article === undefined || chk.article === null) return;
+    if (chk.article === undefined || chk.article === null) {
+      nonLegalItems += 1;
+      return;
+    }
+
     const artNum = parseArticleNum(chk.article);
     const article = byNum.get(artNum);
     const reasons: string[] = [];
@@ -224,13 +242,17 @@ export function verifyAnswerCitations(
       reasons.push(`Article ${artNum} does not exist in articles.json`);
     }
 
-    let in_retrieved_context: boolean | null = null;
-    if (options.checkRetrievedContext) {
-      in_retrieved_context = retrievedSet.has(artNum);
-      if (!in_retrieved_context) {
-        reasons.push(`Article ${artNum} was not in the retrieved context`);
+    let in_allowed_context: boolean | null = null;
+    if (options.checkAllowedContext) {
+      in_allowed_context = allowedSet.has(artNum);
+      if (!in_allowed_context) {
+        reasons.push(`Article ${artNum} is outside the allowed context`);
       }
     }
+
+    const is_fabricated = !article_exists;
+    const is_unsupported_context =
+      !is_fabricated && in_allowed_context === false;
 
     details.push({
       kind: "checklist",
@@ -239,8 +261,10 @@ export function verifyAnswerCitations(
       passed: reasons.length === 0,
       article_exists,
       sub_article_exists: null,
-      in_retrieved_context,
+      in_allowed_context,
       quote_found: null,
+      is_fabricated,
+      is_unsupported_context,
       reasons,
     });
   });
@@ -256,13 +280,17 @@ export function verifyAnswerCitations(
       reasons.push(`Article ${artNum} does not exist in articles.json`);
     }
 
-    let in_retrieved_context: boolean | null = null;
-    if (options.checkRetrievedContext) {
-      in_retrieved_context = retrievedSet.has(artNum);
-      if (!in_retrieved_context) {
-        reasons.push(`Article ${artNum} was not in the retrieved context`);
+    let in_allowed_context: boolean | null = null;
+    if (options.checkAllowedContext) {
+      in_allowed_context = allowedSet.has(artNum);
+      if (!in_allowed_context) {
+        reasons.push(`Article ${artNum} is outside the allowed context`);
       }
     }
+
+    const is_fabricated = !article_exists;
+    const is_unsupported_context =
+      !is_fabricated && in_allowed_context === false;
 
     details.push({
       kind: "deadline",
@@ -271,23 +299,26 @@ export function verifyAnswerCitations(
       passed: reasons.length === 0,
       article_exists,
       sub_article_exists: null,
-      in_retrieved_context,
+      in_allowed_context,
       quote_found: null,
+      is_fabricated,
+      is_unsupported_context,
       reasons,
     });
   });
 
   const passed = details.filter((d) => d.passed).length;
   const failed = details.length - passed;
-  const hallucinated = details.filter(
-    (d) => !d.article_exists || d.quote_found === false
-  ).length;
+  const fabricated = details.filter((d) => d.is_fabricated).length;
+  const unsupported = details.filter((d) => d.is_unsupported_context).length;
 
   return {
     total_citations: details.length,
     passed_citations: passed,
     failed_citations: failed,
-    hallucinated_citations: hallucinated,
+    fabricated_citations: fabricated,
+    unsupported_context_citations: unsupported,
+    non_legal_items: nonLegalItems,
     removed_count: 0,
     details,
   };
