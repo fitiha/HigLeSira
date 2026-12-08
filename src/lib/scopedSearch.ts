@@ -17,6 +17,7 @@ export interface ScopedSearchResult extends SearchComparison {
   applicability: ApplicabilityAssessment;
   route: TopicRoute;
   chapters_used: string[];
+  chapters_display: string[];
   included_coverage_articles: boolean;
   fallback_to_global: boolean;
   expanded_query: string;
@@ -96,6 +97,9 @@ export async function scopedSearch(
     chapters_used: fallbackToGlobal
       ? ["ALL (global fallback)"]
       : route.chapters,
+    chapters_display: fallbackToGlobal
+      ? ["ALL (global fallback)"]
+      : route.chapters_display,
     included_coverage_articles: isCoverageQuestion,
     fallback_to_global: fallbackToGlobal,
     expanded_query: expandedQuery,

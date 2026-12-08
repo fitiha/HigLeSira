@@ -89,7 +89,7 @@ async function main(): Promise<void> {
     console.log(`CASE: ${tc.label}`);
     console.log(`Question: "${tc.question}"`);
     const profile = validateProfile(tc.profile);
-    const res = await scopedSearch(profile, tc.question, { topK: 5 });
+    const res = await scopedSearch(profile, tc.question, { topK: 8 });
 
     console.log(`Applicability Gate: ${res.applicability.result}`);
     console.log(`Gate Reason: ${res.applicability.reason}`);
@@ -98,7 +98,7 @@ async function main(): Promise<void> {
         .map((q) => `Art. ${q.sub_article}`)
         .join(", ")}`
     );
-    console.log(`Chapters Used: ${res.chapters_used.join(" | ")}`);
+    console.log(`Chapters Used: ${res.chapters_display.join(" | ")}`);
     console.log(`Included Coverage Articles (2 & 3): ${res.included_coverage_articles}`);
     if (res.matched_synonyms.length > 0) {
       console.log(`Matched Synonyms: ${res.matched_synonyms.join("; ")}`);
@@ -110,7 +110,7 @@ async function main(): Promise<void> {
       );
     }
 
-    console.log("[Hybrid Top 5]");
+    console.log("[Hybrid Top 8]");
     for (const r of res.hybridTop) {
       console.log(
         `  ${r.fused_rank}. Article ${r.article_number}: ${r.title} [bm25_rank=${r.bm25_rank}, vec_rank=${r.vector_rank}, rrf=${r.fused_score.toFixed(5)}]`

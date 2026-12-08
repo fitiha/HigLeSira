@@ -85,7 +85,7 @@ export function assessApplicability(
       return {
         result: "does_not_apply",
         reason:
-          "Labour Proclamation No. 1156/2019 does not apply where the employee is a managerial employee as defined in Article 2(10).",
+          "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
         quotes: [getSubQuote(art3, "2", "c"), getSubQuote(art2, "10")],
       };
 
