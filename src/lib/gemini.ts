@@ -188,28 +188,39 @@ export interface GenerateOptions {
   minDelayMs?: number;
 }
 
-export async function generateText(
+export interface TokenUsage {
+  prompt_tokens: number;
+  output_tokens: number;
+  total_tokens: number;
+}
+
+export interface GenerateResult {
+  text: string;
+  usage: TokenUsage;
+}
+
+export async function generateTextWithUsage(
   prompt: string,
   options: GenerateOptions = {}
-): Promise<string> {
+): Promise<GenerateResult> {
   const model = options.model ?? GENERATION_MODEL;
   const minDelayMs = options.minDelayMs ?? DEFAULT_MIN_DELAY_MS;
 
   const key = cacheKey({
-    kind: "generate",
+    kind: "generate_v2",
     model,
     systemInstruction: options.systemInstruction ?? null,
     temperature: options.temperature ?? null,
     prompt,
   });
 
-  const cached = readCache<{ text: string }>(key);
-  if (cached && typeof cached.text === "string") {
-    return cached.text;
+  const cached = readCache<GenerateResult>(key);
+  if (cached && typeof cached.text === "string" && cached.usage) {
+    return cached;
   }
 
   const ai = getClient();
-  const text = await callWithRateLimitAndRetry(async () => {
+  const result = await callWithRateLimitAndRetry(async () => {
     const res = await ai.models.generateContent({
       model,
       contents: prompt,
@@ -222,9 +233,26 @@ export async function generateText(
           : {}),
       },
     });
-    return res.text ?? "";
+    const meta = res.usageMetadata;
+    const usage: TokenUsage = {
+      prompt_tokens: meta?.promptTokenCount ?? 0,
+      output_tokens: meta?.candidatesTokenCount ?? 0,
+      total_tokens: meta?.totalTokenCount ?? 0,
+    };
+    return {
+      text: res.text ?? "",
+      usage,
+    };
   }, minDelayMs);
 
-  writeCache(key, { text });
-  return text;
+  writeCache(key, result);
+  return result;
+}
+
+export async function generateText(
+  prompt: string,
+  options: GenerateOptions = {}
+): Promise<string> {
+  const res = await generateTextWithUsage(prompt, options);
+  return res.text;
 }
