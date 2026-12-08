@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
+import { EMBEDDING_MODEL, GENERATION_MODEL } from "../src/lib/config.ts";
 
 function loadEnvLocal(): void {
   const envPath = path.resolve(process.cwd(), ".env.local");
@@ -47,23 +48,23 @@ async function main(): Promise<void> {
 
   // 1. Embedding call
   const embedResponse = await ai.models.embedContent({
-    model: "gemini-embedding-001",
+    model: EMBEDDING_MODEL,
     contents: "Ethiopian Labour Proclamation No. 1156/2019",
   });
 
   const vector = embedResponse.embeddings?.[0]?.values ?? [];
-  console.log("Embedding model: gemini-embedding-001");
+  console.log(`Embedding model: ${EMBEDDING_MODEL}`);
   console.log("Embedding dimensions:", vector.length);
   console.log("Embedding preview (first 5):", vector.slice(0, 5));
 
   // 2. Short text generation call
   const genResponse = await ai.models.generateContent({
-    model: "gemini-3.5-flash-lite",
+    model: GENERATION_MODEL,
     contents:
       "In one short sentence, what is Ethiopia's Labour Proclamation No. 1156/2019?",
   });
 
-  console.log("\nGeneration model: gemini-3.5-flash-lite");
+  console.log(`\nGeneration model: ${GENERATION_MODEL}`);
   console.log("Generation response:", genResponse.text);
 }
 
