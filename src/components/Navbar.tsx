@@ -19,8 +19,9 @@ export function Navbar() {
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const saved = localStorage.getItem("labourlens-theme");
     const isDark = saved ? saved === "dark" : prefersDark;
-    setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
+    const id = requestAnimationFrame(() => setDark(isDark));
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const toggleTheme = () => {

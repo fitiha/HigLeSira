@@ -35,33 +35,34 @@ export function EvidenceDrawer({
   highlightSubArticle,
   onClose,
 }: EvidenceDrawerProps) {
-  const [article, setArticle] = useState<ArticleDetail | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [fetched, setFetched] = useState<{
+    num: number;
+    article: ArticleDetail | null;
+    error: string | null;
+  } | null>(null);
 
   useEffect(() => {
-    if (articleNumber === null) {
-      setArticle(null);
-      return;
-    }
+    if (articleNumber === null) return;
     let cancelled = false;
-    setLoading(true);
-    setError(null);
     fetch(`/api/article/${articleNumber}`)
       .then(async (res) => {
         if (!res.ok) throw new Error(`Article ${articleNumber} not found.`);
         return (await res.json()) as ArticleDetail;
       })
       .then((data) => {
-        if (!cancelled) setArticle(data);
+        if (!cancelled) {
+          setFetched({ num: articleNumber, article: data, error: null });
+        }
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load article.");
+          setFetched({
+            num: articleNumber,
+            article: null,
+            error:
+              err instanceof Error ? err.message : "Failed to load article.",
+          });
         }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
@@ -69,6 +70,10 @@ export function EvidenceDrawer({
   }, [articleNumber]);
 
   if (articleNumber === null) return null;
+
+  const loading = fetched?.num !== articleNumber;
+  const article = !loading ? fetched?.article ?? null : null;
+  const error = !loading ? fetched?.error ?? null : null;
 
   const targetSub = extractSubNum(highlightSubArticle);
 

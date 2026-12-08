@@ -89,7 +89,6 @@ export async function buildOrUpdateEmbeddings(
 
   const records: EmbeddedChunkRecord[] = [];
   let reused = 0;
-  let embedded = 0;
 
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i];
@@ -115,7 +114,6 @@ export async function buildOrUpdateEmbeddings(
         text_hash: textHash,
         vector,
       });
-      embedded += 1;
     }
 
     if (onProgress && ((i + 1) % 25 === 0 || i + 1 === chunks.length)) {

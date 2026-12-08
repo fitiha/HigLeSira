@@ -2,10 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import type { Article } from "@/lib/chunks";
 import { formatChapterDisplay } from "@/lib/router";
 
-export default async function ArticleDetailPage({
+async function ArticleContent({
   params,
 }: {
   params: Promise<{ article: string }>;
@@ -93,5 +94,23 @@ export default async function ArticleDetailPage({
         )}
       </article>
     </div>
+  );
+}
+
+export default function ArticleDetailPage({
+  params,
+}: {
+  params: Promise<{ article: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 text-sm text-[var(--muted)]">
+          Loading article…
+        </div>
+      }
+    >
+      <ArticleContent params={params} />
+    </Suspense>
   );
 }
