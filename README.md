@@ -3,6 +3,8 @@
 A web application that helps workers and small employers in Ethiopia understand **Labour Proclamation No. 1156/2019**, personalized to their situation, with every claim linked to the exact article.
 
 > **Legal information, not legal advice.** The Amharic text published in the Federal Negarit Gazette is authoritative; this project uses an English translation.
+>
+> **Privacy notice:** Your question is sent to Google's Gemini API to generate the answer. Do not enter names, ID numbers, employer names or other identifying details.
 
 ## Prerequisites
 

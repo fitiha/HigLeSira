@@ -360,6 +360,11 @@ export default function GuidePage() {
             </div>
 
             <div>
+              <p className="mb-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+                Your question is sent to Google&apos;s Gemini API to generate the
+                answer. Do not enter names, ID numbers, employer names or other
+                identifying details.
+              </p>
               <label
                 htmlFor="question-input"
                 className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
@@ -423,13 +428,20 @@ export default function GuidePage() {
                 Cancel Request
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => submitQuery(role, false)}
-                className="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
-              >
-                Check Law &amp; Citations
-              </button>
+              <div className="flex flex-col items-end gap-1.5">
+                <p className="text-[11px] text-[var(--muted)] text-right max-w-md">
+                  Your question is sent to Google&apos;s Gemini API to generate
+                  the answer. Do not enter names, ID numbers, employer names or
+                  other identifying details.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => submitQuery(role, false)}
+                  className="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+                >
+                  Check Law &amp; Citations
+                </button>
+              </div>
             )}
           </div>
         </div>

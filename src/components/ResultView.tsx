@@ -29,8 +29,33 @@ export function ResultView({
   onOpenEvidence,
 }: ResultViewProps) {
   const [eventDate, setEventDate] = useState("");
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportIssue, setReportIssue] = useState("Incorrect citation");
+  const [copied, setCopied] = useState(false);
   const { answer, verifier_report, has_unverified_rules, rules_used } = result;
   const isApplicable = answer.applies === "yes";
+
+  const copyProblemReport = async () => {
+    const citedArticles = Array.from(
+      new Set([
+        ...answer.key_points.map((k) => k.article),
+        ...answer.checklist
+          .map((c) => c.article)
+          .filter((a): a is number => typeof a === "number"),
+        ...answer.deadlines.map((d) => d.article),
+      ])
+    );
+    const payload = [
+      `Issue type: ${reportIssue}`,
+      `Role: ${role}`,
+      `Applicability: ${answer.applies}`,
+      `Cited articles: ${citedArticles.length > 0 ? citedArticles.join(", ") : "None"}`,
+      `Verifier passed: ${verifier_report.passed_citations}/${verifier_report.total_citations} (removed: ${verifier_report.removed_count})`,
+    ].join("\n");
+    await navigator.clipboard.writeText(payload);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   const bannerStyles =
     answer.applies === "yes"
@@ -324,6 +349,47 @@ export function ResultView({
           </section>
         </>
       )}
+
+      {/* Local-only problem report (never includes free text) */}
+      <div className="no-print flex flex-col items-start gap-2 pt-1">
+        <button
+          type="button"
+          onClick={() => setReportOpen((o) => !o)}
+          className="text-xs font-medium text-[var(--muted)] underline hover:text-[var(--foreground)]"
+        >
+          Report a problem with this answer
+        </button>
+
+        {reportOpen && (
+          <div className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 text-xs">
+            <p className="font-semibold text-[var(--foreground)]">
+              Local-only issue summary (never copies your question or free text)
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Problem category"
+                value={reportIssue}
+                onChange={(e) => setReportIssue(e.target.value)}
+                className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+              >
+                <option value="Incorrect citation">Incorrect citation</option>
+                <option value="Missing article">Missing article</option>
+                <option value="Wrong applicability">Wrong applicability</option>
+                <option value="Other">Other</option>
+              </select>
+              <button
+                type="button"
+                onClick={copyProblemReport}
+                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
+              >
+                {copied
+                  ? "Copied category & cited articles!"
+                  : "Copy category & cited articles"}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

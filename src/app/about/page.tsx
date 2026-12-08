@@ -34,6 +34,16 @@ export default function AboutPage() {
       </section>
 
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
+        <h2 className="text-lg font-semibold">Privacy &amp; API Usage</h2>
+        <p className="text-sm leading-relaxed text-[var(--muted)]">
+          Your question is sent to Google&apos;s Gemini API to generate the
+          answer. Do not enter names, ID numbers, employer names or other
+          identifying details. User profiles remain in browser memory only and
+          are never stored or logged on the server.
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
         <h2 className="text-lg font-semibold">Data Source</h2>
         <pre className="whitespace-pre-wrap rounded-lg bg-[var(--surface-muted)] p-4 font-mono text-xs text-[var(--foreground)]">
           {sourceText}
