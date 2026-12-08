@@ -46,6 +46,7 @@ function main(): void {
 
   const headers = parseCsvLine(rawLines[0]);
   const scenarios = [];
+  const pendingIds: string[] = [];
 
   for (let rowIdx = 1; rowIdx < rawLines.length; rowIdx++) {
     const values = parseCsvLine(rawLines[rowIdx]);
@@ -60,7 +61,24 @@ function main(): void {
       row[h] = values[i];
     });
 
-    const goldRaw = String(row.gold_articles ?? "");
+    if (!["dev", "heldout"].includes(String(row.split ?? ""))) {
+      throw new Error(
+        `Scenario '${String(row.id)}' has invalid split value: ${String(row.split)} (expected 'dev' or 'heldout')`
+      );
+    }
+
+    if (!["yes", "no", "unclear"].includes(String(row.applies))) {
+      throw new Error(
+        `Scenario '${String(row.id)}' has invalid applies value: ${String(row.applies)}`
+      );
+    }
+
+    const goldRaw = String(row.gold_articles ?? "").trim();
+    if (!goldRaw) {
+      pendingIds.push(String(row.id));
+      continue;
+    }
+
     const goldNums = goldRaw
       .split(/[;|]/)
       .map((s) => s.trim())
@@ -90,18 +108,6 @@ function main(): void {
       }
     }
 
-    if (!["dev", "heldout"].includes(String(row.split ?? ""))) {
-      throw new Error(
-        `Scenario '${String(row.id)}' has invalid split value: ${String(row.split)} (expected 'dev' or 'heldout')`
-      );
-    }
-
-    if (!["yes", "no", "unclear"].includes(String(row.applies))) {
-      throw new Error(
-        `Scenario '${String(row.id)}' has invalid applies value: ${String(row.applies)}`
-      );
-    }
-
     row.gold_articles = goldNums;
     row.gold_deadline_articles = goldDeadlineNums;
     row.situations = String(row.situations ?? "")
@@ -118,7 +124,10 @@ function main(): void {
     "utf-8"
   );
   console.log(
-    `Validated ${scenarios.length} scenarios against ${validArticleNumbers.size} articles -> ${OUT_JSON_PATH}`
+    `Validated ${scenarios.length} labeled scenarios against ${validArticleNumbers.size} articles -> ${OUT_JSON_PATH}`
+  );
+  console.log(
+    `Pending labels: ${pendingIds.length} scenarios excluded until gold_articles are filled (${pendingIds.join(", ")})`
   );
 }
 

@@ -69,5 +69,168 @@
     "expected_deadline": "30 consecutive days pre-natal and 90 consecutive days post-natal leave",
     "topic": "pregnancy_maternity",
     "notes": "Art 26(2)(d) prohibits dismissal due to pregnancy"
+  },
+  {
+    "id": "s01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "managerial_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "I am a department head who can hire and fire staff. Do I get overtime pay under the labour law?",
+    "gold_articles": [
+      3,
+      2
+    ],
+    "gold_deadline_articles": [],
+    "applies": "no",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "public_or_security_service_or_judge",
+    "contract_type": "indefinite",
+    "tenure": "over_5_years",
+    "situations": [
+      "other"
+    ],
+    "question": "I am a police officer. Can I use the labour proclamation to claim unpaid allowances?",
+    "gold_articles": [
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "no",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s03",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "trainee_or_education_contract",
+    "contract_type": "unsure",
+    "tenure": "under_3_months",
+    "situations": [
+      "other"
+    ],
+    "question": "I am an intern doing my university training at a company. Can I claim a salary under the labour law?",
+    "gold_articles": [
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "no",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s04",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "independent_contractor",
+    "contract_type": "task_based",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "leave"
+    ],
+    "question": "I do deliveries for a shop at my own responsibility and get paid per delivery. Does the labour law give me annual leave?",
+    "gold_articles": [
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "no",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s05",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "household_or_private_service",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "I work as a cook in a family's home. Does the labour law protect me if they dismiss me?",
+    "gold_articles": [
+      3,
+      2
+    ],
+    "gold_deadline_articles": [],
+    "applies": "unclear",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s06",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "religious_or_charitable_org",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "other"
+    ],
+    "question": "I work as an accountant for a charity organization. Does the labour proclamation apply to my contract?",
+    "gold_articles": [
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "unclear",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s07",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "household_or_private_service",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "resigning"
+    ],
+    "question": "I employ a driver for my family. Do I have to follow the labour proclamation on notice and severance?",
+    "gold_articles": [
+      3,
+      2
+    ],
+    "gold_deadline_articles": [],
+    "applies": "unclear",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
+  },
+  {
+    "id": "s08",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "diplomatic_or_international_org",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "other"
+    ],
+    "question": "I am an Ethiopian employed by a foreign embassy. Does the labour proclamation govern my job?",
+    "gold_articles": [
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "unclear",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": ""
   }
 ]
