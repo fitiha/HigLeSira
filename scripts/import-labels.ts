@@ -3,15 +3,22 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Article } from "../src/lib/chunks.ts";
 
-const SHEET_PATH = path.resolve(process.cwd(), "data/eval/labeling_sheet.md");
+const VERIFICATION_PATH = path.resolve(
+  process.cwd(),
+  "data/eval/label_verification.md"
+);
 const CSV_PATH = path.resolve(process.cwd(), "data/eval/scenarios_template.csv");
-const ARTICLES_PATH = path.resolve(process.cwd(), "data/processed/articles.json");
+const ARTICLES_PATH = path.resolve(
+  process.cwd(),
+  "data/processed/articles.json"
+);
 
-interface ParsedEntry {
+interface VerificationEntry {
   id: string;
-  goldRaw: string;
+  verdictRaw: string;
+  changeArticlesRaw: string;
+  missingArticlesRaw: string;
   appliesRaw: string;
-  deadlineRaw: string;
 }
 
 function parseCsvLine(line: string): string[] {
@@ -46,33 +53,41 @@ function csvEscape(value: string): string {
   return value;
 }
 
-function parseLabelingSheet(content: string): ParsedEntry[] {
-  const entries: ParsedEntry[] = [];
-  let current: ParsedEntry | null = null;
+function parseVerificationSheet(content: string): VerificationEntry[] {
+  const entries: VerificationEntry[] = [];
+  let current: VerificationEntry | null = null;
 
   for (const rawLine of content.split(/\r?\n/)) {
     const line = rawLine.trim();
-    const headerMatch = line.match(/^###\s+([^\s|]+)/);
+    const headerMatch = line.match(/^##\s+([^\s|]+)/);
     if (headerMatch) {
       if (current) entries.push(current);
       current = {
         id: headerMatch[1].trim(),
-        goldRaw: "",
+        verdictRaw: "",
+        changeArticlesRaw: "",
+        missingArticlesRaw: "",
         appliesRaw: "",
-        deadlineRaw: "",
       };
       continue;
     }
     if (!current) continue;
 
-    if (line.startsWith("Gold articles:")) {
-      current.goldRaw = line.slice("Gold articles:".length).trim();
-    } else if (line.startsWith("Applies:")) {
-      current.appliesRaw = line.slice("Applies:".length).trim().toLowerCase();
-    } else if (line.startsWith("Deadline article (if any):")) {
-      current.deadlineRaw = line
-        .slice("Deadline article (if any):".length)
+    if (line.startsWith("Verdict:")) {
+      current.verdictRaw = line.slice("Verdict:".length).trim();
+    } else if (line.startsWith("If CHANGE, correct gold articles:")) {
+      current.changeArticlesRaw = line
+        .slice("If CHANGE, correct gold articles:".length)
         .trim();
+    } else if (line.startsWith("Missing articles a good answer must cite:")) {
+      current.missingArticlesRaw = line
+        .slice("Missing articles a good answer must cite:".length)
+        .trim();
+    } else if (line.startsWith("Applies (yes/no/unclear):")) {
+      current.appliesRaw = line
+        .slice("Applies (yes/no/unclear):".length)
+        .trim()
+        .toLowerCase();
     }
   }
   if (current) entries.push(current);
@@ -112,15 +127,13 @@ function parseArticleList(
 }
 
 function main(): void {
-  const force = process.argv.includes("--force");
-
   const articles = JSON.parse(
     fs.readFileSync(ARTICLES_PATH, "utf-8")
   ) as Article[];
   const validArticles = new Set(articles.map((a) => a.article_number));
 
-  const sheetEntries = parseLabelingSheet(
-    fs.readFileSync(SHEET_PATH, "utf-8")
+  const entries = parseVerificationSheet(
+    fs.readFileSync(VERIFICATION_PATH, "utf-8")
   );
   const rawCsvLines = fs
     .readFileSync(CSV_PATH, "utf-8")
@@ -138,82 +151,103 @@ function main(): void {
 
   const rowById = new Map(rows.map((r) => [r.id, r]));
   const errors: string[] = [];
-  let updatedCount = 0;
-  let skippedExisting = 0;
+  let verifiedNow = 0;
+  let changedNow = 0;
 
-  for (const entry of sheetEntries) {
+  for (const entry of entries) {
     const row = rowById.get(entry.id);
     if (!row) {
       errors.push(`${entry.id}: scenario id not found in scenarios_template.csv`);
       continue;
     }
 
-    const hasGold = entry.goldRaw.length > 0;
-    const hasApplies = entry.appliesRaw.length > 0;
-    const hasDeadline = entry.deadlineRaw.length > 0;
-
-    if (!hasGold && !hasApplies && !hasDeadline) {
+    const vUpper = entry.verdictRaw.toUpperCase();
+    // Blank or untouched template placeholder ("OK / CHANGE") stays draft
+    if (!vUpper || vUpper === "OK / CHANGE") {
       continue;
     }
 
-    if (hasGold && !hasApplies) {
-      errors.push(`${entry.id}: 'Gold articles' is filled but 'Applies' is missing`);
-      continue;
-    }
-    if (hasApplies && !hasGold) {
-      errors.push(`${entry.id}: 'Applies' is filled but 'Gold articles' is missing`);
-      continue;
-    }
-
-    if (hasApplies && !["yes", "no", "unclear"].includes(entry.appliesRaw)) {
+    if (vUpper !== "OK" && vUpper !== "CHANGE") {
       errors.push(
-        `${entry.id}: invalid Applies value '${entry.appliesRaw}' (expected yes, no, or unclear)`
+        `${entry.id}: invalid Verdict '${entry.verdictRaw}' (expected OK or CHANGE)`
       );
       continue;
     }
 
-    const goldParsed = parseArticleList(
-      entry.goldRaw,
+    if (entry.appliesRaw) {
+      if (!["yes", "no", "unclear"].includes(entry.appliesRaw)) {
+        errors.push(
+          `${entry.id}: invalid Applies '${entry.appliesRaw}' (expected yes, no, or unclear)`
+        );
+        continue;
+      }
+      row.applies = entry.appliesRaw;
+    }
+
+    if (vUpper === "OK") {
+      const missingParsed = parseArticleList(
+        entry.missingArticlesRaw,
+        validArticles,
+        entry.id,
+        "Missing articles"
+      );
+      if (missingParsed.error) {
+        errors.push(missingParsed.error);
+        continue;
+      }
+      if (missingParsed.nums.length > 0) {
+        const existing = row.gold_articles
+          .split(/[;|]/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map(Number);
+        const merged = Array.from(new Set([...existing, ...missingParsed.nums]));
+        row.gold_articles = merged.join(";");
+      }
+      row.label_status = "verified";
+      verifiedNow += 1;
+      continue;
+    }
+
+    // Verdict === CHANGE
+    const changedParsed = parseArticleList(
+      entry.changeArticlesRaw,
       validArticles,
       entry.id,
-      "Gold articles"
+      "If CHANGE, correct gold articles"
     );
-    if (goldParsed.error) {
-      errors.push(goldParsed.error);
+    if (changedParsed.error) {
+      errors.push(changedParsed.error);
       continue;
     }
-    if (goldParsed.nums.length === 0) {
-      errors.push(`${entry.id}: Gold articles cannot be empty when Applies is set`);
-      continue;
-    }
-
-    const dlParsed = parseArticleList(
-      entry.deadlineRaw,
+    const missingParsed = parseArticleList(
+      entry.missingArticlesRaw,
       validArticles,
       entry.id,
-      "Deadline article"
+      "Missing articles"
     );
-    if (dlParsed.error) {
-      errors.push(dlParsed.error);
+    if (missingParsed.error) {
+      errors.push(missingParsed.error);
       continue;
     }
 
-    if (row.gold_articles.trim() && !force) {
-      skippedExisting += 1;
+    const finalGold = Array.from(
+      new Set([...changedParsed.nums, ...missingParsed.nums])
+    );
+    if (finalGold.length === 0) {
+      errors.push(
+        `${entry.id}: Verdict is CHANGE but no corrected gold articles were provided`
+      );
       continue;
     }
 
-    row.gold_articles = goldParsed.nums.join(";");
-    row.applies = entry.appliesRaw;
-    row.gold_deadline_articles = dlParsed.nums.join(";");
-    if (row.notes === "draft, gold labels pending") {
-      row.notes = "";
-    }
-    updatedCount += 1;
+    row.gold_articles = finalGold.join(";");
+    row.label_status = "verified";
+    changedNow += 1;
   }
 
   if (errors.length > 0) {
-    console.error("Malformed or missing entries detected:");
+    console.error("Validation errors in label_verification.md:");
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
@@ -225,40 +259,38 @@ function main(): void {
   fs.writeFileSync(CSV_PATH, outLines.join("\n") + "\n", "utf-8");
 
   console.log(
-    `Imported ${updatedCount} scenario(s) into scenarios_template.csv (skipped ${skippedExisting} already-labelled; pass --force to overwrite).`
+    `Processed label_verification.md: ${verifiedNow} marked verified (OK), ${changedNow} updated & verified (CHANGE).`
   );
 
-  // Run validate-scenarios.ts
   execFileSync(
     process.execPath,
     [path.resolve(process.cwd(), "scripts/validate-scenarios.ts")],
     { stdio: "inherit" }
   );
 
-  // Print labelled vs pending counts per split and per topic
-  const splitCounts = new Map<string, { labeled: number; pending: number }>();
-  const topicCounts = new Map<string, { labeled: number; pending: number }>();
+  const splitCounts = new Map<string, { verified: number; draft: number }>();
+  const topicCounts = new Map<string, { verified: number; draft: number }>();
 
   for (const r of rows) {
-    const isLabeled = r.gold_articles.trim().length > 0;
-    const sp = splitCounts.get(r.split) ?? { labeled: 0, pending: 0 };
-    if (isLabeled) sp.labeled += 1;
-    else sp.pending += 1;
+    const isVer = r.label_status === "verified";
+    const sp = splitCounts.get(r.split) ?? { verified: 0, draft: 0 };
+    if (isVer) sp.verified += 1;
+    else sp.draft += 1;
     splitCounts.set(r.split, sp);
 
-    const tp = topicCounts.get(r.topic) ?? { labeled: 0, pending: 0 };
-    if (isLabeled) tp.labeled += 1;
-    else tp.pending += 1;
+    const tp = topicCounts.get(r.topic) ?? { verified: 0, draft: 0 };
+    if (isVer) tp.verified += 1;
+    else tp.draft += 1;
     topicCounts.set(r.topic, tp);
   }
 
   console.log("\nCounts per split:");
   for (const [sp, c] of splitCounts.entries()) {
-    console.log(`  ${sp}: labeled=${c.labeled}, pending=${c.pending}`);
+    console.log(`  ${sp}: verified=${c.verified}, draft=${c.draft}`);
   }
   console.log("\nCounts per topic:");
   for (const [tp, c] of Array.from(topicCounts.entries()).sort()) {
-    console.log(`  ${tp}: labeled=${c.labeled}, pending=${c.pending}`);
+    console.log(`  ${tp}: verified=${c.verified}, draft=${c.draft}`);
   }
 }
 

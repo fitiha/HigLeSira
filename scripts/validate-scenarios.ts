@@ -47,6 +47,8 @@ function main(): void {
   const headers = parseCsvLine(rawLines[0]);
   const scenarios = [];
   const pendingIds: string[] = [];
+  let verifiedCount = 0;
+  let draftCount = 0;
 
   for (let rowIdx = 1; rowIdx < rawLines.length; rowIdx++) {
     const values = parseCsvLine(rawLines[rowIdx]);
@@ -70,6 +72,13 @@ function main(): void {
     if (!["yes", "no", "unclear"].includes(String(row.applies))) {
       throw new Error(
         `Scenario '${String(row.id)}' has invalid applies value: ${String(row.applies)}`
+      );
+    }
+
+    const labelStatus = String(row.label_status ?? "draft");
+    if (!["draft", "verified"].includes(labelStatus)) {
+      throw new Error(
+        `Scenario '${String(row.id)}' has invalid label_status: ${labelStatus} (expected 'draft' or 'verified')`
       );
     }
 
@@ -115,6 +124,9 @@ function main(): void {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    if (labelStatus === "verified") verifiedCount += 1;
+    else draftCount += 1;
+
     scenarios.push(row);
   }
 
@@ -124,10 +136,10 @@ function main(): void {
     "utf-8"
   );
   console.log(
-    `Validated ${scenarios.length} labeled scenarios against ${validArticleNumbers.size} articles -> ${OUT_JSON_PATH}`
+    `Validated ${scenarios.length} scenarios (verified=${verifiedCount}, draft=${draftCount}) against ${validArticleNumbers.size} articles -> ${OUT_JSON_PATH}`
   );
   console.log(
-    `Pending labels: ${pendingIds.length} scenarios excluded until gold_articles are filled (${pendingIds.join(", ")})`
+    `Pending labels (empty gold_articles): ${pendingIds.length}${pendingIds.length > 0 ? ` (${pendingIds.join(", ")})` : ""}`
   );
 }
 

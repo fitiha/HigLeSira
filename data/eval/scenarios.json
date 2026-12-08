@@ -18,7 +18,9 @@
     "applies": "unclear",
     "expected_deadline": "none",
     "topic": "scope",
-    "notes": "Art 3(2)(d) excludes personal service; Art 3(3)(c) refers to Council of Ministers Regulation"
+    "notes": "Art 3(2)(d) excludes personal service; Art 3(3)(c) refers to Council of Ministers Regulation",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "scn_02",
@@ -44,7 +46,9 @@
     "applies": "yes",
     "expected_deadline": "7 working days for final pay; 3 months for reinstatement; 6 months for termination pay",
     "topic": "dismissed",
-    "notes": "Check Art 27 grounds and Art 36/163 deadlines"
+    "notes": "Check Art 27 grounds and Art 36/163 deadlines",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "scn_03",
@@ -68,7 +72,9 @@
     "applies": "yes",
     "expected_deadline": "30 consecutive days pre-natal and 90 consecutive days post-natal leave",
     "topic": "pregnancy_maternity",
-    "notes": "Art 26(2)(d) prohibits dismissal due to pregnancy"
+    "notes": "Art 26(2)(d) prohibits dismissal due to pregnancy",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s01",
@@ -89,7 +95,9 @@
     "applies": "no",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s02",
@@ -109,7 +117,9 @@
     "applies": "no",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s03",
@@ -129,7 +139,9 @@
     "applies": "no",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s04",
@@ -149,7 +161,9 @@
     "applies": "no",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s05",
@@ -170,7 +184,9 @@
     "applies": "unclear",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s06",
@@ -190,7 +206,9 @@
     "applies": "unclear",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s07",
@@ -211,7 +229,9 @@
     "applies": "unclear",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
   },
   {
     "id": "s08",
@@ -231,6 +251,799 @@
     "applies": "unclear",
     "expected_deadline": "",
     "topic": "scope",
-    "notes": ""
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "drafted before evaluation"
+  },
+  {
+    "id": "d01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "My employer ended my contract today without notice and without giving any reason. What can I do?",
+    "gold_articles": [
+      27,
+      43
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "over_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "I was fired for missing two days of work because I was sick. Is that allowed?",
+    "gold_articles": [
+      27,
+      43,
+      85
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d03",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "A worker stole goods from my shop. Can I dismiss him immediately without notice?",
+    "gold_articles": [
+      27
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d04",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "fixed_term",
+    "tenure": "3_to_12_months",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "My fixed-term contract was ended two months early by my employer. Can I get compensation?",
+    "gold_articles": [
+      43
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d05",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "My company says it is reducing staff and I am on the list. What are my rights?",
+    "gold_articles": [
+      29,
+      40
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d06",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "over_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "I was dismissed and the company offered me severance pay. How is it calculated?",
+    "gold_articles": [
+      39,
+      40
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d07",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "My employer wants me to sign an agreement ending my job. Can I refuse?",
+    "gold_articles": [
+      25
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "d08",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "I want to terminate an employee whose performance is poor. What procedure must I follow?",
+    "gold_articles": [
+      28,
+      34,
+      35
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "dismissed",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "w01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "My employer has not paid my salary for two months. What can I claim?",
+    "gold_articles": [
+      58,
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "unpaid_wages",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "w02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "My employer deducted a large part of my salary without telling me why. Is that legal?",
+    "gold_articles": [
+      59
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "unpaid_wages",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "w03",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "3_to_12_months",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "I am paid two weeks late every month. Is there a rule on when wages must be paid?",
+    "gold_articles": [
+      58
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "unpaid_wages",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "w04",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "Can I pay my workers partly in goods instead of money?",
+    "gold_articles": [
+      55
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "unpaid_wages",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "w05",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "My employer stopped work for a week because a machine broke down and paid nothing. Do I get paid for that week?",
+    "gold_articles": [
+      54
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "unpaid_wages",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "o01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "I work ten hours every day. What is the maximum working time allowed?",
+    "gold_articles": [
+      61
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "overtime",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "o02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "I worked at night and also on a Sunday. What overtime rate should I get?",
+    "gold_articles": [
+      68
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "overtime",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "o03",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "Can I make workers work overtime when there is a rush order?",
+    "gold_articles": [
+      66,
+      67
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "overtime",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "o04",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "My supervisor told me to work on a public holiday without extra pay. Is that allowed?",
+    "gold_articles": [
+      75
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "overtime",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "o05",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "under_3_months",
+    "situations": [
+      "overtime"
+    ],
+    "question": "I work six days a week in a shop without a rest day. What does the law say about weekly rest?",
+    "gold_articles": [
+      69
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "overtime",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "l01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "3_to_12_months",
+    "situations": [
+      "leave"
+    ],
+    "question": "I have worked for eight months. Can I take annual leave?",
+    "gold_articles": [
+      76,
+      77
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "leave",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "l02",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "over_5_years",
+    "situations": [
+      "leave"
+    ],
+    "question": "How many days of annual leave do I get after six years of service?",
+    "gold_articles": [
+      77
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "leave",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "l03",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "leave"
+    ],
+    "question": "Can I refuse a worker's annual leave request during our busy season?",
+    "gold_articles": [
+      78
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "leave",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "l04",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "leave"
+    ],
+    "question": "My father died. Can I get leave from work?",
+    "gold_articles": [
+      81
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "leave",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "l05",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "leave"
+    ],
+    "question": "I was sick for three weeks and my employer cut my pay. What does the law say about sick leave?",
+    "gold_articles": [
+      85,
+      86
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "leave",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "r01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "resigning"
+    ],
+    "question": "I got a better job. How much notice must I give before resigning?",
+    "gold_articles": [
+      31,
+      34,
+      35
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "resigning",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "r02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "resigning"
+    ],
+    "question": "My employer has not paid me for months. Can I quit without giving notice?",
+    "gold_articles": [
+      32
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "resigning",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "r03",
+    "split": "heldout",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "resigning"
+    ],
+    "question": "A worker left suddenly without notice. Can I claim compensation from him?",
+    "gold_articles": [
+      45
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "resigning",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "r04",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "probation",
+    "tenure": "under_3_months",
+    "situations": [
+      "resigning"
+    ],
+    "question": "I am on probation. Can I leave or be dismissed without notice during this period?",
+    "gold_articles": [
+      11
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "resigning",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "p01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "pregnancy_maternity"
+    ],
+    "question": "I am pregnant and my job involves heavy lifting. Can I be moved to lighter work?",
+    "gold_articles": [
+      87
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "pregnancy_maternity",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "p02",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "pregnancy_maternity"
+    ],
+    "question": "How many days of maternity leave do I get before and after the birth?",
+    "gold_articles": [
+      88
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "pregnancy_maternity",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "p03",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "pregnancy_maternity"
+    ],
+    "question": "One of my employees told me she is pregnant. Can I dismiss her?",
+    "gold_articles": [
+      87
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "pregnancy_maternity",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "i01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "injury"
+    ],
+    "question": "I was injured at work and need treatment. Who pays the medical costs?",
+    "gold_articles": [
+      105
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "injury",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "i02",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "over_5_years",
+    "situations": [
+      "injury"
+    ],
+    "question": "A coworker died in a workplace accident. What do his family members receive?",
+    "gold_articles": [
+      110
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "injury",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "t01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "I was dismissed three months ago. Is it too late to file a claim?",
+    "gold_articles": [
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "deadlines",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "t02",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "How long do I have to claim unpaid overtime?",
+    "gold_articles": [
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "deadlines",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "t03",
+    "split": "dev",
+    "role": "employer",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "How long after a worker leaves can he still make a wage claim against me?",
+    "gold_articles": [
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "deadlines",
+    "notes": "",
+    "label_status": "draft",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   }
 ]

@@ -86,7 +86,11 @@ export default function EvaluationPage() {
     );
   }
 
-  const allSummary = data.summary.filter((r) => r.split === "all");
+  const allSummary = data.summary.filter(
+    (r) =>
+      r.split === "all" &&
+      (r.label_scope === undefined || r.label_scope === "all_labeled")
+  );
   const summaryChartData = allSummary.map((r) => ({
     version: r.version,
     "Article Hit": Number(r.article_hit_mean),

@@ -16,6 +16,7 @@ import { verifyAnswerCitations, type GeneratedAnswer } from "../src/lib/verifier
 interface EvalScenario {
   id: string;
   split: "dev" | "heldout";
+  label_status?: "draft" | "verified";
   role: string;
   work_type: string;
   contract_type: string;
@@ -33,6 +34,7 @@ interface EvalScenario {
 interface ScenarioMetrics {
   id: string;
   split: "dev" | "heldout";
+  label_status: "draft" | "verified";
   version: string;
   topic: string;
   article_hit: number;
@@ -178,6 +180,7 @@ function computeMetrics(
   return {
     id: scn.id,
     split: scn.split ?? "dev",
+    label_status: scn.label_status ?? "draft",
     version: versionLabel,
     topic: scn.topic,
     article_hit,
@@ -369,60 +372,69 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // Summary CSV for dev, heldout, and all
+  // Summary CSV for label_scope (all_labeled, verified_only) x split (dev, heldout, all)
   const allVersions = ["v1", "v2", "v3_pre_verifier", "v3"];
+  const labelScopes: ("all_labeled" | "verified_only")[] = ["all_labeled", "verified_only"];
   const splits: ("dev" | "heldout" | "all")[] = ["dev", "heldout", "all"];
   const summaryRows: (string | number | null)[][] = [];
 
-  for (const sp of splits) {
-    const spRows =
-      sp === "all"
+  for (const scope of labelScopes) {
+    const scopeRows =
+      scope === "all_labeled"
         ? perScenarioRows
-        : perScenarioRows.filter((r) => r.split === sp);
-    if (spRows.length === 0) continue;
+        : perScenarioRows.filter((r) => r.label_status === "verified");
 
-    for (const v of allVersions) {
-      const rows = spRows.filter((r) => r.version === v);
-      if (rows.length === 0) continue;
-      const [hitM, hitLo, hitHi] = bootstrapCI(rows.map((r) => r.article_hit));
-      const [recM, recLo, recHi] = bootstrapCI(rows.map((r) => r.recall));
-      const [precM, precLo, precHi] = bootstrapCI(rows.map((r) => r.precision));
-      const [fabM, fabLo, fabHi] = bootstrapCI(rows.map((r) => r.fabricated_citation_rate));
-      const [unsupM] = bootstrapCI(rows.map((r) => r.unsupported_context_rate));
-      const [outGoldM] = bootstrapCI(rows.map((r) => r.outside_gold_rate));
-      const [appM, appLo, appHi] = bootstrapCI(rows.map((r) => r.applicability_accuracy));
-      const dlVals = rows.map((r) => r.deadline_accuracy).filter((x): x is number => x !== null);
-      const [dlM] = bootstrapCI(dlVals);
-      const totalRemoved = rows.reduce((s, r) => s + r.removed_by_verifier, 0);
-      const avgLat = rows.reduce((s, r) => s + r.latency_ms, 0) / rows.length;
-      const avgTok = rows.reduce((s, r) => s + r.tokens, 0) / rows.length;
+    for (const sp of splits) {
+      const spRows =
+        sp === "all"
+          ? scopeRows
+          : scopeRows.filter((r) => r.split === sp);
+      if (spRows.length === 0) continue;
 
-      summaryRows.push([
-        sp,
-        v,
-        rows.length,
-        hitM.toFixed(4),
-        hitLo.toFixed(4),
-        hitHi.toFixed(4),
-        recM.toFixed(4),
-        recLo.toFixed(4),
-        recHi.toFixed(4),
-        precM.toFixed(4),
-        precLo.toFixed(4),
-        precHi.toFixed(4),
-        fabM.toFixed(4),
-        fabLo.toFixed(4),
-        fabHi.toFixed(4),
-        unsupM.toFixed(4),
-        outGoldM.toFixed(4),
-        totalRemoved,
-        appM.toFixed(4),
-        appLo.toFixed(4),
-        appHi.toFixed(4),
-        dlVals.length > 0 ? dlM.toFixed(4) : "",
-        Math.round(avgLat),
-        Math.round(avgTok),
-      ]);
+      for (const v of allVersions) {
+        const rows = spRows.filter((r) => r.version === v);
+        if (rows.length === 0) continue;
+        const [hitM, hitLo, hitHi] = bootstrapCI(rows.map((r) => r.article_hit));
+        const [recM, recLo, recHi] = bootstrapCI(rows.map((r) => r.recall));
+        const [precM, precLo, precHi] = bootstrapCI(rows.map((r) => r.precision));
+        const [fabM, fabLo, fabHi] = bootstrapCI(rows.map((r) => r.fabricated_citation_rate));
+        const [unsupM] = bootstrapCI(rows.map((r) => r.unsupported_context_rate));
+        const [outGoldM] = bootstrapCI(rows.map((r) => r.outside_gold_rate));
+        const [appM, appLo, appHi] = bootstrapCI(rows.map((r) => r.applicability_accuracy));
+        const dlVals = rows.map((r) => r.deadline_accuracy).filter((x): x is number => x !== null);
+        const [dlM] = bootstrapCI(dlVals);
+        const totalRemoved = rows.reduce((s, r) => s + r.removed_by_verifier, 0);
+        const avgLat = rows.reduce((s, r) => s + r.latency_ms, 0) / rows.length;
+        const avgTok = rows.reduce((s, r) => s + r.tokens, 0) / rows.length;
+
+        summaryRows.push([
+          scope,
+          sp,
+          v,
+          rows.length,
+          hitM.toFixed(4),
+          hitLo.toFixed(4),
+          hitHi.toFixed(4),
+          recM.toFixed(4),
+          recLo.toFixed(4),
+          recHi.toFixed(4),
+          precM.toFixed(4),
+          precLo.toFixed(4),
+          precHi.toFixed(4),
+          fabM.toFixed(4),
+          fabLo.toFixed(4),
+          fabHi.toFixed(4),
+          unsupM.toFixed(4),
+          outGoldM.toFixed(4),
+          totalRemoved,
+          appM.toFixed(4),
+          appLo.toFixed(4),
+          appHi.toFixed(4),
+          dlVals.length > 0 ? dlM.toFixed(4) : "",
+          Math.round(avgLat),
+          Math.round(avgTok),
+        ]);
+      }
     }
   }
 
@@ -430,6 +442,7 @@ async function main(): Promise<void> {
     path.join(RESULTS_DIR, "summary.csv"),
     toCsv(
       [
+        "label_scope",
         "split",
         "version",
         "n",
@@ -460,23 +473,29 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // By topic CSV
+  // By topic CSV (all_labeled and verified_only)
   const topics = Array.from(new Set(perScenarioRows.map((r) => r.topic)));
   const byTopicRows: (string | number | null)[][] = [];
-  for (const t of topics) {
-    for (const v of ["v1", "v2", "v3"]) {
-      const rows = perScenarioRows.filter((r) => r.topic === t && r.version === v);
-      if (rows.length === 0) continue;
-      const hit = rows.reduce((s, r) => s + r.article_hit, 0) / rows.length;
-      const app = rows.reduce((s, r) => s + r.applicability_accuracy, 0) / rows.length;
-      const fab = rows.reduce((s, r) => s + r.fabricated_citation_rate, 0) / rows.length;
-      byTopicRows.push([t, v, rows.length, hit.toFixed(4), app.toFixed(4), fab.toFixed(4)]);
+  for (const scope of labelScopes) {
+    const scopeRows =
+      scope === "all_labeled"
+        ? perScenarioRows
+        : perScenarioRows.filter((r) => r.label_status === "verified");
+    for (const t of topics) {
+      for (const v of ["v1", "v2", "v3"]) {
+        const rows = scopeRows.filter((r) => r.topic === t && r.version === v);
+        if (rows.length === 0) continue;
+        const hit = rows.reduce((s, r) => s + r.article_hit, 0) / rows.length;
+        const app = rows.reduce((s, r) => s + r.applicability_accuracy, 0) / rows.length;
+        const fab = rows.reduce((s, r) => s + r.fabricated_citation_rate, 0) / rows.length;
+        byTopicRows.push([scope, t, v, rows.length, hit.toFixed(4), app.toFixed(4), fab.toFixed(4)]);
+      }
     }
   }
   fs.writeFileSync(
     path.join(RESULTS_DIR, "by_topic.csv"),
     toCsv(
-      ["topic", "version", "n", "article_hit", "applicability_accuracy", "fabricated_citation_rate"],
+      ["label_scope", "topic", "version", "n", "article_hit", "applicability_accuracy", "fabricated_citation_rate"],
       byTopicRows
     ),
     "utf-8"
@@ -501,8 +520,8 @@ async function main(): Promise<void> {
     "scoped_hybrid_with_expand",
   ] as const;
 
-  const ablationStats: Record<string, { r5: number[]; h1: number[] }> = {};
-  for (const m of ablationModes) ablationStats[m] = { r5: [], h1: [] };
+  const ablationStats: Record<string, { r5: number[]; h1: number[]; isVerified: boolean[] }> = {};
+  for (const m of ablationModes) ablationStats[m] = { r5: [], h1: [], isVerified: [] };
 
   for (const scn of scenarios) {
     const gold = new Set(scn.gold_articles);
@@ -558,17 +577,25 @@ async function main(): Promise<void> {
       const hits = top5.filter((a) => gold.has(a));
       ablationStats[m].r5.push(gold.size > 0 ? hits.length / gold.size : 1);
       ablationStats[m].h1.push(top5.length > 0 && gold.has(top5[0]) ? 1 : 0);
+      ablationStats[m].isVerified.push((scn.label_status ?? "draft") === "verified");
     }
   }
 
-  const ablationRows = ablationModes.map((m) => {
-    const r5Mean = ablationStats[m].r5.reduce((a, b) => a + b, 0) / Math.max(1, scenarios.length);
-    const h1Mean = ablationStats[m].h1.reduce((a, b) => a + b, 0) / Math.max(1, scenarios.length);
-    return [m, scenarios.length, r5Mean.toFixed(4), h1Mean.toFixed(4)];
-  });
+  const ablationRows: (string | number | null)[][] = [];
+  for (const scope of labelScopes) {
+    for (const m of ablationModes) {
+      const indices = ablationStats[m].isVerified
+        .map((v, idx) => (scope === "all_labeled" || v ? idx : -1))
+        .filter((idx) => idx !== -1);
+      if (indices.length === 0) continue;
+      const r5Mean = indices.reduce((a, idx) => a + ablationStats[m].r5[idx], 0) / indices.length;
+      const h1Mean = indices.reduce((a, idx) => a + ablationStats[m].h1[idx], 0) / indices.length;
+      ablationRows.push([scope, m, indices.length, r5Mean.toFixed(4), h1Mean.toFixed(4)]);
+    }
+  }
   fs.writeFileSync(
     path.join(RESULTS_DIR, "ablation.csv"),
-    toCsv(["method", "n", "recall_at_5", "hit_at_1"], ablationRows),
+    toCsv(["label_scope", "method", "n", "recall_at_5", "hit_at_1"], ablationRows),
     "utf-8"
   );
 
