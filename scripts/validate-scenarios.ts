@@ -90,6 +90,12 @@ function main(): void {
       }
     }
 
+    if (!["dev", "heldout"].includes(String(row.split ?? ""))) {
+      throw new Error(
+        `Scenario '${String(row.id)}' has invalid split value: ${String(row.split)} (expected 'dev' or 'heldout')`
+      );
+    }
+
     if (!["yes", "no", "unclear"].includes(String(row.applies))) {
       throw new Error(
         `Scenario '${String(row.id)}' has invalid applies value: ${String(row.applies)}`

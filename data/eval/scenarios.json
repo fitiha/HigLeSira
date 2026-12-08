@@ -1,6 +1,7 @@
 [
   {
     "id": "scn_01",
+    "split": "dev",
     "role": "worker",
     "work_type": "household_or_private_service",
     "contract_type": "unsure",
@@ -21,6 +22,7 @@
   },
   {
     "id": "scn_02",
+    "split": "dev",
     "role": "worker",
     "work_type": "regular_employee",
     "contract_type": "indefinite",
@@ -46,6 +48,7 @@
   },
   {
     "id": "scn_03",
+    "split": "dev",
     "role": "worker",
     "work_type": "regular_employee",
     "contract_type": "indefinite",

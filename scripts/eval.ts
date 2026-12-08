@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { BM25Index } from "../src/lib/bm25.ts";
@@ -14,6 +15,7 @@ import { verifyAnswerCitations, type GeneratedAnswer } from "../src/lib/verifier
 
 interface EvalScenario {
   id: string;
+  split: "dev" | "heldout";
   role: string;
   work_type: string;
   contract_type: string;
@@ -30,12 +32,17 @@ interface EvalScenario {
 
 interface ScenarioMetrics {
   id: string;
+  split: "dev" | "heldout";
   version: string;
   topic: string;
   article_hit: number;
   recall: number;
   precision: number;
-  hallucination_rate: number;
+  fabricated_citation_rate: number;
+  unsupported_context_rate: number;
+  outside_gold_rate: number;
+  removed_by_verifier: number;
+  non_legal_items: number;
   applicability_accuracy: number;
   deadline_accuracy: number | null;
   latency_ms: number;
@@ -46,6 +53,8 @@ const SCENARIOS_PATH = path.resolve(process.cwd(), "data/eval/scenarios.json");
 const CHUNKS_PATH = path.resolve(process.cwd(), "data/processed/chunks.json");
 const EMBEDDINGS_PATH = path.resolve(process.cwd(), "data/processed/embeddings.json");
 const RESULTS_DIR = path.resolve(process.cwd(), "results");
+const PROMPTS_DIR = path.resolve(process.cwd(), "prompts");
+const PROMPT_HASHES_PATH = path.join(RESULTS_DIR, "prompt_hashes.json");
 
 function parseArgs(): { limit: number | null; estimateOnly: boolean } {
   const args = process.argv.slice(2);
@@ -62,6 +71,42 @@ function parseArgs(): { limit: number | null; estimateOnly: boolean } {
   return { limit, estimateOnly };
 }
 
+function checkPromptHashesForHeldout(hasHeldout: boolean): void {
+  if (!hasHeldout) return;
+  const promptFiles = ["v1_plain.txt", "v2_rag.txt", "v3_full.txt"];
+  const currentHashes: Record<string, string> = {};
+  for (const f of promptFiles) {
+    const content = fs.readFileSync(path.join(PROMPTS_DIR, f), "utf-8");
+    currentHashes[f] = crypto.createHash("sha256").update(content).digest("hex");
+  }
+
+  if (!fs.existsSync(PROMPT_HASHES_PATH)) {
+    fs.mkdirSync(RESULTS_DIR, { recursive: true });
+    fs.writeFileSync(
+      PROMPT_HASHES_PATH,
+      JSON.stringify(
+        { recorded_at: new Date().toISOString(), hashes: currentHashes },
+        null,
+        2
+      ) + "\n",
+      "utf-8"
+    );
+    console.log(`Recorded initial held-out prompt hashes -> ${PROMPT_HASHES_PATH}`);
+    return;
+  }
+
+  const saved = JSON.parse(fs.readFileSync(PROMPT_HASHES_PATH, "utf-8")) as {
+    hashes: Record<string, string>;
+  };
+  for (const f of promptFiles) {
+    if (saved.hashes[f] && saved.hashes[f] !== currentHashes[f]) {
+      console.warn(
+        `WARNING: Prompt file '${f}' changed since the first held-out run! Prompts must not be edited after held-out evaluation begins.`
+      );
+    }
+  }
+}
+
 function citedArticlesFromAnswer(ans: GeneratedAnswer): number[] {
   const set = new Set<number>();
   for (const kp of ans.key_points ?? []) {
@@ -76,24 +121,48 @@ function citedArticlesFromAnswer(ans: GeneratedAnswer): number[] {
   return Array.from(set);
 }
 
+/**
+ * Metric definitions:
+ * - fabricated_citation_rate: verifier.fabricated_citations / verifier.total_citations
+ *   (share of citations whose article or sub-article does not exist or whose quote is not in the cited article).
+ * - unsupported_context_rate: verifier.unsupported_context_citations / verifier.total_citations
+ *   (real article and quote found, but outside the allowed context for V2/V3).
+ * - outside_gold_rate: cited_not_in_gold / total_cited_articles
+ *   (share of distinct cited articles that are not among scenario.gold_articles).
+ * - removed_by_verifier: count of failed citations removed from V3 pre-verification output.
+ */
 function computeMetrics(
   scn: EvalScenario,
   versionLabel: string,
   ans: GeneratedAnswer,
-  verifierHallucinated: number,
-  verifierTotal: number,
+  allowedArticles: number[],
+  checkAllowedContext: boolean,
+  removedByVerifier: number,
   latencyMs: number,
   tokens: number
 ): ScenarioMetrics {
+  const verifier = verifyAnswerCitations(ans, {
+    allowedArticles,
+    checkAllowedContext,
+  });
+
   const cited = citedArticlesFromAnswer(ans);
   const gold = new Set(scn.gold_articles);
   const hits = cited.filter((a) => gold.has(a));
+  const outsideGoldCount = cited.filter((a) => !gold.has(a)).length;
 
   const article_hit = hits.length > 0 ? 1 : 0;
   const recall = gold.size > 0 ? hits.length / gold.size : 1;
   const precision = cited.length > 0 ? hits.length / cited.length : 0;
-  const hallucination_rate =
-    verifierTotal > 0 ? verifierHallucinated / verifierTotal : 0;
+
+  const totalCit = verifier.total_citations;
+  const fabricated_citation_rate =
+    totalCit > 0 ? verifier.fabricated_citations / totalCit : 0;
+  const unsupported_context_rate =
+    totalCit > 0 ? verifier.unsupported_context_citations / totalCit : 0;
+  const outside_gold_rate =
+    cited.length > 0 ? outsideGoldCount / cited.length : 0;
+
   const applicability_accuracy = ans.applies === scn.applies ? 1 : 0;
 
   let deadline_accuracy: number | null = null;
@@ -108,12 +177,17 @@ function computeMetrics(
 
   return {
     id: scn.id,
+    split: scn.split ?? "dev",
     version: versionLabel,
     topic: scn.topic,
     article_hit,
     recall,
     precision,
-    hallucination_rate,
+    fabricated_citation_rate,
+    unsupported_context_rate,
+    outside_gold_rate,
+    removed_by_verifier: removedByVerifier,
+    non_legal_items: verifier.non_legal_items,
     applicability_accuracy,
     deadline_accuracy,
     latency_ms: latencyMs,
@@ -146,8 +220,8 @@ function bootstrapCI(values: number[], resamples = 1000): [number, number, numbe
 }
 
 function exactMcNemarPValue(v3Hits: number[], v2Hits: number[]): number {
-  let b = 0; // v3=1, v2=0
-  let c = 0; // v3=0, v2=1
+  let b = 0;
+  let c = 0;
   for (let i = 0; i < v3Hits.length; i++) {
     if (v3Hits[i] === 1 && v2Hits[i] === 0) b++;
     if (v3Hits[i] === 0 && v2Hits[i] === 1) c++;
@@ -155,7 +229,6 @@ function exactMcNemarPValue(v3Hits: number[], v2Hits: number[]): number {
   const n = b + c;
   if (n === 0) return 1.0;
   const k = Math.min(b, c);
-  // Two-sided exact binomial p-value for p=0.5
   let cdf = 0;
   let comb = 1;
   for (let i = 0; i <= k; i++) {
@@ -173,10 +246,7 @@ function toCsv(headers: string[], rows: (string | number | null)[][]): string {
       ? `"${s.replace(/"/g, '""')}"`
       : s;
   };
-  return [
-    headers.join(","),
-    ...rows.map((r) => r.map(esc).join(",")),
-  ].join("\n") + "\n";
+  return [headers.join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n") + "\n";
 }
 
 async function main(): Promise<void> {
@@ -193,12 +263,12 @@ async function main(): Promise<void> {
   console.log(`Generation model (${GENERATION_MODEL}): worst-case ~${estGenCalls} uncached calls`);
   console.log(`Embedding model (${EMBEDDING_MODEL}): worst-case ~${estEmbedCalls} uncached query calls (free tier: 100 RPM, 1,000 RPD)`);
   console.log("Note: Disk cache (data/cache/) and resumable results/raw/ skip any previously completed calls.");
-  console.log("Free-tier generation RPD varies dynamically by project in Google AI Studio; check https://aistudio.google.com/rate-limit before large runs.");
 
   if (estimateOnly) return;
 
+  checkPromptHashesForHeldout(scenarios.some((s) => s.split === "heldout"));
+
   const versions: PipelineVersion[] = ["v1", "v2", "v3"];
-  const rawByVersion: Record<string, PipelineResult[]> = { v1: [], v2: [], v3: [] };
   const perScenarioRows: ScenarioMetrics[] = [];
 
   for (const scn of scenarios) {
@@ -220,33 +290,33 @@ async function main(): Promise<void> {
         fs.mkdirSync(path.dirname(rawPath), { recursive: true });
         fs.writeFileSync(rawPath, JSON.stringify(res, null, 2) + "\n", "utf-8");
       }
-      rawByVersion[v].push(res);
+
+      const allowed = res.allowed_articles ?? res.retrieved_articles ?? [];
+      const checkCtx = v !== "v1";
 
       perScenarioRows.push(
         computeMetrics(
           scn,
           v,
           res.answer,
-          res.verifier_report.hallucinated_citations,
-          res.verifier_report.total_citations,
+          allowed,
+          checkCtx,
+          res.verifier_report.removed_count,
           res.latency_ms,
           res.tokens.total_tokens
         )
       );
 
-      // Verifier ablation from saved V3 pre-verification output
+      // Verifier ablation computed on pre_verification_answer
       if (v === "v3" && res.pre_verification_answer) {
-        const preRep = verifyAnswerCitations(res.pre_verification_answer, {
-          retrievedArticles: res.retrieved_articles,
-          checkRetrievedContext: true,
-        });
         perScenarioRows.push(
           computeMetrics(
             scn,
             "v3_pre_verifier",
             res.pre_verification_answer,
-            preRep.hallucinated_citations,
-            preRep.total_citations,
+            allowed,
+            true,
+            0,
             res.latency_ms,
             res.tokens.total_tokens
           )
@@ -255,19 +325,23 @@ async function main(): Promise<void> {
     }
   }
 
-  // Write per_scenario.csv
   fs.mkdirSync(RESULTS_DIR, { recursive: true });
   fs.writeFileSync(
     path.join(RESULTS_DIR, "per_scenario.csv"),
     toCsv(
       [
         "id",
+        "split",
         "version",
         "topic",
         "article_hit",
         "recall",
         "precision",
-        "hallucination_rate",
+        "fabricated_citation_rate",
+        "unsupported_context_rate",
+        "outside_gold_rate",
+        "removed_by_verifier",
+        "non_legal_items",
         "applicability_accuracy",
         "deadline_accuracy",
         "latency_ms",
@@ -275,12 +349,17 @@ async function main(): Promise<void> {
       ],
       perScenarioRows.map((r) => [
         r.id,
+        r.split,
         r.version,
         r.topic,
         r.article_hit,
         r.recall.toFixed(4),
         r.precision.toFixed(4),
-        r.hallucination_rate.toFixed(4),
+        r.fabricated_citation_rate.toFixed(4),
+        r.unsupported_context_rate.toFixed(4),
+        r.outside_gold_rate.toFixed(4),
+        r.removed_by_verifier,
+        r.non_legal_items,
         r.applicability_accuracy,
         r.deadline_accuracy !== null ? r.deadline_accuracy : "",
         r.latency_ms,
@@ -290,48 +369,68 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // Write summary.csv with bootstrap 95% CIs
+  // Summary CSV for dev, heldout, and all
   const allVersions = ["v1", "v2", "v3_pre_verifier", "v3"];
+  const splits: ("dev" | "heldout" | "all")[] = ["dev", "heldout", "all"];
   const summaryRows: (string | number | null)[][] = [];
-  for (const v of allVersions) {
-    const rows = perScenarioRows.filter((r) => r.version === v);
-    const [hitM, hitLo, hitHi] = bootstrapCI(rows.map((r) => r.article_hit));
-    const [recM, recLo, recHi] = bootstrapCI(rows.map((r) => r.recall));
-    const [precM, precLo, precHi] = bootstrapCI(rows.map((r) => r.precision));
-    const [halM, halLo, halHi] = bootstrapCI(rows.map((r) => r.hallucination_rate));
-    const [appM, appLo, appHi] = bootstrapCI(rows.map((r) => r.applicability_accuracy));
-    const dlVals = rows.map((r) => r.deadline_accuracy).filter((x): x is number => x !== null);
-    const [dlM] = bootstrapCI(dlVals);
-    const avgLat = rows.reduce((s, r) => s + r.latency_ms, 0) / Math.max(1, rows.length);
-    const avgTok = rows.reduce((s, r) => s + r.tokens, 0) / Math.max(1, rows.length);
 
-    summaryRows.push([
-      v,
-      rows.length,
-      hitM.toFixed(4),
-      hitLo.toFixed(4),
-      hitHi.toFixed(4),
-      recM.toFixed(4),
-      recLo.toFixed(4),
-      recHi.toFixed(4),
-      precM.toFixed(4),
-      precLo.toFixed(4),
-      precHi.toFixed(4),
-      halM.toFixed(4),
-      halLo.toFixed(4),
-      halHi.toFixed(4),
-      appM.toFixed(4),
-      appLo.toFixed(4),
-      appHi.toFixed(4),
-      dlVals.length > 0 ? dlM.toFixed(4) : "",
-      Math.round(avgLat),
-      Math.round(avgTok),
-    ]);
+  for (const sp of splits) {
+    const spRows =
+      sp === "all"
+        ? perScenarioRows
+        : perScenarioRows.filter((r) => r.split === sp);
+    if (spRows.length === 0) continue;
+
+    for (const v of allVersions) {
+      const rows = spRows.filter((r) => r.version === v);
+      if (rows.length === 0) continue;
+      const [hitM, hitLo, hitHi] = bootstrapCI(rows.map((r) => r.article_hit));
+      const [recM, recLo, recHi] = bootstrapCI(rows.map((r) => r.recall));
+      const [precM, precLo, precHi] = bootstrapCI(rows.map((r) => r.precision));
+      const [fabM, fabLo, fabHi] = bootstrapCI(rows.map((r) => r.fabricated_citation_rate));
+      const [unsupM] = bootstrapCI(rows.map((r) => r.unsupported_context_rate));
+      const [outGoldM] = bootstrapCI(rows.map((r) => r.outside_gold_rate));
+      const [appM, appLo, appHi] = bootstrapCI(rows.map((r) => r.applicability_accuracy));
+      const dlVals = rows.map((r) => r.deadline_accuracy).filter((x): x is number => x !== null);
+      const [dlM] = bootstrapCI(dlVals);
+      const totalRemoved = rows.reduce((s, r) => s + r.removed_by_verifier, 0);
+      const avgLat = rows.reduce((s, r) => s + r.latency_ms, 0) / rows.length;
+      const avgTok = rows.reduce((s, r) => s + r.tokens, 0) / rows.length;
+
+      summaryRows.push([
+        sp,
+        v,
+        rows.length,
+        hitM.toFixed(4),
+        hitLo.toFixed(4),
+        hitHi.toFixed(4),
+        recM.toFixed(4),
+        recLo.toFixed(4),
+        recHi.toFixed(4),
+        precM.toFixed(4),
+        precLo.toFixed(4),
+        precHi.toFixed(4),
+        fabM.toFixed(4),
+        fabLo.toFixed(4),
+        fabHi.toFixed(4),
+        unsupM.toFixed(4),
+        outGoldM.toFixed(4),
+        totalRemoved,
+        appM.toFixed(4),
+        appLo.toFixed(4),
+        appHi.toFixed(4),
+        dlVals.length > 0 ? dlM.toFixed(4) : "",
+        Math.round(avgLat),
+        Math.round(avgTok),
+      ]);
+    }
   }
+
   fs.writeFileSync(
     path.join(RESULTS_DIR, "summary.csv"),
     toCsv(
       [
+        "split",
         "version",
         "n",
         "article_hit_mean",
@@ -343,9 +442,12 @@ async function main(): Promise<void> {
         "precision_mean",
         "precision_ci_low",
         "precision_ci_high",
-        "hallucination_mean",
-        "hallucination_ci_low",
-        "hallucination_ci_high",
+        "fabricated_mean",
+        "fabricated_ci_low",
+        "fabricated_ci_high",
+        "unsupported_context_mean",
+        "outside_gold_mean",
+        "removed_by_verifier_total",
         "applicability_mean",
         "applicability_ci_low",
         "applicability_ci_high",
@@ -367,20 +469,19 @@ async function main(): Promise<void> {
       if (rows.length === 0) continue;
       const hit = rows.reduce((s, r) => s + r.article_hit, 0) / rows.length;
       const app = rows.reduce((s, r) => s + r.applicability_accuracy, 0) / rows.length;
-      const hal = rows.reduce((s, r) => s + r.hallucination_rate, 0) / rows.length;
-      byTopicRows.push([t, v, rows.length, hit.toFixed(4), app.toFixed(4), hal.toFixed(4)]);
+      const fab = rows.reduce((s, r) => s + r.fabricated_citation_rate, 0) / rows.length;
+      byTopicRows.push([t, v, rows.length, hit.toFixed(4), app.toFixed(4), fab.toFixed(4)]);
     }
   }
   fs.writeFileSync(
     path.join(RESULTS_DIR, "by_topic.csv"),
     toCsv(
-      ["topic", "version", "n", "article_hit", "applicability_accuracy", "hallucination_rate"],
+      ["topic", "version", "n", "article_hit", "applicability_accuracy", "fabricated_citation_rate"],
       byTopicRows
     ),
     "utf-8"
   );
 
-  // Exact McNemar test V3 vs V2
   const v3Hits = perScenarioRows.filter((r) => r.version === "v3").map((r) => r.article_hit);
   const v2Hits = perScenarioRows.filter((r) => r.version === "v2").map((r) => r.article_hit);
   const pVal = exactMcNemarPValue(v3Hits, v2Hits);

@@ -46,13 +46,13 @@ def plot_summary_metrics(summary: list[dict[str, str]]) -> None:
 
 def plot_hallucination_rate(summary: list[dict[str, str]]) -> None:
     versions = [r["version"] for r in summary]
-    vals = [float(r["hallucination_mean"]) for r in summary]
+    vals = [float(r["fabricated_mean"]) for r in summary]
 
     plt.figure(figsize=(7, 4.2))
     plt.bar(versions, vals, color=["#d9534f", "#f0ad4e", "#5bc0de", "#5cb85c"][: len(versions)])
     plt.ylim(0, 1.05)
-    plt.ylabel("Hallucinated Citation Rate")
-    plt.title("Hallucinated Citation Rate by Version")
+    plt.ylabel("Fabricated Citation Rate")
+    plt.title("Fabricated Citation Rate by Version")
     save_fig("fig4_hallucination_rate")
 
 
@@ -96,7 +96,8 @@ def plot_ablation(ablation: list[dict[str, str]]) -> None:
 
 
 def main() -> None:
-    summary = read_csv(RESULTS_DIR / "summary.csv")
+    summary_all = read_csv(RESULTS_DIR / "summary.csv")
+    summary = [r for r in summary_all if r.get("split", "all") == "all"] or summary_all
     by_topic = read_csv(RESULTS_DIR / "by_topic.csv")
     ablation = read_csv(RESULTS_DIR / "ablation.csv")
 
