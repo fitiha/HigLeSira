@@ -1,8 +1,167 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import { am } from "../src/i18n/am.ts";
+import { en, type TranslationKey } from "../src/i18n/en.ts";
 
 const BASE_URL = process.env.SMOKE_BASE_URL ?? "http://localhost:3000";
+const CHROME_BIN = "/opt/google/chrome/chrome";
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function verifyBrowserI18n(): Promise<void> {
+  if (!fs.existsSync(CHROME_BIN)) {
+    console.log("Chrome binary not found; skipping browser i18n DOM check.");
+    return;
+  }
+
+  const port = 9239;
+  const userDataDir = "/tmp/chrome-smoke-i18n";
+  const chrome = spawn(
+    CHROME_BIN,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      `--remote-debugging-port=${port}`,
+      `--user-data-dir=${userDataDir}`,
+      "about:blank",
+    ],
+    { stdio: "ignore" }
+  );
+
+  try {
+    let targets: { type: string; webSocketDebuggerUrl: string }[] = [];
+    for (let i = 0; i < 20; i++) {
+      await sleep(300);
+      try {
+        targets = await (
+          await fetch(`http://127.0.0.1:${port}/json/list`)
+        ).json();
+        if (targets.length > 0) break;
+      } catch {
+        // wait
+      }
+    }
+    const pageTarget = targets.find((t) => t.type === "page") ?? targets[0];
+    assert.ok(pageTarget, "Chrome target should open");
+
+    const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
+    await new Promise<void>((res) => (ws.onopen = () => res()));
+
+    let msgId = 0;
+    const pending = new Map<
+      number,
+      { resolve: (v: unknown) => void; reject: (e: Error) => void }
+    >();
+    ws.onmessage = (ev) => {
+      const data = JSON.parse(String(ev.data)) as {
+        id?: number;
+        error?: { message: string };
+        result?: unknown;
+      };
+      if (data.id && pending.has(data.id)) {
+        const { resolve, reject } = pending.get(data.id)!;
+        pending.delete(data.id);
+        if (data.error) reject(new Error(data.error.message));
+        else resolve(data.result);
+      }
+    };
+
+    const cdp = (method: string, params: Record<string, unknown> = {}) =>
+      new Promise<unknown>((resolve, reject) => {
+        const id = ++msgId;
+        pending.set(id, { resolve, reject });
+        ws.send(JSON.stringify({ id, method, params }));
+      });
+
+    const evalJs = async <T>(expression: string): Promise<T> => {
+      const res = (await cdp("Runtime.evaluate", {
+        expression,
+        awaitPromise: true,
+        returnByValue: true,
+      })) as { result?: { value: T } };
+      return res.result?.value as T;
+    };
+
+    await cdp("Page.enable");
+    await cdp("Runtime.enable");
+    await cdp("Page.navigate", { url: `${BASE_URL}/` });
+    await sleep(1200);
+
+    const initialLang = await evalJs<string>(`document.documentElement.lang`);
+    assert.equal(initialLang, "en", "Initial html lang should be en");
+
+    await evalJs(`(() => {
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.trim() === 'አማርኛ');
+      if (!btn) throw new Error('Amharic toggle button not found');
+      btn.click();
+    })()`);
+    await sleep(400);
+
+    const amLang = await evalJs<string>(`document.documentElement.lang`);
+    assert.equal(amLang, "am", "Switching to አማርኛ should update html lang to am");
+
+    const homeAmText = await evalJs<string>(`document.body.innerText`);
+    assert.ok(
+      homeAmText.includes(am.home_cta_guide),
+      "Home page should render Amharic CTA text"
+    );
+    assert.ok(
+      homeAmText.includes(am.am_machine_translated_notice),
+      "Amharic footer should show machine-translated notice"
+    );
+
+    // Navigate to Law Explorer /law/3 and verify UI is Amharic while Article 3 stays English
+    await cdp("Page.navigate", { url: `${BASE_URL}/law/3` });
+    await sleep(1200);
+    const lawState = await evalJs<{
+      htmlLang: string;
+      text: string;
+      articleLang: string | null;
+    }>(`(() => ({
+      htmlLang: document.documentElement.lang,
+      text: document.body.innerText,
+      articleLang: document.querySelector('article')?.getAttribute('lang') ?? null
+    }))()`);
+    assert.equal(lawState.htmlLang, "am");
+    assert.equal(lawState.articleLang, "en", "Article container must stay lang=en");
+    assert.ok(
+      lawState.text.includes("Scope of Application"),
+      "Article 3 text must remain in English"
+    );
+    assert.ok(
+      lawState.text.includes(am.law_text_english_note),
+      "Law page should show Amharic note explaining law text is English"
+    );
+
+    ws.close();
+  } finally {
+    chrome.kill("SIGKILL");
+    fs.rmSync(userDataDir, { recursive: true, force: true });
+  }
+}
 
 async function main(): Promise<void> {
+  // 0. i18n dictionary completeness check
+  const enKeys = Object.keys(en) as TranslationKey[];
+  const missingKeys: string[] = [];
+  const untranslatedKeys: string[] = [];
+  for (const k of enKeys) {
+    if (!am[k] || am[k].trim().length === 0) {
+      missingKeys.push(k);
+    } else if (am[k] === en[k]) {
+      untranslatedKeys.push(k);
+    }
+  }
+  console.log(
+    `i18n check: ${enKeys.length} keys, missing=${missingKeys.length}, untranslated=${untranslatedKeys.length}`
+  );
+  if (untranslatedKeys.length > 0) {
+    console.log("Untranslated keys:", untranslatedKeys);
+  }
+  assert.equal(missingKeys.length, 0, "No missing Amharic translation keys");
+
   // 1. Home page
   const homeRes = await fetch(`${BASE_URL}/`);
   assert.equal(homeRes.status, 200, "Home page should return 200");
@@ -59,11 +218,19 @@ async function main(): Promise<void> {
   assert.equal(dismissalRes.status, 200, "Dismissal /api/answer should return 200");
   const dismissalData = (await dismissalRes.json()) as {
     answer: { applies: string; key_points: { article: number; quote: string }[] };
-    verifier_report: { fabricated_citations: number; passed_citations: number };
+    verifier_report: {
+      fabricated_citations: number;
+      passed_citations: number;
+      removed_count: number;
+    };
   };
   assert.equal(dismissalData.answer.applies, "yes");
   assert.ok(dismissalData.answer.key_points.length > 0);
-  assert.equal(dismissalData.verifier_report.fabricated_citations, 0);
+  assert.ok(dismissalData.verifier_report.passed_citations > 0);
+  assert.equal(
+    dismissalData.verifier_report.fabricated_citations,
+    dismissalData.verifier_report.removed_count
+  );
 
   // 4. Law Explorer opens Article 3
   const art3Api = await fetch(`${BASE_URL}/api/article/3`);
@@ -76,6 +243,9 @@ async function main(): Promise<void> {
   assert.equal(art3Page.status, 200, "/law/3 should return 200");
   const art3Html = await art3Page.text();
   assert.ok(art3Html.includes("Scope of Application"));
+
+  // 5. Browser i18n language switch & English law text check
+  await verifyBrowserI18n();
 
   console.log("All end-to-end smoke tests passed!");
 }
