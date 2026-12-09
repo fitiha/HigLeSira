@@ -1,0 +1,53 @@
+[
+  {
+    "id": "fu_dismissed_probation",
+    "situation": "dismissed",
+    "question_en": "Did this dismissal happen during your probation period?",
+    "why_en": "This changes which articles apply (Article 11(5) allows termination without notice during probation).",
+    "article_refs": ["Article 11(5)"],
+    "type": "yes_no",
+    "yes_updates": { "contract_type": "probation" },
+    "fact_template": "Dismissed during probation: {answer}"
+  },
+  {
+    "id": "fu_dismissed_notice",
+    "situation": "dismissed",
+    "question_en": "Was prior written notice given before termination?",
+    "why_en": "This changes which articles apply (notice vs termination without notice under Articles 27, 34, 35).",
+    "article_refs": ["Article 27", "Article 34", "Article 35"],
+    "type": "yes_no",
+    "fact_template": "Prior written notice given: {answer}"
+  },
+  {
+    "id": "fu_dismissed_reason",
+    "situation": "dismissed",
+    "question_en": "Did the employer give a written reason for the dismissal?",
+    "why_en": "This changes which articles apply (written statement requirement under Article 27(2) and grounds under Article 28).",
+    "article_refs": ["Article 27(2)", "Article 28"],
+    "type": "yes_no",
+    "fact_template": "Written reason given: {answer}"
+  },
+  {
+    "id": "fu_wages_months",
+    "situation": "unpaid_wages",
+    "question_en": "How many months of wages are unpaid?",
+    "why_en": "This changes which time-limit rules apply (6-month wage claim limit in Article 163(3) and payment rules in Article 58).",
+    "article_refs": ["Article 58", "Article 163(3)"],
+    "type": "choice",
+    "options": [
+      { "value": "under_3", "label_en": "Less than 3 months" },
+      { "value": "3_to_6", "label_en": "3 to 6 months" },
+      { "value": "over_6", "label_en": "More than 6 months" }
+    ],
+    "fact_template": "Unpaid wages duration: {answer}"
+  },
+  {
+    "id": "fu_resign_notice",
+    "situation": "resigning",
+    "question_en": "Was prior written notice given before resigning?",
+    "why_en": "This changes which articles apply (resignation with notice under Article 31 vs without notice for good cause under Article 32).",
+    "article_refs": ["Article 31", "Article 32"],
+    "type": "yes_no",
+    "fact_template": "Prior resignation notice given: {answer}"
+  }
+]

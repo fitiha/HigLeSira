@@ -1,0 +1,30 @@
+[
+  {
+    "id": "scr_managerial",
+    "question_en": "Can you hire, dismiss, or assign staff, or set management policies?",
+    "why_en": "This changes whether the law applies (Article 2(10) and Article 3(2)(c)).",
+    "article_refs": ["Article 2(10)", "Article 3(2)(c)"],
+    "yes_work_type": "managerial_employee"
+  },
+  {
+    "id": "scr_household",
+    "question_en": "Is your job care, cleaning, guarding, gardening, or driving for a family's home?",
+    "why_en": "This changes whether the law applies (Article 2(16) and Article 3(2)(d)).",
+    "article_refs": ["Article 2(16)", "Article 3(2)(d)", "Article 3(3)(c)"],
+    "yes_work_type": "household_or_private_service"
+  },
+  {
+    "id": "scr_independent",
+    "question_en": "Do you perform this work at your own business or professional risk?",
+    "why_en": "This changes whether the law applies (Article 3(2)(f)).",
+    "article_refs": ["Article 3(2)(f)"],
+    "yes_work_type": "independent_contractor"
+  },
+  {
+    "id": "scr_trainee",
+    "question_en": "Is this contract for upbringing, treatment, care, or education/training (not an apprentice)?",
+    "why_en": "This changes whether the law applies (Article 3(2)(a)-(b)).",
+    "article_refs": ["Article 3(2)(a)", "Article 3(2)(b)"],
+    "yes_work_type": "trainee_or_education_contract"
+  }
+]
