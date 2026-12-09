@@ -43,38 +43,41 @@ def make_personalization_fig() -> None:
     rows = [
         r
         for r in csv.DictReader(
-            Path("results/adaptation/personalization_summary.csv").open()
+            Path("results/adaptation/personalization_v2_summary.csv").open()
         )
-        if r["scope"] == "all"
+        if r["subset"] == "all"
     ]
-    by_sys = {r["system"]: r for r in rows}
-    pers = by_sys["personalized_v3"]
-    gen = by_sys["generic_v3"]
+    by_cond = {r["condition"]: r for r in rows}
 
-    labels = ["Article Hit", "Recall", "Precision", "Applicability Acc", "Deadline Acc"]
+    conds = [
+        ("C0", "C0: Full profile", "#0f766e"),
+        ("C1", "C1: Partial (work_type only)", "#2563eb"),
+        ("C2", "C2: Default employee", "#d97706"),
+        ("C3", "C3: Unknown (safe mode)", "#9ca3af"),
+    ]
+    labels = ["Article Hit", "Recall", "Precision", "Applicability Acc", "Withheld by Gate"]
     cols = [
         "article_hit_mean",
         "recall_mean",
         "precision_mean",
         "applicability_mean",
-        "deadline_mean",
+        "withheld_share",
     ]
-    pers_vals = [float(pers[c]) for c in cols]
-    gen_vals = [float(gen[c]) for c in cols]
 
     x = np.arange(len(labels))
-    width = 0.34
-    fig, ax = plt.subplots(figsize=(8.2, 4.6))
-    ax.bar(x - width / 2, pers_vals, width, label="Personalized V3 (n=46)", color="#0f766e")
-    ax.bar(x + width / 2, gen_vals, width, label="Generic V3 (n=46)", color="#9ca3af")
+    width = 0.19
+    fig, ax = plt.subplots(figsize=(9.5, 5.0))
+    for i, (cid, clabel, color) in enumerate(conds):
+        vals = [float(by_cond[cid][c]) for c in cols]
+        ax.bar(x + (i - 1.5) * width, vals, width, label=clabel, color=color)
 
-    ax.set_ylabel("Score")
-    ax.set_title("HigLeSira Personalization Ablation: Personalized V3 vs Generic V3 (n=46)")
+    ax.set_ylabel("Score / Share")
+    ax.set_title("HigLeSira Graded Personalization Ablation (C0–C3, All Scenarios, n=46)")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0, 1.1)
+    ax.set_ylim(0, 1.15)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper right", fontsize=8, ncol=2)
     fig.tight_layout()
 
     fig.savefig(OUT_DIR / "fig_personalization_ablation.png", dpi=200)
