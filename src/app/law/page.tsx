@@ -5,6 +5,24 @@ import { useEffect, useMemo, useState } from "react";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { LookupBox } from "@/components/LookupBox";
 import { useT } from "@/i18n/context";
+import { useAdaptive } from "@/adapt/AdaptiveContext";
+import { toUserProfile } from "@/adapt/userModel";
+
+interface ForYouArticleItem {
+  article_number: number;
+  title: string;
+  part: string | null;
+  chapter: string | null;
+  chapter_display: string | null;
+  tier: "recommended" | "maybe" | "not_relevant";
+  reason: string;
+}
+
+interface ForYouResponse {
+  gate_result: "applies" | "does_not_apply" | "unclear";
+  recommended_chapters: string[];
+  articles: ForYouArticleItem[];
+}
 
 interface SearchArticleItem {
   article_number: number;
@@ -29,6 +47,12 @@ interface ArticleDetail {
 
 export default function LawExplorerPage() {
   const { t } = useT();
+  const { userModel, session, trackArticle, clearAllSession } = useAdaptive();
+  const [tab, setTab] = useState<"all" | "for_you">("all");
+  const [showAllForYou, setShowAllForYou] = useState(false);
+  const [forYouData, setForYouData] = useState<ForYouResponse | null>(null);
+  const [forYouLoading, setForYouLoading] = useState(false);
+
   const [allArticles, setAllArticles] = useState<SearchArticleItem[]>([]);
   const [results, setResults] = useState<SearchArticleItem[]>([]);
   const [query, setQuery] = useState("");
@@ -42,6 +66,46 @@ export default function LawExplorerPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pdfModalArticle, setPdfModalArticle] = useState<number | null>(null);
+
+  const openedSet = useMemo(
+    () => new Set(session.openedArticles.map((o) => o.article)),
+    [session.openedArticles]
+  );
+
+  useEffect(() => {
+    if (tab !== "for_you") return;
+    let active = true;
+    const controller = new AbortController();
+    Promise.resolve().then(() => {
+      if (active) setForYouLoading(true);
+    });
+    fetch("/api/for-you", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profile: toUserProfile(userModel) }),
+      signal: controller.signal,
+    })
+      .then((r) => r.json())
+      .then((d: ForYouResponse) => {
+        if (!active) return;
+        setForYouData(d);
+        if (d.articles && d.articles.length > 0 && selectedNum === null) {
+          setSelectedNum(d.articles[0].article_number);
+        }
+      })
+      .catch((err) => {
+        if (active && err.name !== "AbortError") {
+          setError("Could not load personalized recommendations.");
+        }
+      })
+      .finally(() => {
+        if (active) setForYouLoading(false);
+      });
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [tab, userModel, selectedNum]);
 
   useEffect(() => {
     fetch("/api/search")
@@ -129,8 +193,69 @@ export default function LawExplorerPage() {
         onSelectArticle={(artNum) => {
           setSelectedNum(artNum);
           setPdfModalArticle(artNum);
+          const match = allArticles.find((a) => a.article_number === artNum);
+          trackArticle(artNum, match?.chapter ?? null);
         }}
       />
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">
+          <button
+            id="law-tab-all"
+            type="button"
+            onClick={() => setTab("all")}
+            className={`min-h-[38px] rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors ${
+              tab === "all"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--muted)] hover:text-[var(--foreground)]"
+            }`}
+          >
+            {t("law_tab_all")}
+          </button>
+          <button
+            id="law-tab-for-you"
+            type="button"
+            onClick={() => setTab("for_you")}
+            className={`min-h-[38px] rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors ${
+              tab === "for_you"
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--muted)] hover:text-[var(--foreground)]"
+            }`}
+          >
+            {t("law_tab_for_you")}
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {tab === "for_you" && (
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--foreground)]">
+              <input
+                id="law-show-all-toggle"
+                type="checkbox"
+                checked={showAllForYou}
+                onChange={(e) => setShowAllForYou(e.target.checked)}
+                className="h-4 w-4 rounded border-[var(--border)] accent-[var(--accent)]"
+              />
+              {t("law_show_all_toggle")}
+            </label>
+          )}
+          {session.openedArticles.length > 0 && (
+            <button
+              type="button"
+              onClick={clearAllSession}
+              className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] hover:bg-[var(--surface-muted)]"
+            >
+              {t("adapt_clear_session")}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {tab === "for_you" && (
+        <p className="text-xs text-[var(--muted)]">
+          {t("law_for_you_hint")}
+        </p>
+      )}
 
       <details className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
         <summary className="cursor-pointer text-sm font-semibold text-[var(--foreground)] select-none">
@@ -236,44 +361,134 @@ export default function LawExplorerPage() {
       {/* Split List + Article Reader */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-2 max-h-[65vh] overflow-y-auto pr-1">
-          <p className="text-xs font-medium text-[var(--muted)]">
-            {t("law_results_heading", { count: results.length })}
-          </p>
-          {results.map((item) => {
-            const active = selectedNum === item.article_number;
-            return (
-              <button
-                key={item.article_number}
-                type="button"
-                lang="en"
-                onClick={() => setSelectedNum(item.article_number)}
-                className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
-                  active
-                    ? "border-[var(--accent)] bg-[var(--accent)]/10"
-                    : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                    Article {item.article_number}
-                  </span>
-                  {item.score !== undefined && (
-                    <span className="font-mono text-[11px] text-[var(--muted)]">
-                      score {item.score.toFixed(3)}
-                    </span>
-                  )}
-                </div>
-                <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
-                  {item.title}
-                </div>
-                {item.chapter_display && (
-                  <div className="mt-1 text-[11px] text-[var(--muted)]">
-                    {item.chapter_display}
-                  </div>
-                )}
-              </button>
-            );
-          })}
+          {tab === "all" ? (
+            <>
+              <p className="text-xs font-medium text-[var(--muted)]">
+                {t("law_results_heading", { count: results.length })}
+              </p>
+              {results.map((item) => {
+                const active = selectedNum === item.article_number;
+                const isOpened = openedSet.has(item.article_number);
+                return (
+                  <button
+                    key={item.article_number}
+                    type="button"
+                    lang="en"
+                    onClick={() => {
+                      setSelectedNum(item.article_number);
+                      trackArticle(item.article_number, item.chapter);
+                    }}
+                    className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
+                      active
+                        ? "border-[var(--accent)] bg-[var(--accent)]/10"
+                        : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                        Article {item.article_number}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {isOpened && (
+                          <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--muted)]">
+                            {t("law_opened_badge")}
+                          </span>
+                        )}
+                        {item.score !== undefined && (
+                          <span className="font-mono text-[11px] text-[var(--muted)]">
+                            score {item.score.toFixed(3)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                      {item.title}
+                    </div>
+                    {item.chapter_display && (
+                      <div className="mt-1 text-[11px] text-[var(--muted)]">
+                        {item.chapter_display}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </>
+          ) : forYouLoading && !forYouData ? (
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-xs text-[var(--muted)]">
+              {t("law_searching")}
+            </div>
+          ) : (
+            (() => {
+              const visibleItems = (forYouData?.articles ?? []).filter(
+                (item) => showAllForYou || item.tier !== "not_relevant"
+              );
+              return (
+                <>
+                  <p className="text-xs font-medium text-[var(--muted)]">
+                    {t("law_results_heading", { count: visibleItems.length })}
+                  </p>
+                  {visibleItems.map((item) => {
+                    const active = selectedNum === item.article_number;
+                    const isOpened = openedSet.has(item.article_number);
+                    const tierBadge =
+                      item.tier === "recommended"
+                        ? {
+                            label: t("law_tier_recommended"),
+                            cls: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200",
+                          }
+                        : item.tier === "maybe"
+                          ? {
+                              label: t("law_tier_maybe"),
+                              cls: "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200",
+                            }
+                          : {
+                              label: t("law_tier_not_relevant"),
+                              cls: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+                            };
+                    return (
+                      <button
+                        key={item.article_number}
+                        type="button"
+                        onClick={() => {
+                          setSelectedNum(item.article_number);
+                          trackArticle(item.article_number, item.chapter);
+                        }}
+                        className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
+                          active
+                            ? "border-[var(--accent)] bg-[var(--accent)]/10"
+                            : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span lang="en" className="font-mono text-xs font-semibold text-[var(--accent)]">
+                            Article {item.article_number}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            {isOpened && (
+                              <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--muted)]">
+                                {t("law_opened_badge")}
+                              </span>
+                            )}
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${tierBadge.cls}`}
+                            >
+                              {tierBadge.label}
+                            </span>
+                          </div>
+                        </div>
+                        <div lang="en" className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                          {item.title}
+                        </div>
+                        <div className="mt-1 text-[11px] text-[var(--muted)]">
+                          {item.reason}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </>
+              );
+            })()
+          )}
         </div>
 
         <div className="lg:col-span-7">

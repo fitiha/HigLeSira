@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useAdaptive } from "@/adapt/AdaptiveContext";
+import type { RelatedArticleItem } from "@/adapt/related";
+import {
+  getAccordionOrder,
+  getRepeatedChapter,
+  shouldAutoExpandDetail,
+} from "@/adapt/session";
 import { LookupBox } from "@/components/LookupBox";
 import { PdfPageViewer } from "@/components/PdfPageViewer";
+import { ProfilePanel } from "@/components/ProfilePanel";
 import { useT } from "@/i18n/context";
 import { GENERATION_MODEL, TRANSLATION_MODEL } from "@/lib/config";
 import type { PipelineResult } from "@/lib/generate";
@@ -23,6 +31,8 @@ interface ResultViewProps {
   } | null;
   translatingAnswer?: boolean;
   onSwitchRole: (nextRole: Role) => void;
+  onRerunWithModel?: () => void;
+  onClearSession?: () => void;
   onOpenEvidence: (article: number, subArticle?: string, tab?: "text" | "official") => void;
   onAskAnother?: () => void;
 }
@@ -168,13 +178,17 @@ function BannerIcon({ applies }: { applies: "yes" | "unclear" | "no" }) {
 function Accordion({
   id,
   title,
+  defaultOpen = false,
+  onToggleOpen,
   children,
 }: {
   id: string;
   title: string;
+  defaultOpen?: boolean;
+  onToggleOpen?: (id: string, nextOpen: boolean) => void;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className="border-b border-[var(--border)] last:border-b-0">
@@ -183,7 +197,11 @@ function Accordion({
         id={`${id}-btn`}
         aria-expanded={open}
         aria-controls={`${id}-panel`}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          const next = !open;
+          setOpen(next);
+          onToggleOpen?.(id, next);
+        }}
         className="flex min-h-[48px] w-full items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-[var(--foreground)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
       >
         <span>{title}</span>
@@ -207,15 +225,20 @@ export function ResultView({
   amTranslation,
   translatingAnswer = false,
   onSwitchRole,
+  onRerunWithModel,
+  onClearSession,
   onOpenEvidence,
   onAskAnother,
 }: ResultViewProps) {
   const { lang, t } = useT();
+  const { session, trackAccordion, trackDetailExpand, undo } = useAdaptive();
   const [eventDate, setEventDate] = useState("");
   const [reportIssue, setReportIssue] = useState("Incorrect citation");
   const [copied, setCopied] = useState(false);
   const [showEnglishOriginal, setShowEnglishOriginal] = useState(false);
   const [noticeDetailsOpen, setNoticeDetailsOpen] = useState(false);
+  const [relatedArticles, setRelatedArticles] = useState<RelatedArticleItem[]>([]);
+  const [chapterSuggestions, setChapterSuggestions] = useState<RelatedArticleItem[]>([]);
 
   const {
     answer,
@@ -369,6 +392,77 @@ export function ResultView({
 
   const topSteps = answer.checklist.slice(0, 3);
 
+  const citedNums = useMemo(
+    () => answer.key_points.map((k) => k.article),
+    [answer.key_points]
+  );
+
+  useEffect(() => {
+    if (citedNums.length === 0) return;
+    let cancelled = false;
+    fetch(`/api/for-you?articles=${citedNums.join(",")}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && Array.isArray(d?.related)) {
+          setRelatedArticles(d.related as RelatedArticleItem[]);
+        }
+      })
+      .catch(() => {
+        // ignore
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [citedNums]);
+
+  const repeatedChapter = getRepeatedChapter(session);
+  useEffect(() => {
+    if (!repeatedChapter) {
+      return;
+    }
+    let cancelled = false;
+    fetch(
+      `/api/for-you?articles=${citedNums.join(",")}&chapter=${encodeURIComponent(
+        repeatedChapter
+      )}`
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && Array.isArray(d?.related)) {
+          setChapterSuggestions((d.related as RelatedArticleItem[]).slice(0, 2));
+        }
+      })
+      .catch(() => {
+        // ignore
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [repeatedChapter, citedNums]);
+
+  const autoDetail = shouldAutoExpandDetail(session);
+  const baseAccordionIds = [
+    "acc-why",
+    "acc-checklist",
+    "acc-deadlines",
+    "acc-who",
+    "acc-checked",
+    "acc-role",
+    "acc-find-more",
+    "acc-report",
+  ];
+  const { order: accordionOrder, reordered: accordionsReordered } =
+    getAccordionOrder(baseAccordionIds, session);
+
+  const handleAccordionToggle = (id: string, nextOpen: boolean) => {
+    if (nextOpen) {
+      trackAccordion(id);
+      if (id === "acc-why" || id === "acc-checked") {
+        trackDetailExpand();
+      }
+    }
+  };
+
   return (
     <div className="space-y-5 pb-20 sm:pb-6 print:space-y-4">
       {/* a) Status Banner */}
@@ -396,6 +490,14 @@ export function ResultView({
           </p>
         )}
       </section>
+
+      {onRerunWithModel && onClearSession && (
+        <ProfilePanel
+          result={result}
+          onRerunWithModel={onRerunWithModel}
+          onClearSession={onClearSession}
+        />
+      )}
 
       {/* e) Non-applicable / unclear: only quoted provisions, labour office pointer, and PDF highlight */}
       {!isApplicable && (
@@ -580,17 +682,83 @@ export function ResultView({
             </div>
           )}
 
-          {/* c) Collapsed accordions (all closed by default) */}
+          {/* Implicit session adaptation notices (with Undo) */}
+          {repeatedChapter && chapterSuggestions.length > 0 && (
+            <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/8 px-3.5 py-2 text-xs">
+              <div>
+                <span className="font-semibold">
+                  {t("adapt_chapter_suggestion", {
+                    chapter: repeatedChapter,
+                    count: session.openedArticles.filter(
+                      (a) => a.chapter === repeatedChapter
+                    ).length,
+                  })}
+                </span>{" "}
+                {chapterSuggestions.map((item) => (
+                  <button
+                    key={item.article_number}
+                    type="button"
+                    lang="en"
+                    onClick={() => onOpenEvidence(item.article_number)}
+                    className="ml-1.5 font-mono font-semibold text-[var(--accent)] underline"
+                  >
+                    Art. {item.article_number}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => undo("chapter_suggestion")}
+                className="font-semibold text-[var(--muted)] underline"
+              >
+                {t("adapt_undo")}
+              </button>
+            </div>
+          )}
+
+          {accordionsReordered && (
+            <div className="no-print flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
+              <span>{t("adapt_reordered_notice")}</span>
+              <button
+                type="button"
+                onClick={() => undo("reorder_accordions")}
+                className="font-semibold text-[var(--accent)] underline"
+              >
+                {t("adapt_undo")}
+              </button>
+            </div>
+          )}
+
+          {autoDetail && (
+            <div className="no-print flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
+              <span>{t("adapt_detail_inferred_notice")}</span>
+              <button
+                type="button"
+                onClick={() => undo("detail_level")}
+                className="font-semibold text-[var(--accent)] underline"
+              >
+                {t("adapt_undo")}
+              </button>
+            </div>
+          )}
+
+          {/* c) Collapsed accordions (reordered by usage when applicable) */}
           <div
             data-result-block="accordions"
             className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 sm:px-5"
           >
-            <Accordion
-              id="acc-why"
-              title={t("result_why_accordion", {
-                count: answer.key_points.length,
-              })}
-            >
+            {accordionOrder.map((accId) => {
+              if (accId === "acc-why") {
+                return (
+                  <Accordion
+                    key={accId}
+                    id="acc-why"
+                    defaultOpen={autoDetail}
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_why_accordion", {
+                      count: answer.key_points.length,
+                    })}
+                  >
               <p className="mb-3 text-xs text-[var(--muted)]">
                 {t("law_text_english_note")}
               </p>
@@ -632,9 +800,14 @@ export function ResultView({
                 })}
               </ul>
             </Accordion>
-
+                );
+              }
+              if (accId === "acc-checklist") {
+                return (
             <Accordion
+              key={accId}
               id="acc-checklist"
+              onToggleOpen={handleAccordionToggle}
               title={t("result_checklist_accordion", {
                 count: answer.checklist.length,
               })}
@@ -671,9 +844,14 @@ export function ResultView({
                 })}
               </ul>
             </Accordion>
-
+                );
+              }
+              if (accId === "acc-deadlines") {
+                return (
             <Accordion
+              key={accId}
               id="acc-deadlines"
+              onToggleOpen={handleAccordionToggle}
               title={t("result_deadlines_accordion", {
                 count: answer.deadlines.length,
               })}
@@ -756,9 +934,14 @@ export function ResultView({
                 </div>
               </div>
             </Accordion>
-
+                );
+              }
+              if (accId === "acc-who") {
+                return (
             <Accordion
+              key={accId}
               id="acc-who"
+              onToggleOpen={handleAccordionToggle}
               title={t("result_who_accordion", {
                 count: answer.who_to_approach.length,
               })}
@@ -782,8 +965,16 @@ export function ResultView({
                 })}
               </ul>
             </Accordion>
-
-            <Accordion id="acc-checked" title={t("result_checked_accordion")}>
+                );
+              }
+              if (accId === "acc-checked") {
+                return (
+            <Accordion
+              key={accId}
+              id="acc-checked"
+              onToggleOpen={handleAccordionToggle}
+              title={t("result_checked_accordion")}
+            >
               <div className="space-y-2 text-xs text-[var(--muted)]">
                 <p className="font-medium text-[var(--foreground)]">
                   {t("result_checked_summary", {
@@ -805,9 +996,14 @@ export function ResultView({
                 </p>
               </div>
             </Accordion>
-
+                );
+              }
+              if (accId === "acc-role") {
+                return (
             <Accordion
+              key={accId}
               id="acc-role"
+              onToggleOpen={handleAccordionToggle}
               title={t("result_role_accordion", { role: otherRoleLabel })}
             >
               <button
@@ -823,12 +1019,42 @@ export function ResultView({
                   : t("result_switch_to_worker")}
               </button>
             </Accordion>
-
+                );
+              }
+              if (accId === "acc-find-more") {
+                return (
             <Accordion
+              key={accId}
               id="acc-find-more"
+              onToggleOpen={handleAccordionToggle}
               title={t("result_find_more_accordion")}
             >
               <div className="space-y-4">
+                {relatedArticles.length > 0 && (
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold text-[var(--foreground)]">
+                      {t("adapt_related_articles")}
+                    </h4>
+                    <ul lang="en" className="space-y-1.5">
+                      {relatedArticles.map((rel) => (
+                        <li key={rel.article_number}>
+                          <button
+                            type="button"
+                            onClick={() => onOpenEvidence(rel.article_number)}
+                            className="w-full rounded-lg bg-[var(--surface-muted)]/60 px-3 py-2 text-left text-xs hover:bg-[var(--accent)]/10"
+                          >
+                            <span className="font-mono font-semibold text-[var(--accent)]">
+                              Art. {rel.article_number}: {rel.title}
+                            </span>{" "}
+                            <span className="text-[var(--muted)]">
+                              ({rel.reason})
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <LookupBox
                   onSelectArticle={(art) =>
                     onOpenEvidence(art, undefined, "official")
@@ -869,8 +1095,15 @@ export function ResultView({
                 )}
               </div>
             </Accordion>
-
-            <Accordion id="acc-report" title={t("result_report_accordion")}>
+                );
+              }
+              return (
+            <Accordion
+              key={accId}
+              id="acc-report"
+              onToggleOpen={handleAccordionToggle}
+              title={t("result_report_accordion")}
+            >
               <div className="space-y-3 text-xs">
                 <p className="text-[var(--muted)]">{t("result_report_title")}</p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -903,6 +1136,8 @@ export function ResultView({
                 </div>
               </div>
             </Accordion>
+              );
+            })}
           </div>
 
           {/* Desktop Print / Ask Another buttons */}

@@ -1,6 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useAdaptive } from "@/adapt/AdaptiveContext";
+import {
+  applyAdaptiveAnswers,
+  getAdaptiveQuestions,
+  type AdaptiveQuestion,
+} from "@/adapt/followups";
+import { toUserProfile, type AdaptiveUserModel } from "@/adapt/userModel";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { ResultView } from "@/components/ResultView";
 import { useT } from "@/i18n/context";
@@ -98,6 +105,14 @@ const SITUATION_OPTIONS: { value: Situation; labelKey: TranslationKey }[] = [
 
 export default function GuidePage() {
   const { lang, t } = useT();
+  const {
+    userModel,
+    setUserModel,
+    updateExplicit,
+    trackArticle,
+    trackEvent,
+    clearAllSession,
+  } = useAdaptive();
   const [step, setStep] = useState(1);
   const [role, setRole] = useState<Role>("worker");
   const [workType, setWorkType] = useState<WorkType>("regular_employee");
@@ -106,6 +121,14 @@ export default function GuidePage() {
   const [situations, setSituations] = useState<Situation[]>(["dismissed"]);
   const [freeText, setFreeText] = useState("");
   const [question, setQuestion] = useState("");
+
+  const [showFollowups, setShowFollowups] = useState(false);
+  const [followupQuestions, setFollowupQuestions] = useState<
+    AdaptiveQuestion[]
+  >([]);
+  const [followupAnswers, setFollowupAnswers] = useState<
+    Record<string, string>
+  >({});
 
   const [showWorkHints, setShowWorkHints] = useState(false);
   const [showPrivacyDetails, setShowPrivacyDetails] = useState(false);
@@ -217,8 +240,10 @@ export default function GuidePage() {
     targetRole: Role,
     isSwitch = false,
     overrideQuestion?: string,
-    overrideFreeText?: string
+    overrideFreeText?: string,
+    overrideModel?: AdaptiveUserModel
   ) => {
+    const activeModel = overrideModel ?? userModel;
     const activeSituations: Situation[] =
       situations.length > 0 ? situations : ["other"];
     const q = (
@@ -249,19 +274,23 @@ export default function GuidePage() {
     setAmTranslation(null);
 
     try {
-      const res = await fetch("/api/answer", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          profile: {
+      const profilePayload = overrideModel
+        ? toUserProfile(activeModel, ft)
+        : {
             role: targetRole,
             work_type: workType,
             contract_type: contractType,
             tenure,
             situations: activeSituations,
             ...(ft ? { free_text: ft } : {}),
-          },
+          };
+
+      const res = await fetch("/api/answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          profile: profilePayload,
           question: q || ft,
         }),
       });
@@ -292,12 +321,81 @@ export default function GuidePage() {
     }
   };
 
+  const syncModelFromWizard = (): AdaptiveUserModel => {
+    const activeSituations: Situation[] =
+      situations.length > 0 ? situations : ["other"];
+    const synced: AdaptiveUserModel = {
+      ...userModel,
+      role: { value: role, source: "stated by user", confidence: 1.0 },
+      work_type: { value: workType, source: "stated by user", confidence: 1.0 },
+      contract_type: {
+        value: contractType,
+        source: "stated by user",
+        confidence: 1.0,
+      },
+      tenure: { value: tenure, source: "stated by user", confidence: 1.0 },
+      situations: {
+        value: activeSituations,
+        source: "stated by user",
+        confidence: 1.0,
+      },
+    };
+    setUserModel(synced);
+    return synced;
+  };
+
   const handlePrimaryStep5 = () => {
+    const q = (
+      lang === "am" && translatedQuestion.trim() ? translatedQuestion : question
+    ).trim();
+    if (!q && !freeText.trim()) {
+      setError(t("guide_err_empty_question"));
+      return;
+    }
     if (lang === "am" && !awaitingConfirm) {
       void translateQuestionForConfirm();
-    } else {
-      void submitQuery(role, false);
+      return;
     }
+    const synced = syncModelFromWizard();
+    const fqs = getAdaptiveQuestions(synced, 3);
+    if (fqs.length > 0 && !showFollowups) {
+      setFollowupQuestions(fqs);
+      setFollowupAnswers({});
+      setShowFollowups(true);
+      setError(null);
+      return;
+    }
+    void submitQuery(role, false, undefined, undefined, synced);
+  };
+
+  const handleConfirmFollowups = () => {
+    const synced = syncModelFromWizard();
+    const { model: updatedModel, factsLine } = applyAdaptiveAnswers(
+      synced,
+      followupAnswers
+    );
+    setUserModel(updatedModel);
+    setRole(updatedModel.role.value);
+    setWorkType(updatedModel.work_type.value);
+    setContractType(updatedModel.contract_type.value);
+    trackEvent(
+      updatedModel.work_type.value !== synced.work_type.value
+        ? "screening_applied"
+        : "followup_applied",
+      factsLine || updatedModel.work_type.value
+    );
+    const baseQ = (
+      lang === "am" && translatedQuestion.trim() ? translatedQuestion : question
+    ).trim();
+    const finalQ = factsLine ? `${baseQ} (${factsLine})` : baseQ;
+    setShowFollowups(false);
+    void submitQuery(
+      updatedModel.role.value,
+      false,
+      finalQ,
+      undefined,
+      updatedModel
+    );
   };
 
   const handleCancel = () => {
@@ -325,7 +423,7 @@ export default function GuidePage() {
       )}
 
       {/* 5-Step Wizard (hidden once result is ready so answer appears on screen 1) */}
-      {!result && (
+      {!result && !showFollowups && (
         <div className="no-print rounded-xl bg-[var(--surface)] p-5 sm:p-6 space-y-6 border border-[var(--border)]">
           {/* Slim progress indicator */}
           <div className="space-y-2">
@@ -681,6 +779,110 @@ export default function GuidePage() {
         </div>
       )}
 
+      {/* Adaptive Follow-up / Screening Questions (at most 3, each skippable) */}
+      {!result && showFollowups && !isBusy && (
+        <div
+          data-adapt-followups="true"
+          className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-5"
+        >
+          <h2 className="text-lg font-bold">{t("adapt_followup_title")}</h2>
+          <div className="space-y-4">
+            {followupQuestions.map((fq) => (
+              <div
+                key={fq.id}
+                className="rounded-lg bg-[var(--surface-muted)]/60 p-4 space-y-2.5"
+              >
+                <p lang="en" className="text-sm font-semibold text-[var(--foreground)]">
+                  {fq.question_en}
+                </p>
+                <p lang="en" className="text-xs text-[var(--muted)]">
+                  {fq.why_en}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {fq.type === "yes_no" ? (
+                    (["yes", "no", "skip"] as const).map((val) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() =>
+                          setFollowupAnswers((prev) => ({ ...prev, [fq.id]: val }))
+                        }
+                        className={`min-h-[40px] rounded-md border px-3.5 py-1.5 text-xs font-semibold ${
+                          followupAnswers[fq.id] === val
+                            ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                            : "border-[var(--border)] bg-[var(--surface)]"
+                        }`}
+                      >
+                        {val === "yes"
+                          ? t("adapt_followup_yes")
+                          : val === "no"
+                          ? t("adapt_followup_no")
+                          : t("adapt_followup_skip")}
+                      </button>
+                    ))
+                  ) : (
+                    <>
+                      {(fq.options ?? []).map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          lang="en"
+                          onClick={() =>
+                            setFollowupAnswers((prev) => ({
+                              ...prev,
+                              [fq.id]: opt.value,
+                            }))
+                          }
+                          className={`min-h-[40px] rounded-md border px-3.5 py-1.5 text-xs font-semibold ${
+                            followupAnswers[fq.id] === opt.value
+                              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                              : "border-[var(--border)] bg-[var(--surface)]"
+                          }`}
+                        >
+                          {opt.label_en}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFollowupAnswers((prev) => ({
+                            ...prev,
+                            [fq.id]: "skip",
+                          }))
+                        }
+                        className={`min-h-[40px] rounded-md border px-3.5 py-1.5 text-xs font-semibold ${
+                          followupAnswers[fq.id] === "skip"
+                            ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                            : "border-[var(--border)] bg-[var(--surface)]"
+                        }`}
+                      >
+                        {t("adapt_followup_skip")}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+            <button
+              type="button"
+              onClick={() => setShowFollowups(false)}
+              className="min-h-[44px] rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--muted)]"
+            >
+              {t("guide_btn_back")}
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmFollowups}
+              className="min-h-[44px] rounded-lg bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+            >
+              {t("adapt_followup_continue")}
+            </button>
+          </div>
+        </div>
+      )}
+
       {isBusy && (
         <div
           className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3"
@@ -710,12 +912,43 @@ export default function GuidePage() {
           switchingRole={switchingRole}
           amTranslation={amTranslation}
           translatingAnswer={translatingAnswer}
-          onSwitchRole={(nextRole) => submitQuery(nextRole, true)}
-          onOpenEvidence={(article, sub, tab) =>
-            setEvidenceTarget({ article, sub, tab: tab ?? "text" })
-          }
+          onSwitchRole={(nextRole) => {
+            updateExplicit("role", nextRole);
+            void submitQuery(nextRole, true);
+          }}
+          onRerunWithModel={() => {
+            setRole(userModel.role.value);
+            setWorkType(userModel.work_type.value);
+            setContractType(userModel.contract_type.value);
+            setTenure(userModel.tenure.value);
+            trackEvent("profile_edited", `${userModel.role.value}/${userModel.work_type.value}`);
+            void submitQuery(
+              userModel.role.value,
+              false,
+              undefined,
+              undefined,
+              userModel
+            );
+          }}
+          onClearSession={() => {
+            clearAllSession();
+            setResult(null);
+            setShowFollowups(false);
+            setAwaitingConfirm(false);
+            setQuestion("");
+            setFreeText("");
+            setTranslatedQuestion("");
+            setTranslatedFreeText("");
+            setError(null);
+            setStep(1);
+          }}
+          onOpenEvidence={(article, sub, tab) => {
+            trackArticle(article, null);
+            setEvidenceTarget({ article, sub, tab: tab ?? "text" });
+          }}
           onAskAnother={() => {
             setResult(null);
+            setShowFollowups(false);
             setAwaitingConfirm(false);
             setError(null);
             setStep(1);
