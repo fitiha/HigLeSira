@@ -27,27 +27,50 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+html {
+  font-size: 17px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
 }
 
-:lang(am) {
-  font-family: var(--font-amharic), "Noto Sans Ethiopic", "Abyssinica SIL", var(--font-geist-sans), system-ui, sans-serif;
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+:lang(am),
+:lang(am) h1,
+:lang(am) h2,
+:lang(am) h3,
+:lang(am) h4 {
+  font-family: var(--font-amharic), "Noto Sans Ethiopic", "Abyssinica SIL", var(--font-body), system-ui, sans-serif;
   line-height: 1.7;
+  letter-spacing: 0.01em;
 }
 
-html:lang(am) {
-  font-size: 17px;
+:lang(en),
+:lang(en) h1,
+:lang(en) h2,
+:lang(en) h3,
+:lang(en) h4 {
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
 }
 
-:lang(en) {
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+:lang(en) h1,
+:lang(en) h2,
+:lang(en) h3,
+:lang(en) h4 {
+  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
