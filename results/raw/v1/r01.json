@@ -1,0 +1,117 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract under Ethiopian Labour Proclamation No. 1156/2019, you are required to give advance notice of your resignation to your employer. The required notice period depends on your length of service with the organization.",
+    "key_points": [
+      {
+        "claim": "An employee who has completed their probation period and wishes to terminate an indefinite-duration contract must give prior notice to the employer.",
+        "article": 35,
+        "sub_article": "1",
+        "quote": "A contract of employment of indefinite period may be terminated by either party by giving prior notice in accordance with this Proclamation."
+      },
+      {
+        "claim": "For a worker with a period of service from one to five years, the required notice period is one month.",
+        "article": 36,
+        "sub_article": "1(b)",
+        "quote": "The period of notice shall be: [...] one month, in the case of a worker who has completed a period of service of above one year up to five years;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Submit a written notice of resignation to your employer at least one month in advance.",
+        "article": 36
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "1 month advance notice prior to the termination of the employment contract.",
+        "article": 36
+      }
+    ],
+    "who_to_approach": [
+      "Employer or HR department"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 35,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 35"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 36,
+        "sub_article": "1(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1(b) not found in Article 36",
+          "Quote not found verbatim in Article 36"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 36,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 36,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5355,
+  "tokens": {
+    "prompt_tokens": 341,
+    "output_tokens": 388,
+    "total_tokens": 729
+  }
+}

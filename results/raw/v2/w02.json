@@ -1,0 +1,121 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Employers are generally prohibited from making deductions from a worker's wages unless permitted by law, collective agreement, work rules, court order, or the worker's written agreement. Furthermore, unless the worker provides written consent, any single deduction cannot exceed one-third of their monthly wage.",
+    "key_points": [
+      {
+        "claim": "An employer cannot deduct from, attach, or set off wages except under specific legal, contractual, or authorized conditions.",
+        "article": 59,
+        "sub_article": "1/",
+        "quote": "The employer shall not deduct from, attach or set off the wages of the worker except where it is provided otherwise by law or collective agreement or work rules or in accordance with a court order or a written agreement of the worker concerned."
+      },
+      {
+        "claim": "Without the worker's written consent, deductions at any one time cannot exceed one-third of the monthly wage.",
+        "article": 59,
+        "sub_article": "2/",
+        "quote": "Unless the worker expresses his consent in writing, the amount that may be deducted at any one time, from the worker's wage shall in no case exceed one-third of his monthly wage."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if the deduction was made pursuant to law, collective agreement, work rules, court order, or your written agreement.",
+        "article": 59
+      },
+      {
+        "item": "Verify if you gave written consent for any deduction exceeding one-third of your monthly wage.",
+        "article": 59
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    59,
+    60,
+    12,
+    185,
+    39
+  ],
+  "allowed_articles": [
+    59,
+    60,
+    12,
+    185,
+    39
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 59,
+        "sub_article": "1/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 59,
+        "sub_article": "2/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 59,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 59,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 11673,
+  "tokens": {
+    "prompt_tokens": 1952,
+    "output_tokens": 415,
+    "total_tokens": 2367
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "no",
+    "summary": "According to Ethiopia's Labour Proclamation No. 1156/2019, managerial employees are excluded from the scope of application of the Proclamation.",
+    "key_points": [
+      {
+        "claim": "The Proclamation does not apply to employment relations where the employee is a managerial employee.",
+        "article": 3,
+        "sub_article": "2/c",
+        "quote": "This Proclamation shall not, however, be applicable to the following employment relations: ... where the employee is a managerial employee ;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify if your role falls under the definition of a managerial employee excluded from the Proclamation.",
+        "article": 3
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    68,
+    66,
+    67,
+    3,
+    53
+  ],
+  "allowed_articles": [
+    68,
+    66,
+    67,
+    3,
+    53
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "2/c",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 3,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 14843,
+  "tokens": {
+    "prompt_tokens": 1333,
+    "output_tokens": 224,
+    "total_tokens": 1557
+  }
+}

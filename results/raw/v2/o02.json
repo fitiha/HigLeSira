@@ -1,0 +1,104 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "According to Ethiopia's Labour Proclamation No. 1156/2019, a worker who performs overtime work between 10 p.m. and 6 a.m. is entitled to 1.75 multiplied by the ordinary hourly rate. For work done on a weekly rest day, the rate is 2 multiplied by the ordinary hourly rate.",
+    "key_points": [
+      {
+        "claim": "For night time work between 10 p.m. in the evening and 6 a.m. in the morning, the overtime rate is 1.75 multiplied by the ordinary hourly rate.",
+        "article": 68,
+        "sub_article": "1/b",
+        "quote": "in the case of night time work between 10 p.m. in the evening and 6 a.m. in the morning, at the rate of 1.75 (one and three fourth) multiplied by the ordinary hourly rate;"
+      },
+      {
+        "claim": "For work done on a weekly rest day, the overtime rate is 2 multiplied by the ordinary hourly rate.",
+        "article": 68,
+        "sub_article": "1/c",
+        "quote": "in the case of work done on weekly rest day, at the rate of 2 multiplied by the ordinary hourly rate;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure overtime payment is effected on the day fixed for payment of wage and together with wage.",
+        "article": 68
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    68,
+    75,
+    91,
+    71,
+    67
+  ],
+  "allowed_articles": [
+    68,
+    75,
+    91,
+    71,
+    67
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 68,
+        "sub_article": "1/b",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 68,
+        "sub_article": "1/c",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 68,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6898,
+  "tokens": {
+    "prompt_tokens": 1000,
+    "output_tokens": 404,
+    "total_tokens": 1404
+  }
+}

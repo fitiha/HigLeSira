@@ -1,0 +1,319 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a pregnant worker under Ethiopia's Labour Proclamation No. 1156/2019, you have specific rights to protect your health and the health of your fetus. You cannot be assigned to night work or overtime work, and if your job is hazardous to your health or to the fetus as ascertained by a physician, you must be transferred to another place of work.",
+    "key_points": [
+      {
+        "claim": "You cannot be assigned to night work between 10 p.m. and 6 a.m. or on overtime work.",
+        "article": 87,
+        "sub_article": "4",
+        "quote": "No pregnant woman shall be assigned to night work between 10 p.m. and 6 a.m. or be assigned on overtime work."
+      },
+      {
+        "claim": "You shall be transferred to another place of work if your job is hazardous to your health or to the fetus as ascertained by a physician.",
+        "article": 87,
+        "sub_article": "5",
+        "quote": "She shall be transferred to another place of work if her job is hazardous to her health or to the fetus as ascertained by a physician."
+      },
+      {
+        "claim": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement.",
+        "article": 87,
+        "sub_article": "6",
+        "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Obtain medical certificates for checkups and confinement or physician recommendations regarding hazardous work.",
+        "article": 88
+      },
+      {
+        "item": "Submit medical certificate of pregnancy examination / physician recommendation (Article 88(1), 88(2)).",
+        "article": 88
+      },
+      {
+        "item": "Written leave request and employer acknowledgment (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Employer HR/management to submit medical certificate and leave dates (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer HR/management (general practice, not stated in the law)",
+      "Labour Inspection Service",
+      "Labour division court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a pregnant worker under Ethiopia's Labour Proclamation No. 1156/2019, you have specific rights to protect your health and the health of your fetus. You cannot be assigned to night work or overtime work, and if your job is hazardous to your health or to the fetus as ascertained by a physician, you must be transferred to another place of work.",
+    "key_points": [
+      {
+        "claim": "You cannot be assigned to night work between 10 p.m. and 6 a.m. or on overtime work.",
+        "article": 87,
+        "sub_article": "4",
+        "quote": "No pregnant woman shall be assigned to night work between 10 p.m. and 6 a.m. or be assigned on overtime work."
+      },
+      {
+        "claim": "You shall be transferred to another place of work if your job is hazardous to your health or to the fetus as ascertained by a physician.",
+        "article": 87,
+        "sub_article": "5",
+        "quote": "She shall be transferred to another place of work if her job is hazardous to her health or to the fetus as ascertained by a physician."
+      },
+      {
+        "claim": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement.",
+        "article": 87,
+        "sub_article": "6",
+        "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Obtain medical certificates for checkups and confinement or physician recommendations regarding hazardous work.",
+        "article": 88
+      },
+      {
+        "item": "Submit medical certificate of pregnancy examination / physician recommendation (Article 88(1), 88(2)).",
+        "article": 88
+      },
+      {
+        "item": "Written leave request and employer acknowledgment (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Employer HR/management to submit medical certificate and leave dates (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Labour Inspection Service (Article 177) or labour division court (Article 138) if leave is denied or dismissal occurs.",
+        "article": 177
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer HR/management (general practice, not stated in the law)",
+      "Labour Inspection Service",
+      "Labour division court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    87,
+    88,
+    81,
+    84,
+    83,
+    82
+  ],
+  "allowed_articles": [
+    87,
+    88,
+    81,
+    84,
+    83,
+    82,
+    21,
+    35,
+    163,
+    26
+  ],
+  "chapters_display": [
+    "CHAPTER TWO - SPECIAL LEAVES",
+    "CHAPTER ONE - WORKING CONDITIONS OF WOMEN"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_1_to_9yr",
+      "outcome": "2 months notice (above 1 year up to 9 years)",
+      "article_refs": [
+        "Article 35(1)(b)"
+      ],
+      "plain_explanation": "Notice given by the employer is 2 months for service above 1 year and not exceeding 9 years.",
+      "source_quote": "b) Two months, in the case of a worker who\nhas a period of service above one year and\nnot exceeding nine years;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_maternity_leave",
+      "outcome": "30 consecutive days pre-natal + 90 consecutive days post-natal with pay",
+      "article_refs": [
+        "Article 88(3)"
+      ],
+      "plain_explanation": "A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
+      "source_quote": "3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_pregnancy_maternity",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 87",
+        "Article 88(1)",
+        "Article 88(3)",
+        "Article 26(2)(d)"
+      ],
+      "plain_explanation": "Steps for a pregnant worker: obtain medical certificates for checkups and confinement (Art. 88(1)-(2)), request 30 days pre-natal and 90 days post-natal paid leave (Art. 88(3)), and note that pregnancy is not a legitimate ground for termination (Art. 26(2)(d)).",
+      "source_quote": "1/ An employer shall grant leave to a pregnant\nworker with pay, for medical examination\nconnected with her pregnancy, provided,\nhowever, that she may be required to\npresent a medical certificate of her examination.\n\n3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.\n\nd) The worker’s Nation, Sex, Religion,\nPolitical outlook, Marital status, Race,\nColor, Family responsibility, Pregnancy\nDisablement or Social status.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 6,
+    "passed_citations": 5,
+    "failed_citations": 1,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 1,
+    "non_legal_items": 2,
+    "removed_count": 1,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 87,
+        "sub_article": "4",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 87,
+        "sub_article": "5",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 87,
+        "sub_article": "6",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 4,
+        "article": 177,
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": false,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": true,
+        "reasons": [
+          "Article 177 is outside the allowed context"
+        ]
+      }
+    ]
+  },
+  "latency_ms": 9239,
+  "tokens": {
+    "prompt_tokens": 2001,
+    "output_tokens": 656,
+    "total_tokens": 2657
+  }
+}

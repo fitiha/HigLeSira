@@ -1,0 +1,119 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "A worker who has completed their probation period may resign by giving thirty days prior notice to the employer.",
+    "key_points": [
+      {
+        "claim": "A worker who has completed probation may terminate their contract of employment by giving 30 days prior notice.",
+        "article": 31,
+        "quote": "any worker who has completed his probation period may, by giving thirty days prior notice to the employer, terminate his contract of employment."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure you have completed your probation period.",
+        "article": 31
+      },
+      {
+        "item": "Provide thirty days prior notice to the employer.",
+        "article": 31
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Thirty days prior notice",
+        "article": 31
+      }
+    ],
+    "who_to_approach": [
+      "Employer"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    35,
+    31,
+    32,
+    34,
+    33
+  ],
+  "allowed_articles": [
+    35,
+    31,
+    32,
+    34,
+    33
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 31,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 31,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 31,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 31,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5531,
+  "tokens": {
+    "prompt_tokens": 1127,
+    "output_tokens": 258,
+    "total_tokens": 1385
+  }
+}

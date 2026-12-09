@@ -1,6 +1,11 @@
-method,n,recall_at_5,hit_at_1
-bm25_only,3,0.6389,0.3333
-vector_only,3,0.8333,0.6667
-hybrid_global,3,0.7500,1.0000
-scoped_hybrid_no_expand,3,0.6667,1.0000
-scoped_hybrid_with_expand,3,0.8333,1.0000
+label_scope,method,n,recall_at_5,hit_at_1
+all,bm25_only,46,0.5272,0.3913
+all,vector_only,46,0.8333,0.8043
+all,hybrid_global,46,0.7989,0.5870
+all,scoped_hybrid_no_expand,46,0.8406,0.5435
+all,scoped_hybrid_with_expand,46,0.8261,0.5435
+checked,bm25_only,18,0.5833,0.4444
+checked,vector_only,18,0.9259,0.8889
+checked,hybrid_global,18,0.7963,0.6111
+checked,scoped_hybrid_no_expand,18,0.8889,0.6111
+checked,scoped_hybrid_with_expand,18,0.8889,0.6111

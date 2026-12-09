@@ -1,0 +1,135 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and a tenure of 1 to 5 years who sustained a workplace injury, your employer is legally responsible for covering the cost of necessary medical treatments, including hospitalization and the provision of prosthetic or orthopedic appliances.",
+    "key_points": [
+      {
+        "claim": "The employer must cover all necessary medical expenses resulting from an employment injury.",
+        "article": 109,
+        "sub_article": "1",
+        "quote": "An employer shall cover the following expenses incurred due to an occupational injury sustained by a worker: 1/ medical and surgical treatment expenses..."
+      },
+      {
+        "claim": "Expenses include hospitalization, pharmaceutical supplies, and the supply, repair, and renewal of prosthetic and orthopedic appliances.",
+        "article": 109,
+        "sub_article": "1(a)-(b)",
+        "quote": "a/ general and specialist medical and surgical care, including hospital care... b/ supply, repair and renewal of prosthetic and orthopedic appliances..."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Notify your employer immediately of the workplace injury.",
+        "article": 101
+      },
+      {
+        "item": "Request the employer to cover necessary medical and surgical treatment expenses.",
+        "article": 109
+      },
+      {
+        "item": "Obtain prescribed prosthetic or orthopedic appliances if required by your medical condition.",
+        "article": 109
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer",
+      "Company Medical Personnel",
+      "Ministry of Labour and Skills (or regional equivalent)",
+      "Labour Division of the Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 3,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 109,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 109"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 109,
+        "sub_article": "1(a)-(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 109"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 101,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 109,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 109,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3551,
+  "tokens": {
+    "prompt_tokens": 340,
+    "output_tokens": 424,
+    "total_tokens": 764
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "no",
+    "summary": "According to Article 3(3)(b) of the Labour Proclamation No. 1156/2019, the proclamation does not apply to employment relations arising from appointments to administrative or similar positions in civic organizations such as charitable or religious organizations. Since you work as an accountant for a charity organization under an indefinite contract, the applicability of the proclamation depends on whether your role is deemed administrative or covered under specific internal regulations, but the law explicitly excludes certain management and administrative positions in charitable organizations from its general scope.",
+    "key_points": [
+      {
+        "claim": "The Proclamation does not apply to managerial or administrative appointments in charitable or religious organizations.",
+        "article": 3,
+        "sub_article": "3(b)",
+        "quote": "This Proclamation shall not apply to... employment relations arising from appointments to civic organizations such as a religious or a charitable organization;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Review your employment contract and organizational statutes to determine if your accountant role is classified as an administrative appointment within the charitable organization.",
+        "article": 3
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Organization's Human Resources or Management",
+      "Ministry of Labour and Skills"
+    ],
+    "confidence": "medium",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 1,
+    "failed_citations": 1,
+    "fabricated_citations": 1,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "3(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 3"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 3,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 1475,
+  "tokens": {
+    "prompt_tokens": 349,
+    "output_tokens": 324,
+    "total_tokens": 673
+  }
+}

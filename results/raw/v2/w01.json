@@ -1,0 +1,140 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "A worker can claim unpaid wages, and if the employer fails to pay within the specified time limit, a court may order a penalty payment. Such claims for wage payments must be brought within the applicable period of limitation.",
+    "key_points": [
+      {
+        "claim": "A worker can claim payment of wages, and the claim shall be barred after six months from the date it becomes due.",
+        "article": 163,
+        "sub_article": "3/",
+        "quote": "Claim by a worker for payment of wage, over time or any other payment shall be barred after six months from the date it becomes due."
+      },
+      {
+        "claim": "Where an employer fails to pay the sum due within the time limit, a competent court may order a penalty payment of up to three months' wages.",
+        "article": 38,
+        "sub_article": null,
+        "quote": "Where an employer fails to pay the sum due to the worker within the time limit specified under Article 36 of this Proclamation, the labour division of a competent court may order a penalty payment of up to three months’ the worker’s wage except where the delay is due to causes beyond the control of the employer."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Bring a claim for wage payment within six months from the date it becomes due.",
+        "article": 163
+      },
+      {
+        "item": "Apply to the labour division of a competent court regarding employer delay in payment.",
+        "article": 38
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Claim by a worker for payment of wage shall be barred after six months from the date it becomes due.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Labour division of a competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    38,
+    163,
+    39,
+    40,
+    27
+  ],
+  "allowed_articles": [
+    38,
+    163,
+    39,
+    40,
+    27
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 5,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 163,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 38,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 38,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6029,
+  "tokens": {
+    "prompt_tokens": 1718,
+    "output_tokens": 465,
+    "total_tokens": 2183
+  }
+}

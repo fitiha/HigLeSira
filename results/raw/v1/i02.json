@@ -1,0 +1,143 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, if an employee dies due to an employment injury, their dependents are entitled to compensation, funeral expenses, and periodic payments calculated based on the deceased worker's wages.",
+    "key_points": [
+      {
+        "claim": "Dependents are entitled to compensation in the event of a worker's death resulting from an occupational injury.",
+        "article": 113,
+        "sub_article": "1",
+        "quote": "Where an employee dies as a result of an occupational injury, the dependents of the deceased employee shall have the right to claim compensation as provided for in this Article."
+      },
+      {
+        "claim": "The compensation shall be equal to 60 months' wages of the deceased worker.",
+        "article": 113,
+        "sub_article": "2",
+        "quote": "The compensation payable under sub-article (1) of this Article shall be equal to sixty months' wages of the deceased."
+      },
+      {
+        "claim": "The employer must cover the funeral expenses of the deceased worker.",
+        "article": 110,
+        "sub_article": "1",
+        "quote": "Where an employee dies as a result of an employment injury, the employer shall cover the funeral expenses fixed by regulations issued by the Minister."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Notify the employer immediately of the worker's death.",
+        "article": null
+      },
+      {
+        "item": "Request coverage of funeral expenses from the employer.",
+        "article": 110
+      },
+      {
+        "item": "Submit a compensation claim to the employer or the relevant authority as dependents of the deceased worker.",
+        "article": 113
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer",
+      "Ministry of Labour and Skills (or regional competent authority)",
+      "Labour Relations Board or court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 2,
+    "failed_citations": 3,
+    "fabricated_citations": 3,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 113,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 113"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 113,
+        "sub_article": "2",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 113"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 110,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 110"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 110,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 113,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3332,
+  "tokens": {
+    "prompt_tokens": 338,
+    "output_tokens": 499,
+    "total_tokens": 837
+  }
+}

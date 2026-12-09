@@ -97,12 +97,12 @@ def plot_ablation(ablation: list[dict[str, str]]) -> None:
 
 def main() -> None:
     summary_all = read_csv(RESULTS_DIR / "summary.csv")
-    summary_scope = [r for r in summary_all if r.get("label_scope", "all_labeled") == "all_labeled"] or summary_all
+    summary_scope = [r for r in summary_all if r.get("label_scope", "all") in ("all", "all_labeled")] or summary_all
     summary = [r for r in summary_scope if r.get("split", "all") == "all"] or summary_scope
     by_topic_all = read_csv(RESULTS_DIR / "by_topic.csv")
-    by_topic = [r for r in by_topic_all if r.get("label_scope", "all_labeled") == "all_labeled"] or by_topic_all
+    by_topic = [r for r in by_topic_all if r.get("label_scope", "all") in ("all", "all_labeled")] or by_topic_all
     ablation_all = read_csv(RESULTS_DIR / "ablation.csv")
-    ablation = [r for r in ablation_all if r.get("label_scope", "all_labeled") == "all_labeled"] or ablation_all
+    ablation = [r for r in ablation_all if r.get("label_scope", "all") in ("all", "all_labeled")] or ablation_all
 
     plot_summary_metrics(summary)
     plot_hallucination_rate(summary)

@@ -1,0 +1,168 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer terminating a regular employee with an indefinite contract for poor performance (manifest inefficiency), you must follow strict procedural requirements under Ethiopian Labour Proclamation No. 1156/2019. This includes providing prior written warnings, a reasonable time to improve, and written notice of termination.",
+    "key_points": [
+      {
+        "claim": "An employer may terminate an employment contract due to the worker's manifest inefficiency or poor performance, provided prior written warning and opportunity for improvement were given.",
+        "article": 27,
+        "sub_article": "1(b)",
+        "quote": "The following ground may constitute good cause for the termination of an employment contract by the employer: [...] manifest inefficiency to perform his work properly in accordance with the directives given by the employer or the volume and quality of work he is required to produce..."
+      },
+      {
+        "claim": "The employer must give a written warning to the worker prior to termination for poor performance, specifying the deficiency and the required improvement.",
+        "article": 27,
+        "sub_article": "4",
+        "quote": "An employer shall give a written warning to a worker prior to terminating the employment contract pursuant to sub-article 1(b)..."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Assess and document the worker's manifest inefficiency or poor performance.",
+        "article": 27
+      },
+      {
+        "item": "Issue a formal written warning detailing the performance deficiency and giving the worker a reasonable opportunity to improve.",
+        "article": 27
+      },
+      {
+        "item": "If performance does not improve, provide written notice of termination stating the reasons.",
+        "article": 28
+      },
+      {
+        "item": "Settle all final payments, severance, and benefits due to the worker upon termination.",
+        "article": 131
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Notice period for termination based on performance must comply with statutory notice periods (e.g., 3 months for employees with more than one year of service), unless paid in lieu of notice.",
+        "article": 35
+      }
+    ],
+    "who_to_approach": [
+      "Internal Human Resources Department",
+      "Ministry of Labour and Skills (or regional equivalent labour office)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 7,
+    "passed_citations": 5,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 27,
+        "sub_article": "1(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 27"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 27,
+        "sub_article": "4",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 27"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 27,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 27,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 28,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 3,
+        "article": 131,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 2501,
+  "tokens": {
+    "prompt_tokens": 343,
+    "output_tokens": 570,
+    "total_tokens": 913
+  }
+}

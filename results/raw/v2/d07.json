@@ -1,0 +1,121 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "According to Ethiopia's Labour Proclamation No. 1156/2019, parties may terminate their employment contract by agreement, but a waiver by the worker of any right under the law has no legal effect, and such termination is only effective and binding where it is made in writing.",
+    "key_points": [
+      {
+        "claim": "A waiver by the worker of any of their rights under the law has no legal effect.",
+        "article": 25,
+        "sub_article": "1/",
+        "quote": "provided, however, that waiver by the worker of any of his right under the law shall have no legal effect."
+      },
+      {
+        "claim": "Termination by agreement is only effective and binding on the worker if it is in writing.",
+        "article": 25,
+        "sub_article": "2/",
+        "quote": "termination of employment by agreement shall be effective and binding on the worker only where it is made in writing."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure that any agreement to terminate employment is made in writing if it is to be effective and binding.",
+        "article": 25
+      },
+      {
+        "item": "Check that the agreement does not involve a waiver of your rights under the law, as such a waiver has no legal effect.",
+        "article": 25
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    25,
+    39,
+    23,
+    32,
+    35
+  ],
+  "allowed_articles": [
+    25,
+    39,
+    23,
+    32,
+    35
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 25,
+        "sub_article": "1/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 25,
+        "sub_article": "2/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 25,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 25,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5430,
+  "tokens": {
+    "prompt_tokens": 1405,
+    "output_tokens": 371,
+    "total_tokens": 1776
+  }
+}

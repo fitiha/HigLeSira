@@ -50,6 +50,7 @@ interface EvalResponse {
 export default function EvaluationPage() {
   const [data, setData] = useState<EvalResponse | null>(null);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("");
+  const [labelScope, setLabelScope] = useState<"all" | "checked" | "human_verified">("all");
 
   useEffect(() => {
     fetch("/api/evaluation")
@@ -86,11 +87,43 @@ export default function EvaluationPage() {
     );
   }
 
-  const allSummary = data.summary.filter(
+  const scopedSummary = data.summary.filter(
     (r) =>
-      r.split === "all" &&
-      (r.label_scope === undefined || r.label_scope === "all_labeled")
+      r.label_scope === undefined ||
+      r.label_scope === labelScope ||
+      (labelScope === "all" && r.label_scope === "all_labeled")
   );
+  const allSummary = scopedSummary.filter((r) => r.split === "all");
+
+  const ablationChartData = (data.ablation ?? [])
+    .filter(
+      (r) =>
+        r.label_scope === undefined ||
+        r.label_scope === labelScope ||
+        (labelScope === "all" && r.label_scope === "all_labeled")
+    )
+    .map((r) => ({
+      method: r.method,
+      "Recall@5": Number(r.recall_at_5),
+      "Hit@1": Number(r.hit_at_1),
+    }));
+
+  const scopedByTopic = (data.byTopic ?? []).filter(
+    (r) =>
+      r.label_scope === undefined ||
+      r.label_scope === labelScope ||
+      (labelScope === "all" && r.label_scope === "all_labeled")
+  );
+  const topics = Array.from(new Set(scopedByTopic.map((r) => r.topic)));
+  const topicChartData = topics.map((t) => {
+    const row: Record<string, string | number> = { topic: t };
+    for (const v of ["v1", "v2", "v3"]) {
+      const m = scopedByTopic.find((r) => r.topic === t && r.version === v);
+      row[v.toUpperCase()] = m ? Number(m.article_hit) : 0;
+    }
+    return row;
+  });
+
   const summaryChartData = allSummary.map((r) => ({
     version: r.version,
     "Article Hit": Number(r.article_hit_mean),
@@ -100,34 +133,44 @@ export default function EvaluationPage() {
     Fabricated: Number(r.fabricated_mean),
   }));
 
-  const ablationChartData = (data.ablation ?? []).map((r) => ({
-    method: r.method,
-    "Recall@5": Number(r.recall_at_5),
-    "Hit@1": Number(r.hit_at_1),
-  }));
-
-  const topics = Array.from(new Set((data.byTopic ?? []).map((r) => r.topic)));
-  const topicChartData = topics.map((t) => {
-    const row: Record<string, string | number> = { topic: t };
-    for (const v of ["v1", "v2", "v3"]) {
-      const m = (data.byTopic ?? []).find((r) => r.topic === t && r.version === v);
-      row[v.toUpperCase()] = m ? Number(m.article_hit) : 0;
-    }
-    return row;
-  });
-
   const sampleN = allSummary[0]?.n ?? "0";
   const selectedRaw = data.rawOutputs?.[selectedScenarioId];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+            Evaluation Dashboard
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+            V1 vs V2 vs V3 (LabourLens)
+          </h1>
+        </div>
+        <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs">
+          {(
+            [
+              ["all", "All Labelled"],
+              ["checked", "Checked (AI/Human)"],
+              ["human_verified", "Human Verified"],
+            ] as const
+          ).map(([sc, label]) => (
+            <button
+              key={sc}
+              type="button"
+              onClick={() => setLabelScope(sc)}
+              className={`rounded-md px-2.5 py-1.5 font-medium ${
+                labelScope === sc
+                  ? "bg-[var(--accent)] text-white"
+                  : "text-[var(--muted)] hover:text-[var(--foreground)]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-          Evaluation Dashboard
-        </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-          V1 vs V2 vs V3 (LabourLens)
-        </h1>
         <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
           <strong>Small test set notice:</strong> Results below are measured on{" "}
           <strong>n = {sampleN}</strong> scenarios with 1,000-resample
@@ -154,7 +197,7 @@ export default function EvaluationPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
-            {data.summary.map((r, i) => (
+            {scopedSummary.map((r, i) => (
               <tr key={i}>
                 <td className="py-2 pr-3 font-mono font-semibold">
                   {r.split} / {r.version}

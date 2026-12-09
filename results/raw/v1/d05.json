@@ -1,0 +1,249 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and 1 to 5 years of tenure who is facing dismissal due to a reduction in staff (retrenchment), you have specific rights regarding advance notice, severance pay, prioritization for rehire, and the requirement for the employer to consult with trade union representatives before implementing the reduction.",
+    "key_points": [
+      {
+        "claim": "Reduction of workforce requires the employer to prepare a plan and consult with the trade union at least 30 days prior to the reduction.",
+        "article": 29,
+        "sub_article": "1",
+        "quote": "An employer who believes that a reduction of workforce is to be introduced... shall prepare a plan... and shall discuss with the trade union... at least thirty days prior to the date of the reduction."
+      },
+      {
+        "claim": "You are entitled to a notice period before termination or payment in lieu of notice.",
+        "article": 35,
+        "sub_article": "1",
+        "quote": "A contract of employment for an indefinite period may be terminated by either party... by giving notice... two months in case of an employee who has completed a period of probation and has a tenure of up to five years."
+      },
+      {
+        "claim": "You are entitled to severance pay because your contract is terminated due to reduction of work and you have completed your probation.",
+        "article": 39,
+        "sub_article": "1",
+        "quote": "The contract of employment of a worker who has completed his probation period and is dismissed... due to reduction of workforce... shall be paid severance pay by the employer."
+      },
+      {
+        "claim": "Workers whose contracts are terminated due to a reduction of workforce have a priority of being re-hired if the employer re-engages workers in similar positions.",
+        "article": 31,
+        "sub_article": "1",
+        "quote": "Workers whose contracts of employment are terminated due to reduction of workforce shall have a priority of being re-hired by the employer if the employer re-engages workers in the same position."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify if the employer has given written notice of termination stating the reasons for the reduction at least 30 days in advance.",
+        "article": 35
+      },
+      {
+        "item": "Ensure you receive your due severance pay calculated based on your length of service.",
+        "article": 39
+      },
+      {
+        "item": "Ensure you receive payment of wages and other payments due up to the date of termination.",
+        "article": 37
+      },
+      {
+        "item": "Request a certificate of service detailing the type of work performed, length of service, and wages upon termination.",
+        "article": 44
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Employer must discuss the reduction plan with the trade union at least 30 days prior to the date of reduction.",
+        "article": 29
+      },
+      {
+        "text": "Notice of termination must be given at least two months in advance for an employee with a tenure of up to five years.",
+        "article": 35
+      },
+      {
+        "text": "A claim for payments in connection with termination of employment must be brought before the labor division of court within three months from the date of termination.",
+        "article": 138
+      }
+    ],
+    "who_to_approach": [
+      "Company management or HR department",
+      "Trade union representatives",
+      "Ministry of Labor and Skills (or local labor authority)",
+      "Labor Division of the First Instance Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 11,
+    "passed_citations": 7,
+    "failed_citations": 4,
+    "fabricated_citations": 4,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 29,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 29"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 35,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 35"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 39,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 39"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 3,
+        "article": 31,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 31",
+          "Quote not found verbatim in Article 31"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 39,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 37,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 3,
+        "article": 44,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 29,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 1,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 2,
+        "article": 138,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 9159,
+  "tokens": {
+    "prompt_tokens": 345,
+    "output_tokens": 875,
+    "total_tokens": 1220
+  }
+}

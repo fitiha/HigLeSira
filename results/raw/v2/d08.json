@@ -1,0 +1,199 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "An employer may terminate a contract of employment with prior notice based on the worker's manifest loss of capacity to perform the work, provided that verification and procedural rules are followed.",
+    "key_points": [
+      {
+        "claim": "Termination with prior notice is permitted for manifest loss of capacity to perform assigned work, lack of skill due to refusal or inability to use training opportunities, or inability to acquire necessary skills after training.",
+        "article": 28,
+        "sub_article": "1(a)",
+        "quote": "The worker's manifest loss of capacity to perform the work to which he has been assigned; and his lack of skill to continue his work as a result of his refusal or inability to make use of an opportunity of training arranged by the employer to upgrade his skill or after having been trained, his inability to acquire the necessary skill;"
+      },
+      {
+        "claim": "Loss of capacity for work must be verified by a periodical job performance evaluation, unless otherwise provided by a collective agreement.",
+        "article": 28,
+        "sub_article": "2",
+        "quote": "Any loss of capacity of work referred to in Sub-Article (1) (a) of this Article shall, unless otherwise provided by a collective agreement, be verified by a periodical job performance evaluation."
+      },
+      {
+        "claim": "Notice of termination must be in writing, specifying the reasons and the date on which the termination takes effect.",
+        "article": 34,
+        "sub_article": "1",
+        "quote": "Notice of termination required under the provisions of this Proclamation shall be in writing. The notice shall specify the reasons for the termination of the contract and the date on which the termination shall take effect."
+      },
+      {
+        "claim": "Notice of termination by the employer must be delivered to the worker in person, or affixed on the notice board in the work place for 10 consecutive days if the worker cannot be found or refuses to receive it.",
+        "article": 34,
+        "sub_article": "2",
+        "quote": "Notice of termination by the employer shall be delivered to the worker in person. Where it is not possible to find the worker or he refuses to receive the notice, it shall be affixed on the notice board in the work place of the worker for 10 consecutive days."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify the worker's loss of capacity through a periodical job performance evaluation.",
+        "article": 28
+      },
+      {
+        "item": "Prepare a written notice of termination specifying the reasons and the effective date.",
+        "article": 34
+      },
+      {
+        "item": "Deliver the notice of termination to the worker in person (or affix it on the workplace notice board for 10 consecutive days if unreachable or refusing receipt).",
+        "article": 34
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "If the worker cannot be found or refuses the notice, it must be affixed on the workplace notice board for 10 consecutive days.",
+        "article": 34
+      }
+    ],
+    "who_to_approach": [
+      "Employer",
+      "Worker"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    27,
+    28,
+    34,
+    29,
+    39
+  ],
+  "allowed_articles": [
+    27,
+    28,
+    34,
+    29,
+    39
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 8,
+    "passed_citations": 8,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 28,
+        "sub_article": "1(a)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 28,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 34,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 3,
+        "article": 34,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 28,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 34,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 34,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 34,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 12143,
+  "tokens": {
+    "prompt_tokens": 2244,
+    "output_tokens": 764,
+    "total_tokens": 3008
+  }
+}

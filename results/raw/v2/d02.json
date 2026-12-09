@@ -1,0 +1,178 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "An employer can terminate an employment contract without notice for absence from duty, but under the law, this requires absence for a total of five days in a six months period while being warned in writing, and where the absence cannot be classified in any of the leaves (such as sick leave) provided under the Proclamation. Furthermore, a worker is entitled to sick leave if rendered incapable of working due to sickness after completing probation, provided they notify the employer and present a valid medical certificate.",
+    "key_points": [
+      {
+        "claim": "Termination without prior notice for absence requires a total of five days of absence in a six months period with a prior written warning.",
+        "article": 27,
+        "sub_article": "1/b",
+        "quote": "Absence from duty for a total five days in six months period while being warned in writing of such a problem; and where the absence cannot be classified in any of the leaves provided under the Proclamation;"
+      },
+      {
+        "claim": "A worker incapable of working due to sickness after completing probation is entitled to sick leave.",
+        "article": 85,
+        "sub_article": "1/",
+        "quote": "Where a worker, after having completed his probation, is rendered incapable of working due to sickness other than employment injury, he shall be entitled to a sick leave."
+      },
+      {
+        "claim": "Workers are entitled to sick leave upon presenting a valid medical certificate issued by a duly recognized medical facility.",
+        "article": 85,
+        "sub_article": "4/",
+        "quote": "Without prejudice to stipulations in collective agreement or work rules, a worker shall be entitled to sick leave up on presenting a valid medical certificate issued by a duly recognized medical facility."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if you have completed your probation period.",
+        "article": 85
+      },
+      {
+        "item": "Check if you notified your employer on the day following your absence.",
+        "article": 85
+      },
+      {
+        "item": "Obtain and present a valid medical certificate issued by a duly recognized medical facility.",
+        "article": 85
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Notify the employer on the day following your absence from work due to sickness.",
+        "article": 85
+      }
+    ],
+    "who_to_approach": [
+      "Employer"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    27,
+    85,
+    39,
+    32,
+    28
+  ],
+  "allowed_articles": [
+    27,
+    85,
+    39,
+    32,
+    28
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 7,
+    "passed_citations": 7,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 27,
+        "sub_article": "1/b",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 85,
+        "sub_article": "1/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 85,
+        "sub_article": "4/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 85,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 85,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 85,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 85,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6900,
+  "tokens": {
+    "prompt_tokens": 2139,
+    "output_tokens": 593,
+    "total_tokens": 2732
+  }
+}

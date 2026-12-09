@@ -1,0 +1,118 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer in Ethiopia, you are generally required to pay wages in cash. However, partial payment in kind (goods) may be permitted under specific strict conditions, such as for agricultural or pastoral workers where customary or provided by collective agreement, but it cannot include alcoholic drinks or noxious drugs, and must be fair in value.",
+    "key_points": [
+      {
+        "claim": "Wages must be paid in cash, though payment in kind may be allowed in certain sectors like agriculture under collective agreements or ministerial directives.",
+        "article": 57,
+        "sub_article": "1",
+        "quote": "Unless otherwise provided by law or collective agreement, wages shall be paid in cash."
+      },
+      {
+        "claim": "Payment in kind must not include alcoholic drinks or noxious drugs.",
+        "article": 57,
+        "sub_article": "3",
+        "quote": "It is prohibited to pay wages in the form of alcoholic drinks or noxious drugs."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure that any payment in kind complies with collective agreements or specific directives issued by the Ministry.",
+        "article": 57
+      },
+      {
+        "item": "Verify that goods used for partial payment are personal to the worker's use and benefit, and valued fairly.",
+        "article": 57
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry of Labour and Skills",
+      "Regional Labour and Social Affairs Bureau"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 57,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 57",
+          "Quote not found verbatim in Article 57"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 57,
+        "sub_article": "3",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 3 not found in Article 57",
+          "Quote not found verbatim in Article 57"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 57,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 57,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 1362,
+  "tokens": {
+    "prompt_tokens": 341,
+    "output_tokens": 383,
+    "total_tokens": 724
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopia's Labour Proclamation No. 1156/2019, a worker's claim for the payment of wage, overtime, or any other payment must be brought within six months from the date it becomes due.",
+    "key_points": [
+      {
+        "claim": "A worker's claim for wage, overtime, or any other payment is barred after six months from the date it becomes due.",
+        "article": 163,
+        "sub_article": "3",
+        "quote": "Claim by a worker for payment of wage, over time or any other payment shall be barred after six months from the date it becomes due."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if the wage claim was made within six months from the date it became due.",
+        "article": 163
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Claim for payment of wage, overtime, or any other payment must be made within six months from the date it becomes due.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Labour division of a competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    163,
+    33,
+    36,
+    38,
+    45
+  ],
+  "allowed_articles": [
+    163,
+    33,
+    36,
+    38,
+    45
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 163,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5885,
+  "tokens": {
+    "prompt_tokens": 847,
+    "output_tokens": 313,
+    "total_tokens": 1160
+  }
+}

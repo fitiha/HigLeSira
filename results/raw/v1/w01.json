@@ -1,0 +1,135 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and a tenure of 1 to 5 years, you have the legal right to timely payment of your wages. If your employer has failed to pay your salary for two months, you can claim your unpaid wages, seek remedies for delayed payment, and ultimately terminate your employment contract without notice if the employer fails to fulfill their obligations.",
+    "key_points": [
+      {
+        "claim": "Wages must be paid in-person, on working days, at the workplace, and periodically at designated intervals.",
+        "article": 57,
+        "sub_article": "1",
+        "quote": "Unless otherwise provided for in this Proclamation, collective agreement or work rules, wages shall be paid in cash, in Ethiopian Currency, on working days and at the place of work."
+      },
+      {
+        "claim": "An employee may terminate their contract of employment without notice if the employer fails to pay wages or other benefits when due.",
+        "article": 32,
+        "sub_article": "1(a)",
+        "quote": "An employee may terminate a contract of employment, without giving any notice, where: a/ the employer has committed any act punishable under the penal law or has-shown immoral conduct against the worker or a member of his cohabiting family; b/ the employer has not paid wages and other payments due to the worker in accordance with this Proclamation or work rules..."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request your unpaid wages directly from your employer in accordance with your payment schedule.",
+        "article": 57
+      },
+      {
+        "item": "If the employer fails to pay, you may lodge a complaint with the labor inspectorate or institute a claim before the labor division of the court.",
+        "article": 143
+      },
+      {
+        "item": "Consider formal termination without notice if the employer persistently fails to pay due wages.",
+        "article": 32
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer or HR Department",
+      "Ministry of Labor and Skills (Labor Inspectorate)",
+      "Competent Court (Labor Division)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 3,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 57,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 57",
+          "Quote not found verbatim in Article 57"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 32,
+        "sub_article": "1(a)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 32"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 57,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 32,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 4177,
+  "tokens": {
+    "prompt_tokens": 345,
+    "output_tokens": 530,
+    "total_tokens": 875
+  }
+}

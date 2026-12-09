@@ -1,0 +1,117 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, a contract of vocational training or apprenticeship must specify the remuneration to be paid to the apprentice, and specific rules apply to persons undergoing training.",
+    "key_points": [
+      {
+        "claim": "A contract of vocational training or apprenticeship must specify the remuneration and working conditions.",
+        "article": 51,
+        "sub_article": "2(d)",
+        "quote": "A contract of vocational training or apprenticeship shall specify: ... remuneration and conditions of work."
+      },
+      {
+        "claim": "Special provisions regarding payment and conditions apply to persons placed in an enterprise for practical training.",
+        "article": 53,
+        "sub_article": "1",
+        "quote": "The provisions of this Chapter shall be applicable to a person placed in an enterprise by a training institution to undergo practical training or a student who concludes a contract of apprenticeship during his school vacation."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if your vocational training contract or placement agreement specifies your remuneration.",
+        "article": 51
+      },
+      {
+        "item": "Verify whether your arrangement falls under a formal contract of vocational training or apprenticeship recognized by the enterprise and your training institution.",
+        "article": 53
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Enterprise management or Human Resources",
+      "Your university training coordinator or placement office",
+      "Ministry of Labour and Skills or regional labor authority"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 51,
+        "sub_article": "2(d)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 51"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 53,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 53"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 51,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 53,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 14841,
+  "tokens": {
+    "prompt_tokens": 349,
+    "output_tokens": 390,
+    "total_tokens": 739
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "no",
+    "summary": "The Labour Proclamation No. 1156/2019 does not apply to members of the Police Force, as their employment relationship is governed by special laws.",
+    "key_points": [
+      {
+        "claim": "The proclamation is not applicable to employment relations involving members of the Police Force.",
+        "article": 3,
+        "sub_article": "2/e",
+        "quote": "This Proclamation shall not, however, be applicable to the following employment relations: [...] contracts relating to persons such as members of the Armed Force, members of the Police Force, employees of state administration, judges of courts of law, prosecutors and others whose employment relationship is governed by special laws;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check the special laws governing the employment relationship for police officers.",
+        "article": 3
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    3,
+    53,
+    163,
+    139,
+    153
+  ],
+  "allowed_articles": [
+    3,
+    53,
+    163,
+    139,
+    153
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "2/e",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 3,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 12478,
+  "tokens": {
+    "prompt_tokens": 1333,
+    "output_tokens": 249,
+    "total_tokens": 1582
+  }
+}

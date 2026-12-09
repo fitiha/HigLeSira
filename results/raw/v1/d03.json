@@ -1,0 +1,153 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer, you can dismiss a worker with an indefinite contract immediately without notice if they committed an intentional act of theft or breach of property, provided certain conditions and disciplinary procedures are met.",
+    "key_points": [
+      {
+        "claim": "An employer may terminate an employment contract without notice for willful theft or misappropriation of the employer's property.",
+        "article": 29,
+        "sub_article": "3(a)",
+        "quote": "The following acts of the worker shall be deemed sufficient grounds for termination of contract without notice: a) theft or willful damage to the property of the employer;"
+      },
+      {
+        "claim": "Termination for theft without notice must be executed within the specific timeframe after the employer becomes aware of the ground for termination.",
+        "article": 29,
+        "sub_article": "4",
+        "quote": "The employer shall not terminate the contract of employment without notice... after the lapse of 15 working days from the date the employer knew the commission of the act."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify that the theft or willful damage involves the employer's property.",
+        "article": 29
+      },
+      {
+        "item": "Ensure termination is executed within 15 working days from the date you discovered the theft.",
+        "article": 29
+      },
+      {
+        "item": "Provide a written notice of termination specifying the reasons for dismissal.",
+        "article": 35
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "The contract must be terminated within 15 working days from the date the employer knew of the commission of the act.",
+        "article": 29
+      }
+    ],
+    "who_to_approach": [
+      "Human Resources Department",
+      "Company Legal Counsel",
+      "Ministry of Labour and Skills (or local labor office)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 6,
+    "passed_citations": 4,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 29,
+        "sub_article": "3(a)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 29"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 29,
+        "sub_article": "4",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 4 not found in Article 29",
+          "Quote not found verbatim in Article 29"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 29,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 29,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 29,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 2738,
+  "tokens": {
+    "prompt_tokens": 342,
+    "output_tokens": 476,
+    "total_tokens": 818
+  }
+}

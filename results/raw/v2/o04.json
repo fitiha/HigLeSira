@@ -1,0 +1,124 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "According to the Labour Proclamation, a worker who works on a public holiday is entitled to payment, and monthly-paid workers shall not experience a wage reduction for not working on a public holiday.",
+    "key_points": [
+      {
+        "claim": "A worker who works on a public holiday must be paid twice their hourly wage for each hour worked.",
+        "article": 75,
+        "sub_article": "1",
+        "quote": "A worker shall be paid his hourly wages multiplied by two for each hour of work on a public holiday."
+      },
+      {
+        "claim": "If a public holiday coincides with another public holiday or falls on a rest day, the worker is entitled to only one public holiday payment.",
+        "article": 75,
+        "sub_article": "2",
+        "quote": "Where a public holiday coincides with another public holiday or falls on a rest day designated by law, a worker shall be entitled to only one public holiday payment for working on such a day."
+      },
+      {
+        "claim": "Monthly-paid workers incur no reduction in wages for not working on a public holiday.",
+        "article": 74,
+        "sub_article": "1/",
+        "quote": "A worker who is paid on a monthly basis shall incur no reduction of his wages on account of having not worked on a Public Holiday."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if you are being paid your hourly wages multiplied by two for each hour of work on the public holiday.",
+        "article": 75
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    75,
+    73,
+    74,
+    68,
+    71
+  ],
+  "allowed_articles": [
+    75,
+    73,
+    74,
+    68,
+    71
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 75,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 75,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 74,
+        "sub_article": "1/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 75,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 12256,
+  "tokens": {
+    "prompt_tokens": 908,
+    "output_tokens": 412,
+    "total_tokens": 1320
+  }
+}

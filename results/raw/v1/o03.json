@@ -1,0 +1,133 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, an employer can require employees to work overtime in cases of urgent work or abnormal pressure of work, such as rush orders, subject to daily and weekly limits and mandatory overtime pay rates.",
+    "key_points": [
+      {
+        "claim": "An employer may require overtime work in cases of urgent work or abnormal pressure of work.",
+        "article": 67,
+        "sub_article": "1(b)",
+        "quote": "The employer may not compel an employee to work overtime; however, overtime work may be performed where: [...] b) in case of urgent work to be done to machinery or plant to avoid serious damage or unforeseen interruption of work;"
+      },
+      {
+        "claim": "Overtime work is permitted in case of abnormal pressure of work.",
+        "article": 67,
+        "sub_article": "1(c)",
+        "quote": "c) in case of abnormal pressure of work."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure the overtime is due to urgent work or abnormal pressure of work such as a rush order.",
+        "article": 67
+      },
+      {
+        "item": "Verify that total overtime hours do not exceed two hours in a day or twenty hours in a week.",
+        "article": 68
+      },
+      {
+        "item": "Pay the correct overtime wage rate (e.g., 1.25 times the ordinary hourly rate for daytime overtime).",
+        "article": 69
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry of Labour and Skills or regional Labour and Social Affairs bureaus",
+      "Company Human Resources department"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 3,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 67,
+        "sub_article": "1(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 67"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 67,
+        "sub_article": "1(c)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 67"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 67,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 68,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 69,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3227,
+  "tokens": {
+    "prompt_tokens": 339,
+    "output_tokens": 440,
+    "total_tokens": 779
+  }
+}

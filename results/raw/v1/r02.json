@@ -1,0 +1,121 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract, you have the right to terminate your employment contract without notice if the employer has committed a grave violation of law or the employment contract, or has failed to fulfill their obligations (such as paying your salary), which constitutes good cause for termination.",
+    "key_points": [
+      {
+        "claim": "An employee may terminate an employment contract without notice if the employer commits a default or violates the law.",
+        "article": 32,
+        "sub_article": "1(b)",
+        "quote": "An employment contract may be terminated without notice... where the employer violates any law or collective agreement or fails to carry out his obligations stipulated under this Proclamation or the employment contract."
+      },
+      {
+        "claim": "Failure to pay wages on time constitutes a failure to carry out obligations by the employer.",
+        "article": 32,
+        "sub_article": "1(b)",
+        "quote": "where the employer violates any law or collective agreement or fails to carry out his obligations stipulated under this Proclamation or the employment contract"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify that the employer's failure to pay wages amounts to a breach of their obligations under the Proclamation or your contract.",
+        "article": 32
+      },
+      {
+        "item": "Inform the employer or submit your resignation indicating that you are terminating the contract due to their failure to pay your salary.",
+        "article": null
+      },
+      {
+        "item": "Request the immediate payment of your unpaid wages and any other legally due benefits upon termination.",
+        "article": 70
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer",
+      "Labor Relations Board",
+      "Competent Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 32,
+        "sub_article": "1(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 32"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 32,
+        "sub_article": "1(b)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 32"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 32,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 70,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5904,
+  "tokens": {
+    "prompt_tokens": 342,
+    "output_tokens": 448,
+    "total_tokens": 790
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "According to the Labour Proclamation, a worker on probation may terminate their contract of employment without notice, and an employer may also terminate the contract of employment without notice during probation if the worker proves to be unfit for the post.",
+    "key_points": [
+      {
+        "claim": "An employer can terminate a worker's contract of employment without notice during probation if the worker proves to be unfit for the post.",
+        "article": 11,
+        "sub_article": "5",
+        "quote": "If the worker, during his probation, proves to be unfit for the post, the employer can terminate the contract of employment without notice and without being obliged for severance payment or compensation."
+      },
+      {
+        "claim": "A worker on probation is allowed to terminate their contract of employment without notice.",
+        "article": 11,
+        "sub_article": "6",
+        "quote": "A worker on probation may terminate his contract of employment without notice as well."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if you are currently within the probation period (which shall not exceed 60 working days from the first date of employment).",
+        "article": 11
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    11,
+    31,
+    35,
+    39,
+    32
+  ],
+  "allowed_articles": [
+    11,
+    31,
+    35,
+    39,
+    32
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 11,
+        "sub_article": "5",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 11,
+        "sub_article": "6",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 11,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5400,
+  "tokens": {
+    "prompt_tokens": 1579,
+    "output_tokens": 329,
+    "total_tokens": 1908
+  }
+}

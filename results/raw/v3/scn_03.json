@@ -2,10 +2,10 @@
   "version": "v3",
   "answer": {
     "applies": "yes",
-    "summary": "As a pregnant regular employee with an indefinite contract, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave under Article 88(3). Furthermore, under Article 87(6), an employer is strictly prohibited from terminating your contract of employment during your pregnancy and until four months after your confinement. Pregnancy is explicitly protected as a non-legitimate ground for termination under Article 26(2)(d).",
+    "summary": "As a pregnant regular employee with an indefinite contract, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave. Furthermore, the law explicitly prohibits terminating your employment contract during your pregnancy and until four months after your confinement.",
     "key_points": [
       {
-        "claim": "You are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
+        "claim": "A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
         "article": 88,
         "sub_article": "3",
         "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
@@ -17,7 +17,7 @@
         "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
       },
       {
-        "claim": "Pregnancy is not deemed to constitute a legitimate ground for the termination of a contract of employment.",
+        "claim": "Pregnancy is not a legitimate ground for the termination of a contract of employment.",
         "article": 26,
         "sub_article": "2(d)",
         "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: [...] The worker’s Nation, Sex, Religion, Political outlook, Marital status, Race, Color, Family responsibility, Pregnancy Disablement or Social status."
@@ -25,21 +25,25 @@
     ],
     "checklist": [
       {
-        "item": "Obtain medical documentation from a physician for checkups and expected delivery [Unverified rule]",
+        "item": "Obtain medical documentation from a physician for checkups and expected delivery (Article 88(1)-(2)).",
         "article": 88
       },
       {
-        "item": "Request paid time off for medical checkups and 30 days pre-natal + 90 days post-natal leave [Unverified rule]",
+        "item": "Request paid time off for medical checkups (Article 88(1)) and 30 days pre-natal + 90 days post-natal leave (Article 88(3)).",
         "article": 88
       },
       {
-        "item": "Submit written leave request and obtain employer acknowledgment (general practice, not stated in the law)",
+        "item": "Written leave request and employer acknowledgment (general practice, not stated in the law).",
         "article": null
+      },
+      {
+        "item": "If reassigned or dismissed due to pregnancy, seek assistance from Labour Inspection or the labour court (Articles 26(2)(d), 87, 138).",
+        "article": 87
       }
     ],
     "deadlines": [
       {
-        "text": "Protection from termination lasts during pregnancy and until four months after confinement.",
+        "text": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement.",
         "article": 87
       }
     ],
@@ -52,10 +56,10 @@
   },
   "pre_verification_answer": {
     "applies": "yes",
-    "summary": "As a pregnant regular employee with an indefinite contract, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave under Article 88(3). Furthermore, under Article 87(6), an employer is strictly prohibited from terminating your contract of employment during your pregnancy and until four months after your confinement. Pregnancy is explicitly protected as a non-legitimate ground for termination under Article 26(2)(d).",
+    "summary": "As a pregnant regular employee with an indefinite contract, you are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave. Furthermore, the law explicitly prohibits terminating your employment contract during your pregnancy and until four months after your confinement.",
     "key_points": [
       {
-        "claim": "You are entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
+        "claim": "A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
         "article": 88,
         "sub_article": "3",
         "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
@@ -67,7 +71,7 @@
         "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
       },
       {
-        "claim": "Pregnancy is not deemed to constitute a legitimate ground for the termination of a contract of employment.",
+        "claim": "Pregnancy is not a legitimate ground for the termination of a contract of employment.",
         "article": 26,
         "sub_article": "2(d)",
         "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: [...] The worker’s Nation, Sex, Religion, Political outlook, Marital status, Race, Color, Family responsibility, Pregnancy Disablement or Social status."
@@ -75,21 +79,25 @@
     ],
     "checklist": [
       {
-        "item": "Obtain medical documentation from a physician for checkups and expected delivery [Unverified rule]",
+        "item": "Obtain medical documentation from a physician for checkups and expected delivery (Article 88(1)-(2)).",
         "article": 88
       },
       {
-        "item": "Request paid time off for medical checkups and 30 days pre-natal + 90 days post-natal leave [Unverified rule]",
+        "item": "Request paid time off for medical checkups (Article 88(1)) and 30 days pre-natal + 90 days post-natal leave (Article 88(3)).",
         "article": 88
       },
       {
-        "item": "Submit written leave request and obtain employer acknowledgment (general practice, not stated in the law)",
+        "item": "Written leave request and employer acknowledgment (general practice, not stated in the law).",
         "article": null
+      },
+      {
+        "item": "If reassigned or dismissed due to pregnancy, seek assistance from Labour Inspection or the labour court (Articles 26(2)(d), 87, 138).",
+        "article": 87
       }
     ],
     "deadlines": [
       {
-        "text": "Protection from termination lasts during pregnancy and until four months after confinement.",
+        "text": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement.",
         "article": 87
       }
     ],
@@ -130,6 +138,162 @@
     12,
     138
   ],
+  "chapters_display": [
+    "CHAPTER TWO - SPECIAL LEAVES",
+    "CHAPTER ONE - WORKING CONDITIONS OF WOMEN",
+    "CHAPTER TWO - TERMINATION OF EMPLOYMENT RELATIONS",
+    "CHAPTER THREE - COMMON PROVISIONS WITH RESPECT TO TERMINATION OF CONTRACT OF EMPLOYMENT",
+    "CHAPTER ONE - ANNUAL LEAVE",
+    "CHAPTER THREE - SICK LEAVE"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_under_1yr",
+      "outcome": "1 month notice",
+      "article_refs": [
+        "Article 35(1)(a)"
+      ],
+      "plain_explanation": "Notice given by the employer is 1 month for a worker who completed probation and has service not exceeding 1 year.",
+      "source_quote": "a) One month, in the case of a worker who\nhas completed his probation and has a\nperiod of service not exceeding one year;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_payment_7days",
+      "outcome": "Within 7 working days from termination",
+      "article_refs": [
+        "Article 36"
+      ],
+      "plain_explanation": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+      "source_quote": "Where a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_delay_penalty",
+      "outcome": "Penalty up to 3 months' wage",
+      "article_refs": [
+        "Article 38"
+      ],
+      "plain_explanation": "If the employer fails to pay within the 7-working-day limit in Article 36, the labour court may order a penalty of up to 3 months' wage unless delay was beyond the employer's control.",
+      "source_quote": "Where an employer fails to pay the sum due to\nthe worker within the time limit specified under\nArticle 36 of this Proclamation, the labour\ndivision of a competent court may order a\npenalty payment of up to three months’ the\nworker’s wage except where the delay is due to\ncauses beyond the control of the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_annual_leave_entitlement",
+      "outcome": "16 working days (1st year) + 1 day per 2 additional years",
+      "article_refs": [
+        "Article 77(1)"
+      ],
+      "plain_explanation": "Minimum annual leave with pay is 16 working days for the first year of service, plus 1 working day for every additional 2 years of service.",
+      "source_quote": "1/ A worker pursuant to this Article shall be\nentitled to uninterrupted annual leave with\npay. Such leave shall in no case be less than:\na) Sixteen (16) working days for the first year\nof service;\nb) Sixteen (16) working days plus one\nworking day for every additional two\nyears’ service.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_sick_leave_duration_and_pay",
+      "outcome": "Up to 6 months in 12 months (1 mo 100%, 2 mo 50%, 3 mo unpaid)",
+      "article_refs": [
+        "Article 85(2)",
+        "Article 86(1)",
+        "Article 86(2)",
+        "Article 86(3)"
+      ],
+      "plain_explanation": "After probation, sick leave is up to 6 months in any 12-month period: first month at 100% wages, next 2 months at 50% wages, and next 3 months without pay.",
+      "source_quote": "2/ The leave referred to in Sub-Article (1) of this\nArticle shall, in no case, be more than six\nmonths counted consecutively or separately in\nthe course of any twelve months’ period\nstarting from the first day of his sickness.\n\nThe period of sick leave provided for in Article 85\nshall be granted to a worker in the following\nmanner:\n1/ For the first one month, with payment of\n100% of his wages;\n2/ For the next two months, with payment of 50%\nof his wage;\n3/ For the next three months, without pay.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_maternity_leave",
+      "outcome": "30 consecutive days pre-natal + 90 consecutive days post-natal with pay",
+      "article_refs": [
+        "Article 88(3)"
+      ],
+      "plain_explanation": "A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
+      "source_quote": "3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_reinstatement_3mo",
+      "outcome": "3 months from date of termination",
+      "article_refs": [
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination.",
+      "source_quote": "2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_termination_payment_6mo",
+      "outcome": "6 months from date of termination",
+      "article_refs": [
+        "Article 163(4)"
+      ],
+      "plain_explanation": "Any claim by a worker or employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+      "source_quote": "4/ Any claim by a worker or employer for\nany payment arising from termination of\nemployment contract shall be barred unless an\naction is brought within six months from the\ndate of termination of the contract of\nemployment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_dismissed",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 27(2)",
+        "Article 12(8)",
+        "Article 36",
+        "Article 138(1)",
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Steps for a dismissed worker: request written reasons (Art. 27(2)) and service certificate (Art. 12(8)), track the 7-working-day final pay deadline (Art. 36), and file within 3 months for reinstatement (Art. 163(2)) or 6 months for termination pay (Art. 163(4)) at a competent labour division court (Art. 138(1)).",
+      "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\n2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_pregnancy_maternity",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 87",
+        "Article 88(1)",
+        "Article 88(3)",
+        "Article 26(2)(d)"
+      ],
+      "plain_explanation": "Steps for a pregnant worker: obtain medical certificates for checkups and confinement (Art. 88(1)-(2)), request 30 days pre-natal and 90 days post-natal paid leave (Art. 88(3)), and note that pregnancy is not a legitimate ground for termination (Art. 26(2)(d)).",
+      "source_quote": "1/ An employer shall grant leave to a pregnant\nworker with pay, for medical examination\nconnected with her pregnancy, provided,\nhowever, that she may be required to\npresent a medical certificate of her examination.\n\n3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.\n\nd) The worker’s Nation, Sex, Religion,\nPolitical outlook, Marital status, Race,\nColor, Family responsibility, Pregnancy\nDisablement or Social status.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
   "gate_result": {
     "result": "applies",
     "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
@@ -155,8 +319,8 @@
     ]
   },
   "verifier_report": {
-    "total_citations": 6,
-    "passed_citations": 6,
+    "total_citations": 7,
+    "passed_citations": 7,
     "failed_citations": 0,
     "fabricated_citations": 0,
     "unsupported_context_citations": 0,
@@ -232,6 +396,19 @@
         "reasons": []
       },
       {
+        "kind": "checklist",
+        "index": 3,
+        "article": 87,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
         "kind": "deadline",
         "index": 0,
         "article": 87,
@@ -246,10 +423,10 @@
       }
     ]
   },
-  "latency_ms": 5074,
+  "latency_ms": 3034,
   "tokens": {
-    "prompt_tokens": 4084,
-    "output_tokens": 686,
-    "total_tokens": 4770
+    "prompt_tokens": 4072,
+    "output_tokens": 727,
+    "total_tokens": 4799
   }
 }

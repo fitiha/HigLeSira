@@ -1,0 +1,85 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "no",
+    "summary": "According to the Ethiopian Labour Proclamation No. 1156/2019, the law applies to an employer-employee relationship established by an employment contract. Since you operate as an independent contractor doing deliveries at your own responsibility and getting paid per delivery (task-based), you are not considered a worker under an employment contract, and therefore the provisions regarding annual leave do not apply to you.",
+    "key_points": [
+      {
+        "claim": "The Labour Proclamation governs relations between employers and workers based on a contract of employment.",
+        "article": 3,
+        "sub_article": "1",
+        "quote": "This Proclamation shall apply to employment relations established between all employers and workers."
+      },
+      {
+        "claim": "A 'worker' is defined as a person who performs work for an employer under a contract of employment.",
+        "article": 2,
+        "sub_article": "3",
+        "quote": "'worker' means any person who has agreed to work for an employer under a contract of employment;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Review your independent contractor agreement to check the terms governing your engagement, compensation, and any provision for time off.",
+        "article": null
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Civil court (for civil/commercial contract disputes, as labour courts do not have jurisdiction over independent contractors)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 0,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 3"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 2,
+        "sub_article": "3",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 2"
+        ]
+      }
+    ]
+  },
+  "latency_ms": 2231,
+  "tokens": {
+    "prompt_tokens": 351,
+    "output_tokens": 364,
+    "total_tokens": 715
+  }
+}

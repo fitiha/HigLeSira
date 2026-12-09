@@ -1,0 +1,196 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Your company can reduce its workforce based on organizational or operational requirements. However, during a reduction of workforce, the employer must conduct consultations to retain skilled and productive workers, and apply specific criteria regarding the order in which workers are affected.",
+    "key_points": [
+      {
+        "claim": "The employer must consult with a Trade Union or workers’ representatives to retain workers with skills and higher productivity.",
+        "article": 29,
+        "sub_article": "3/",
+        "quote": "Whenever a reduction of workforce takes place in accordance with Article 28 (3) of this Proclamation, the employer shall conduct consultation with a Trade Union or workers’ representatives in order to retain workers having skills and higher rate of productivity in their posts."
+      },
+      {
+        "claim": "For comparable skill and productivity, workers are affected based on order of service and dependents, and certain groups like workers with disabilities, employment injury victims, representatives, and expectant or post-natal mothers are protected or prioritized.",
+        "article": 29,
+        "sub_article": "3/",
+        "quote": "In case of comparable skill and rate of productivity, the workers to be affected first by the reduction shall be in the following order: a) Those having the shortest length of service in the Undertaking; b) Those having fewer dependents; c) The redduction shall affected first workers except those that are listed under (d) up to (e) of this Sub-Article; d) Those employees with disability; e) Those who sustained employment injury in the Undertaking; f) Workers’ representatives; and g) Expectant mothers and mothers within four months post-natal."
+      },
+      {
+        "claim": "The period of notice for a worker whose contract is terminated due to reduction of workforce is two months.",
+        "article": 35,
+        "sub_article": "1/ d)",
+        "quote": "Two months, in the case of a worker who has completed his probation and whose contract of employment is to be terminated due to reduction of work force."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify if the employer conducted consultation with the Trade Union or workers' representatives.",
+        "article": 29
+      },
+      {
+        "item": "Check your length of service and number of dependents compared to other workers in case of comparable skills.",
+        "article": 29
+      },
+      {
+        "item": "Ensure you receive the proper two-month notice period for workforce reduction.",
+        "article": 35
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "The period of notice given by the employer in the case of a worker whose contract is to be terminated due to reduction of work force is two months.",
+        "article": 35
+      },
+      {
+        "text": "The period of notice fixed shall run from the first working day following the date on which notice is dully given.",
+        "article": 35
+      }
+    ],
+    "who_to_approach": [
+      "Trade Union",
+      "Workers’ representatives"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    29,
+    23,
+    28,
+    26,
+    35
+  ],
+  "allowed_articles": [
+    29,
+    23,
+    28,
+    26,
+    35
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 8,
+    "passed_citations": 8,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 29,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 29,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 35,
+        "sub_article": "1/ d)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 29,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 29,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 1,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6576,
+  "tokens": {
+    "prompt_tokens": 1661,
+    "output_tokens": 731,
+    "total_tokens": 2392
+  }
+}

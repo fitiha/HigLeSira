@@ -1,0 +1,102 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Employment relations between Ethiopian nationals and foreign diplomatic missions operating within the territory of Ethiopia are governed by the Labour Proclamation, unless the Council of Ministers decides otherwise by regulation or an international agreement to which Ethiopia is a signatory provides otherwise.",
+    "key_points": [
+      {
+        "claim": "Employment relations between Ethiopian nationals and foreign diplomatic missions operating within the territory of Ethiopia are governed by this Proclamation, unless decided otherwise by Council of Ministers regulation or an international agreement.",
+        "article": 3,
+        "sub_article": "3/a",
+        "quote": "unless the Council of Ministers by regulation decides, or an international agreement to which Ethiopia is a signatory provides otherwise, employment relations between Ethiopian nationals and foreign diplomatic missions or international organizations operating with in the territory of Ethiopia shall be governed by this Proclamation;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify if the Council of Ministers has issued a regulation deciding otherwise regarding employment relations with foreign diplomatic missions.",
+        "article": 3
+      },
+      {
+        "item": "Verify if an international agreement to which Ethiopia is a signatory provides otherwise regarding employment relations with foreign diplomatic missions.",
+        "article": 3
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry of Labour and Social Affairs",
+      "Appropriate Regional state organ vested with the power of implementing labour laws"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    3,
+    2,
+    65,
+    172
+  ],
+  "allowed_articles": [
+    3,
+    2,
+    65,
+    172
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "3/a",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 3,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 3,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 13184,
+  "tokens": {
+    "prompt_tokens": 1784,
+    "output_tokens": 347,
+    "total_tokens": 2131
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Whether it is too late to file a claim depends on the specific nature of your claim, as different time limits apply under the Labour Proclamation.",
+    "key_points": [
+      {
+        "claim": "An action arising from an employment relationship is generally barred after one year, but specific claims have shorter limitation periods.",
+        "article": 163,
+        "sub_article": "1",
+        "quote": "Unless a specific time limit is provided in this Proclamation or other relevant laws, an action arising from an employment relationship shall be barred after one year from the date on which the right becomes exercisable."
+      },
+      {
+        "claim": "A claim by a worker to be reinstated is barred after three months from the date of termination.",
+        "article": 163,
+        "sub_article": "2",
+        "quote": "Any claim by a worker to be reinstated shall be barred after three months from the date of termination of the contract of employment."
+      },
+      {
+        "claim": "A claim for payment of wage, overtime, or any other payment is barred after six months from the date it becomes due.",
+        "article": 163,
+        "sub_article": "3",
+        "quote": "Claim by a worker for payment of wage, over time or any other payment shall be barred after six months from the date it becomes due."
+      },
+      {
+        "claim": "A claim for any payment arising from the termination of an employment contract must be brought within six months from the date of termination.",
+        "article": 163,
+        "sub_article": "4",
+        "quote": "Any claim by a worker or employer for any payment arising from termination of employment contract shall be barred unless an action is brought within six months from the date of termination of the contract of employment."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if your claim is for reinstatement (barred after 3 months).",
+        "article": 163
+      },
+      {
+        "item": "Check if your claim is for unpaid wages, overtime, or termination payments (barred after 6 months).",
+        "article": 163
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "3 months from the date of termination for reinstatement claims",
+        "article": 163
+      },
+      {
+        "text": "6 months from the date it becomes due for wage or overtime claims",
+        "article": 163
+      },
+      {
+        "text": "6 months from the date of termination for termination payment claims",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Labour division of a Federal and Regional First Instance Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    163,
+    33,
+    139,
+    27,
+    167
+  ],
+  "allowed_articles": [
+    163,
+    33,
+    139,
+    27,
+    167
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 9,
+    "passed_citations": 9,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 163,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 163,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 163,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 3,
+        "article": 163,
+        "sub_article": "4",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 1,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 2,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6130,
+  "tokens": {
+    "prompt_tokens": 1441,
+    "output_tokens": 673,
+    "total_tokens": 2114
+  }
+}

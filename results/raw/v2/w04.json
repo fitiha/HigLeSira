@@ -1,0 +1,118 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Wages may be paid in kind (goods) if the employer and workers agree, but such payments cannot exceed 30% of the wages paid in cash and must not exceed the market value in the area.",
+    "key_points": [
+      {
+        "claim": "Wages can be paid in kind if the employer and workers agree, provided that it does not exceed 30% of the wages paid in cash and does not exceed the market value in the area.",
+        "article": 55,
+        "sub_article": "1",
+        "quote": "Wages shall be paid in cash, provided, however, that where the employer and workers agree, it may be paid in kind. Wages paid in kind may not exceed the market value in the area of the payment in kind and in no case may exceed 30% of the wages paid in cash."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Obtain agreement between the employer and workers to pay part of the wages in kind.",
+        "article": 55
+      },
+      {
+        "item": "Ensure the in-kind payment does not exceed 30% of the wages paid in cash.",
+        "article": 55
+      },
+      {
+        "item": "Ensure the in-kind payment does not exceed the market value in the area.",
+        "article": 55
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    55,
+    53,
+    57,
+    12,
+    59
+  ],
+  "allowed_articles": [
+    55,
+    53,
+    57,
+    12,
+    59
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 55,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 55,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 55,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 55,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 10243,
+  "tokens": {
+    "prompt_tokens": 1223,
+    "output_tokens": 367,
+    "total_tokens": 1590
+  }
+}

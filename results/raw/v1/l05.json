@@ -1,0 +1,139 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, a worker who falls ill is entitled to sick leave. If you are sick for three weeks, your employer cannot arbitrarily cut your pay without following the legal limits on sick leave duration and payment rates.",
+    "key_points": [
+      {
+        "claim": "A worker is entitled to sick leave upon producing a medical certificate from a competent medical institution.",
+        "article": 85,
+        "sub_article": "1",
+        "quote": "A worker who is unable to work due to sickness other than employment injury shall be entitled to sick leave..."
+      },
+      {
+        "claim": "The cumulative total of sick leave granted shall not exceed six months in any one year period of service.",
+        "article": 85,
+        "sub_article": "2",
+        "quote": "The cumulative total of sick leave... shall not in any case be more than six months in a year..."
+      },
+      {
+        "claim": "For the first month of sick leave, the worker is paid in full; for the next two months, the worker is paid at 50% of their wage.",
+        "article": 86,
+        "sub_article": "1",
+        "quote": "The employer shall pay the worker his full wage for the first month, fifty percent of his wage for the subsequent two months."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Notify your employer immediately of your sickness and inability to report to work.",
+        "article": 85
+      },
+      {
+        "item": "Submit a valid medical certificate issued by a competent medical institution to your employer.",
+        "article": 85
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer's Human Resources or Management",
+      "Ministry of Labour and Skills (or regional equivalent labour office)",
+      "Labour Division of the competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 2,
+    "failed_citations": 3,
+    "fabricated_citations": 3,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 85,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 85"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 85,
+        "sub_article": "2",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 85"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 86,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 86"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 85,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 85,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 4357,
+  "tokens": {
+    "prompt_tokens": 347,
+    "output_tokens": 486,
+    "total_tokens": 833
+  }
+}

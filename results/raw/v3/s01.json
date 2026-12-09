@@ -1,0 +1,120 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "no",
+    "summary": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+    "key_points": [
+      {
+        "claim": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+        "article": 3,
+        "sub_article": "3(2)(c)",
+        "quote": "c) where the employee is a managerial\nemployee ;"
+      },
+      {
+        "claim": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+        "article": 2,
+        "sub_article": "2(10)",
+        "quote": "10/ “Managerial employee” means an employee\nwho, by law or delegation of the employer, is\nvested with powers to lay down and execute\nmanagement policies, and depending on the\ntype of activities of the undertaking, with or\nwithout the aforementioned powers an\nemployee who is vested with the power to\nhire, transfer, suspend, layoff, dismiss or\nassign employees, and includes a legal\nservice head who recommend measures to\nbe taken by the employer regarding such\nmanagerial issues, using his independent\njudgment, in the interest of the employer."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "no",
+    "summary": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+    "key_points": [
+      {
+        "claim": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+        "article": 3,
+        "sub_article": "3(2)(c)",
+        "quote": "c) where the employee is a managerial\nemployee ;"
+      },
+      {
+        "claim": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+        "article": 2,
+        "sub_article": "2(10)",
+        "quote": "10/ “Managerial employee” means an employee\nwho, by law or delegation of the employer, is\nvested with powers to lay down and execute\nmanagement policies, and depending on the\ntype of activities of the undertaking, with or\nwithout the aforementioned powers an\nemployee who is vested with the power to\nhire, transfer, suspend, layoff, dismiss or\nassign employees, and includes a legal\nservice head who recommend measures to\nbe taken by the employer regarding such\nmanagerial issues, using his independent\njudgment, in the interest of the employer."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    3,
+    2
+  ],
+  "allowed_articles": [
+    3,
+    2
+  ],
+  "gate_result": {
+    "result": "does_not_apply",
+    "reason": "Labour Proclamation No. 1156/2019 does not apply if you are a managerial employee as defined in Article 2(10).",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(2)(c)",
+        "title": "Scope of Application",
+        "quote": "c) where the employee is a managerial\nemployee ;"
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(10)",
+        "title": "Definitions",
+        "quote": "10/ “Managerial employee” means an employee\nwho, by law or delegation of the employer, is\nvested with powers to lay down and execute\nmanagement policies, and depending on the\ntype of activities of the undertaking, with or\nwithout the aforementioned powers an\nemployee who is vested with the power to\nhire, transfer, suspend, layoff, dismiss or\nassign employees, and includes a legal\nservice head who recommend measures to\nbe taken by the employer regarding such\nmanagerial issues, using his independent\njudgment, in the interest of the employer."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "3(2)(c)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 2,
+        "sub_article": "2(10)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6,
+  "tokens": {
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  }
+}

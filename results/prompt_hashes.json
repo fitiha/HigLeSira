@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-09T06:30:57.010Z",
+  "hashes": {
+    "prompts/v1_plain.txt": "8929c46e5e254485c83f6d8d71352d192bd0c5e4aa328447247bda95c7f16eff",
+    "prompts/v2_rag.txt": "40ee7116828628acf9578a00e040a24ec2ad18ef366d87d8ec3c42184fbd25a3",
+    "prompts/v3_full.txt": "6af9740837ad111159397838d0c4249c955097054a1057b3026ec8a342e453f4",
+    "data/rules/applicability.json": "a7a213507114f0b31be26b51b9dfd56eaaed124df6e1eeb1356cbe73b24bc270",
+    "data/rules/time_limits.json": "fb1de1a234160851ef3d346fb6353b68a3d5506e6b9cca462c281c3de79a9676",
+    "data/rules/checklists.json": "1021ba007450c0537256c572f1ca847e3f96dfa368c53a2982f63c21cb192928",
+    "data/rules/synonyms.json": "a6ae8d61a3c2608b940211b6d91d24250ddd1586371956fd2def292f0f6116b9",
+    "data/eval/scenarios_template.csv": "e936f2085f82d977b3d75cd4e1ab7f7078c911233284317451c5f4209872f516"
+  }
+}

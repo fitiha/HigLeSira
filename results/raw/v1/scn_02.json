@@ -208,7 +208,7 @@
       }
     ]
   },
-  "latency_ms": 10660,
+  "latency_ms": 4,
   "tokens": {
     "prompt_tokens": 344,
     "output_tokens": 709,

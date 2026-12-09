@@ -1,0 +1,117 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract working overtime, you are entitled to specific wage rates for work performed at night and on Sundays, as outlined in the Ethiopian Labour Proclamation No. 1156/2019.",
+    "key_points": [
+      {
+        "claim": "Overtime pay for work done between 22:00 hours and 06:00 hours is paid at a rate of one and a quarter (1¼) times the ordinary hourly rate.",
+        "article": 68,
+        "sub_article": "1",
+        "quote": "A worker shall be paid multiplied by the ordinary hourly rate for overtime work: 1/ shopper ... b) between 22:00 hours and 06:00 hours, at the rate of one and a quarter (1¼) times the ordinary hourly rate;"
+      },
+      {
+        "claim": "Overtime pay for work done on a weekly rest day is paid at a rate equal to the ordinary hourly rate multiplied by two.",
+        "article": 68,
+        "sub_article": "2",
+        "quote": "Where work is performed on a weekly rest day, the worker shall be paid at a rate equal to the ordinary daily rate of wages for the work done on a weekly rest day."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Calculate your ordinary hourly wage rate based on your regular earnings.",
+        "article": 67
+      },
+      {
+        "item": "Verify that the overtime work was performed pursuant to a collective agreement, work rules, or the employer's order in cases of emergency or urgent work.",
+        "article": 66
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer or HR Department",
+      "Ministry of Labour and Skills (or regional labor office)",
+      "Labour Division of the competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 68,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 68"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 68,
+        "sub_article": "2",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 68"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 67,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 66,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6081,
+  "tokens": {
+    "prompt_tokens": 343,
+    "output_tokens": 471,
+    "total_tokens": 814
+  }
+}

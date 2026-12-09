@@ -1,0 +1,82 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Wages must be paid at intervals provided for by law, collective agreement, work rule, or contract of employment.",
+    "key_points": [
+      {
+        "claim": "Wages must be paid at the intervals provided by law, collective agreement, work rule, or employment contract.",
+        "article": 58,
+        "quote": "Wages shall be paid at such intervals as a provided for by law or collective agreement or work rule or contract of employment."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check the law, collective agreement, work rule, or contract of employment for the required wage payment intervals.",
+        "article": 58
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    58,
+    38,
+    36,
+    56,
+    163
+  ],
+  "allowed_articles": [
+    58,
+    38,
+    36,
+    56,
+    163
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 58,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 58,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 1820,
+  "tokens": {
+    "prompt_tokens": 797,
+    "output_tokens": 209,
+    "total_tokens": 1006
+  }
+}

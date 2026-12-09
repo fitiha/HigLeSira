@@ -1,0 +1,117 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employee on probation under Ethiopia's Labour Proclamation No. 1156/2019, either party may terminate the contract of employment at any time during the probationary period without giving prior notice, provided the probation period does not exceed 60 working days.",
+    "key_points": [
+      {
+        "claim": "A contract of employment may be made for probation to test the suitability of the worker, for a period not exceeding 60 working days.",
+        "article": 18,
+        "sub_article": "1",
+        "quote": "A contract of employment may be made for probation in order to test the suitability of a worker for the position to which he is assigned."
+      },
+      {
+        "claim": "During the probationary period, either party may terminate the contract without notice.",
+        "article": 18,
+        "sub_article": "3",
+        "quote": "During the probationary period, either party may terminate the contract of employment without notice."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify that your employment contract explicitly stipulates a probationary period in writing.",
+        "article": 18
+      },
+      {
+        "item": "Ensure the termination takes place within the agreed probationary period, which cannot exceed 60 working days.",
+        "article": 18
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer or HR Department",
+      "Ministry of Labour and Skills (or regional equivalent labour office)",
+      "Labour Division of the Federal First Instance Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 18,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 18"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 18,
+        "sub_article": "3",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 18"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 18,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 18,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 4108,
+  "tokens": {
+    "prompt_tokens": 340,
+    "output_tokens": 399,
+    "total_tokens": 739
+  }
+}

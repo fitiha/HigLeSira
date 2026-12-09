@@ -1,0 +1,104 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, a worker is entitled to a weekly rest period of not less than twenty-four interrupted hours every seven days. If the nature of the task prevents the worker from taking this rest, the employer must grant 4 working days of rest in a month.",
+    "key_points": [
+      {
+        "claim": "A worker is entitled to a weekly rest period of at least 24 uninterrupted hours during each seven-day period.",
+        "article": 69,
+        "sub_article": "1",
+        "quote": "A worker shall be entitled to a weekly rest period covering not less than twenty-four non-interrupted hours in the course of each period of seven days."
+      },
+      {
+        "claim": "Where the nature of the task does not enable the worker to use their weekly rest day, the employer shall grant 4 working days of rest in a month.",
+        "article": 69,
+        "sub_article": "4",
+        "quote": "Notwithstanding the provisions of Sub-Article(1) of this Article, where the nature of his task did not enable the worker to make use of his weekly rest day, the employer shall grant 4 working days of rest in a month."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure you receive a weekly rest period of at least 24 uninterrupted hours in each 7-day period, or 4 working days of rest in a month if your tasks prevent normal weekly rest.",
+        "article": 69
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    69,
+    70,
+    71,
+    63,
+    61
+  ],
+  "allowed_articles": [
+    69,
+    70,
+    71,
+    63,
+    61
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 69,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 69,
+        "sub_article": "4",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 69,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5922,
+  "tokens": {
+    "prompt_tokens": 990,
+    "output_tokens": 410,
+    "total_tokens": 1400
+  }
+}

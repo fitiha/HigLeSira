@@ -1,0 +1,121 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "An employer may postpone a worker's annual leave due to operational requirements, such as during a busy season, but such postponed leave cannot be postponed for more than two years.",
+    "key_points": [
+      {
+        "claim": "An employer may postpone a worker's annual leave based on the operational requirements of the undertaking.",
+        "article": 79,
+        "sub_article": "3/",
+        "quote": "An employer may, for reasons dictated by operational requirements of the undertaking, postpone the leave of a worker."
+      },
+      {
+        "claim": "Leave postponed due to operational requirements cannot be postponed for more than two years.",
+        "article": 79,
+        "sub_article": "4/",
+        "quote": "Any leave postponed in accordance with Sub- Articles (2) and (3) of this Article shall not be postponed for more than two years."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure the postponement is justified by the operational requirements of the undertaking.",
+        "article": 79
+      },
+      {
+        "item": "Ensure the leave is not postponed for more than two years.",
+        "article": 79
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    79,
+    78,
+    77,
+    80,
+    76
+  ],
+  "allowed_articles": [
+    79,
+    78,
+    77,
+    80,
+    76
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 79,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 79,
+        "sub_article": "4/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 79,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 79,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5234,
+  "tokens": {
+    "prompt_tokens": 1027,
+    "output_tokens": 329,
+    "total_tokens": 1356
+  }
+}

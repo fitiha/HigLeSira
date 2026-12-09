@@ -1,0 +1,210 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopia's Labour Proclamation No. 1156/2019, workers cannot be compelled to work overtime generally, but overtime is permissible only in specific circumstances such as an accident, force-majeure, urgent work, or substitution of absent workers. It must not exceed four hours a day and twelve hours a week, and must be done on the express instructions of the employer.",
+    "key_points": [
+      {
+        "claim": "Overtime may only be worked in specific situations, including urgent work, and workers cannot be compelled to work overtime except in those circumstances.",
+        "article": 67,
+        "sub_article": "1/c",
+        "quote": "A worker may not be compelled to work overtime, however, overtime may be worked whenever the employer cannot be expected to resort to other measures and only where there is: [...] c) Urgent work;"
+      },
+      {
+        "claim": "Overtime work cannot exceed four hours in a day and twelve hours in a week.",
+        "article": 67,
+        "sub_article": "2",
+        "quote": "Notwithstanding the provisions of Sub-Article (1) of this Article, overtime work shall not exceed four hours in a day and twelve hours in a week."
+      },
+      {
+        "claim": "Overtime shall be worked only in cases expressly provided for under Article 67 and on the express instructions of the employer.",
+        "article": 66,
+        "sub_article": "3",
+        "quote": "Overtime shall be worked only in cases expressly provided for under Article 67 and on the express instructions of the employer."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure the overtime is due to accident, force-majeure, urgent work, or substitution of absent workers.",
+        "article": 67
+      },
+      {
+        "item": "Limit overtime to a maximum of four hours in a day and twelve hours in a week.",
+        "article": 67
+      },
+      {
+        "item": "Provide express instructions for the overtime work.",
+        "article": 66
+      },
+      {
+        "item": "Record the instructions and the actual overtime worked by each worker.",
+        "article": 66
+      },
+      {
+        "item": "Effect overtime payment on the day fixed for payment of wage and together with wage at the prescribed rates.",
+        "article": 68
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Payment for overtime work shall be effected on the day fixed for payment of wage and together with wage.",
+        "article": 68
+      }
+    ],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    67,
+    68,
+    66,
+    63,
+    71
+  ],
+  "allowed_articles": [
+    67,
+    68,
+    66,
+    63,
+    71
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 9,
+    "passed_citations": 9,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 67,
+        "sub_article": "1/c",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 67,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 66,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 67,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 67,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 66,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 3,
+        "article": 66,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 4,
+        "article": 68,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 68,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 10144,
+  "tokens": {
+    "prompt_tokens": 1079,
+    "output_tokens": 655,
+    "total_tokens": 1734
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, an employer may not terminate an employment contract for reasons of sickness unless the worker's absence exceeds specific statutory periods, or if they fail to notify the employer properly. Being sick for two days generally does not constitute a lawful ground for summary or ordinary dismissal without fulfilling specific conditions.",
+    "key_points": [
+      {
+        "claim": "Termination of an employment contract due to sickness is prohibited while the worker is on permitted sick leave, provided the absence does not exceed the limits prescribed by law.",
+        "article": 26,
+        "sub_article": "1",
+        "quote": "The employer may not terminate the employment contract of a worker who is unable to work due to an occupational injury or illness during the period of medical treatment..."
+      },
+      {
+        "claim": "A worker must notify the employer of their absence due to sickness, generally within the timeframe specified by the proclamation or work rules.",
+        "article": 13,
+        "sub_article": "5",
+        "quote": "to inform the employer immediately in case of force majeure or when it is impossible to report for work due to accident or sickness;"
+      },
+      {
+        "claim": "An employer cannot lawfully dismiss a worker for unlawful reasons such as temporary illness without following the lawful termination procedures and grounds.",
+        "article": 24,
+        "sub_article": "1",
+        "quote": "The contract of employment shall not be terminated except in accordance with the grounds provided for in this Proclamation."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if you promptly notified your employer about your sickness within the required time.",
+        "article": 13
+      },
+      {
+        "item": "Obtain a valid medical certificate proving your sickness for the two days you missed.",
+        "article": null
+      },
+      {
+        "item": "File a complaint with the labor inspectorate or conciliation body if you believe your dismissal was unlawful.",
+        "article": 142
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "A claim for unlawful dismissal must generally be submitted to the labor inspector or relevant body within three months from the date of dismissal.",
+        "article": 143
+      }
+    ],
+    "who_to_approach": [
+      "Company HR or management",
+      "Woreda or City Labour and Social Affairs Office",
+      "Labour Relations Board"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 6,
+    "passed_citations": 3,
+    "failed_citations": 3,
+    "fabricated_citations": 3,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 26,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 13,
+        "sub_article": "5",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 13"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 24,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 24"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 13,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 142,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 9420,
+  "tokens": {
+    "prompt_tokens": 342,
+    "output_tokens": 601,
+    "total_tokens": 943
+  }
+}

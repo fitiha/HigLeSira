@@ -1,0 +1,67 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "no",
+    "summary": "Ethiopia's Labour Proclamation No. 1156/2019 does not apply to persons employed in domestic or household services. Therefore, the Proclamation's specific provisions regarding notice periods and severance pay do not legally govern the employment relationship with a family driver.",
+    "key_points": [
+      {
+        "claim": "The Labour Proclamation does not apply to domestic or household service workers.",
+        "article": 3,
+        "sub_article": "3(2)",
+        "quote": "This Proclamation shall not apply to: [...] employment relations existing between a home worker and an employer."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check the private employment contract or agreement signed with the driver for any mutually agreed-upon terms regarding notice and termination benefits.",
+        "article": null
+      },
+      {
+        "item": "Consult general Ethiopian civil law principles if the contract is silent, as household services fall outside the Labour Proclamation.",
+        "article": null
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Civil court (if contract disputes arise, as labor tribunals do not handle domestic service matters under Proclamation 1156/2019)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 1,
+    "passed_citations": 0,
+    "failed_citations": 1,
+    "fabricated_citations": 1,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 2,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "3(2)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 3"
+        ]
+      }
+    ]
+  },
+  "latency_ms": 1201,
+  "tokens": {
+    "prompt_tokens": 351,
+    "output_tokens": 320,
+    "total_tokens": 671
+  }
+}

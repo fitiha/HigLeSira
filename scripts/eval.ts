@@ -16,7 +16,7 @@ import { verifyAnswerCitations, type GeneratedAnswer } from "../src/lib/verifier
 interface EvalScenario {
   id: string;
   split: "dev" | "heldout";
-  label_status?: "draft" | "verified";
+  label_status?: "draft" | "ai_checked" | "needs_review" | "human_verified" | "verified";
   role: string;
   work_type: string;
   contract_type: string;
@@ -34,7 +34,7 @@ interface EvalScenario {
 interface ScenarioMetrics {
   id: string;
   split: "dev" | "heldout";
-  label_status: "draft" | "verified";
+  label_status: string;
   version: string;
   topic: string;
   article_hit: number;
@@ -52,60 +52,96 @@ interface ScenarioMetrics {
 }
 
 const SCENARIOS_PATH = path.resolve(process.cwd(), "data/eval/scenarios.json");
+const ARTICLES_PATH = path.resolve(process.cwd(), "data/processed/articles.json");
 const CHUNKS_PATH = path.resolve(process.cwd(), "data/processed/chunks.json");
 const EMBEDDINGS_PATH = path.resolve(process.cwd(), "data/processed/embeddings.json");
 const RESULTS_DIR = path.resolve(process.cwd(), "results");
 const PROMPTS_DIR = path.resolve(process.cwd(), "prompts");
+const RULES_DIR = path.resolve(process.cwd(), "data/rules");
 const PROMPT_HASHES_PATH = path.join(RESULTS_DIR, "prompt_hashes.json");
 
-function parseArgs(): { limit: number | null; estimateOnly: boolean } {
+function parseArgs(): {
+  limit: number | null;
+  estimateOnly: boolean;
+  generateOnly: boolean;
+  acceptChanges: boolean;
+} {
   const args = process.argv.slice(2);
   let limit: number | null = null;
   let estimateOnly = false;
+  let generateOnly = false;
+  let acceptChanges = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--limit" && args[i + 1]) {
       limit = Number(args[i + 1]);
       i++;
     } else if (args[i] === "--estimate-only") {
       estimateOnly = true;
+    } else if (args[i] === "--generate-only") {
+      generateOnly = true;
+    } else if (args[i] === "--accept-changes") {
+      acceptChanges = true;
     }
   }
-  return { limit, estimateOnly };
+  return { limit, estimateOnly, generateOnly, acceptChanges };
 }
 
-function checkPromptHashesForHeldout(hasHeldout: boolean): void {
-  if (!hasHeldout) return;
-  const promptFiles = ["v1_plain.txt", "v2_rag.txt", "v3_full.txt"];
-  const currentHashes: Record<string, string> = {};
-  for (const f of promptFiles) {
-    const content = fs.readFileSync(path.join(PROMPTS_DIR, f), "utf-8");
-    currentHashes[f] = crypto.createHash("sha256").update(content).digest("hex");
+function computeFreezeHashes(): Record<string, string> {
+  const hashes: Record<string, string> = {};
+  const files: string[] = [
+    "prompts/v1_plain.txt",
+    "prompts/v2_rag.txt",
+    "prompts/v3_full.txt",
+    "data/rules/applicability.json",
+    "data/rules/time_limits.json",
+    "data/rules/checklists.json",
+    "data/rules/synonyms.json",
+    "data/eval/scenarios_template.csv",
+  ];
+  for (const rel of files) {
+    const abs = path.resolve(process.cwd(), rel);
+    if (fs.existsSync(abs)) {
+      hashes[rel] = crypto
+        .createHash("sha256")
+        .update(fs.readFileSync(abs, "utf-8"))
+        .digest("hex");
+    }
   }
+  return hashes;
+}
 
+function recordFreezeHashes(): void {
+  const hashes = computeFreezeHashes();
+  fs.mkdirSync(RESULTS_DIR, { recursive: true });
+  fs.writeFileSync(
+    PROMPT_HASHES_PATH,
+    JSON.stringify(
+      { recorded_at: new Date().toISOString(), hashes },
+      null,
+      2
+    ) + "\n",
+    "utf-8"
+  );
+  console.log(`Recorded freeze hashes (${Object.keys(hashes).length} files) -> ${PROMPT_HASHES_PATH}`);
+}
+
+function verifyFreezeHashes(acceptChanges: boolean): void {
   if (!fs.existsSync(PROMPT_HASHES_PATH)) {
-    fs.mkdirSync(RESULTS_DIR, { recursive: true });
-    fs.writeFileSync(
-      PROMPT_HASHES_PATH,
-      JSON.stringify(
-        { recorded_at: new Date().toISOString(), hashes: currentHashes },
-        null,
-        2
-      ) + "\n",
-      "utf-8"
-    );
-    console.log(`Recorded initial held-out prompt hashes -> ${PROMPT_HASHES_PATH}`);
+    recordFreezeHashes();
     return;
   }
-
   const saved = JSON.parse(fs.readFileSync(PROMPT_HASHES_PATH, "utf-8")) as {
     hashes: Record<string, string>;
   };
-  for (const f of promptFiles) {
-    if (saved.hashes[f] && saved.hashes[f] !== currentHashes[f]) {
-      console.warn(
-        `WARNING: Prompt file '${f}' changed since the first held-out run! Prompts must not be edited after held-out evaluation begins.`
-      );
-    }
+  const current = computeFreezeHashes();
+  const changed = Object.keys(current).filter(
+    (k) => saved.hashes[k] && saved.hashes[k] !== current[k]
+  );
+  if (changed.length > 0 && !acceptChanges) {
+    console.error(
+      `ERROR: Frozen files changed since generation (${changed.join(", ")}). Re-run with --accept-changes to score anyway.`
+    );
+    process.exit(1);
   }
 }
 
@@ -123,16 +159,6 @@ function citedArticlesFromAnswer(ans: GeneratedAnswer): number[] {
   return Array.from(set);
 }
 
-/**
- * Metric definitions:
- * - fabricated_citation_rate: verifier.fabricated_citations / verifier.total_citations
- *   (share of citations whose article or sub-article does not exist or whose quote is not in the cited article).
- * - unsupported_context_rate: verifier.unsupported_context_citations / verifier.total_citations
- *   (real article and quote found, but outside the allowed context for V2/V3).
- * - outside_gold_rate: cited_not_in_gold / total_cited_articles
- *   (share of distinct cited articles that are not among scenario.gold_articles).
- * - removed_by_verifier: count of failed citations removed from V3 pre-verification output.
- */
 function computeMetrics(
   scn: EvalScenario,
   versionLabel: string,
@@ -252,8 +278,16 @@ function toCsv(headers: string[], rows: (string | number | null)[][]): string {
   return [headers.join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n") + "\n";
 }
 
+function isCheckedStatus(st: string): boolean {
+  return st === "ai_checked" || st === "human_verified" || st === "verified";
+}
+
+function isHumanVerifiedStatus(st: string): boolean {
+  return st === "human_verified" || st === "verified";
+}
+
 async function main(): Promise<void> {
-  const { limit, estimateOnly } = parseArgs();
+  const { limit, estimateOnly, generateOnly, acceptChanges } = parseArgs();
   const allScenarios = JSON.parse(
     fs.readFileSync(SCENARIOS_PATH, "utf-8")
   ) as EvalScenario[];
@@ -262,17 +296,67 @@ async function main(): Promise<void> {
   const estGenCalls = scenarios.length * 4;
   const estEmbedCalls = scenarios.length * 3;
   console.log("=== API CALL & FREE-TIER QUOTA ESTIMATE ===");
-  console.log(`Scenarios to evaluate: ${scenarios.length}`);
-  console.log(`Generation model (${GENERATION_MODEL}): worst-case ~${estGenCalls} uncached calls`);
+  console.log(`Scenarios: ${scenarios.length}`);
+  console.log(`Generation model (${GENERATION_MODEL}): worst-case ~${estGenCalls} uncached calls (free tier: 15 RPM, 250,000 TPM)`);
   console.log(`Embedding model (${EMBEDDING_MODEL}): worst-case ~${estEmbedCalls} uncached query calls (free tier: 100 RPM, 1,000 RPD)`);
-  console.log("Note: Disk cache (data/cache/) and resumable results/raw/ skip any previously completed calls.");
 
   if (estimateOnly) return;
 
-  checkPromptHashesForHeldout(scenarios.some((s) => s.split === "heldout"));
-
   const versions: PipelineVersion[] = ["v1", "v2", "v3"];
+
+  if (generateOnly) {
+    if (!limit) {
+      recordFreezeHashes();
+    }
+    let successCount = 0;
+    let failureCount = 0;
+    let skippedCached = 0;
+
+    for (let i = 0; i < scenarios.length; i++) {
+      const scn = scenarios[i];
+      const profile = validateProfile({
+        role: scn.role,
+        work_type: scn.work_type,
+        contract_type: scn.contract_type,
+        tenure: scn.tenure,
+        situations: scn.situations,
+      });
+
+      for (const v of versions) {
+        const rawPath = path.join(RESULTS_DIR, "raw", v, `${scn.id}.json`);
+        if (fs.existsSync(rawPath)) {
+          skippedCached += 1;
+          successCount += 1;
+          continue;
+        }
+        try {
+          const res = await runPipeline(v, profile, scn.question);
+          fs.mkdirSync(path.dirname(rawPath), { recursive: true });
+          fs.writeFileSync(rawPath, JSON.stringify(res, null, 2) + "\n", "utf-8");
+          successCount += 1;
+        } catch (err: unknown) {
+          failureCount += 1;
+          const msg = err instanceof Error ? err.message : String(err);
+          console.error(`[ERROR] ${scn.id} (${v}): ${msg}`);
+        }
+      }
+      if ((i + 1) % 5 === 0 || i + 1 === scenarios.length) {
+        console.log(
+          `Generation progress: ${i + 1}/${scenarios.length} scenarios | ok=${successCount} (reused=${skippedCached}), err=${failureCount}`
+        );
+      }
+    }
+    console.log(
+      `--generate-only finished: ok=${successCount} (reused=${skippedCached}), err=${failureCount}`
+    );
+    if (failureCount > 0) process.exit(1);
+    return;
+  }
+
+  verifyFreezeHashes(acceptChanges);
+
   const perScenarioRows: ScenarioMetrics[] = [];
+  const rawByKey = new Map<string, PipelineResult>();
 
   for (const scn of scenarios) {
     const profile = validateProfile({
@@ -293,6 +377,7 @@ async function main(): Promise<void> {
         fs.mkdirSync(path.dirname(rawPath), { recursive: true });
         fs.writeFileSync(rawPath, JSON.stringify(res, null, 2) + "\n", "utf-8");
       }
+      rawByKey.set(`${v}:${scn.id}`, res);
 
       const allowed = res.allowed_articles ?? res.retrieved_articles ?? [];
       const checkCtx = v !== "v1";
@@ -310,7 +395,6 @@ async function main(): Promise<void> {
         )
       );
 
-      // Verifier ablation computed on pre_verification_answer
       if (v === "v3" && res.pre_verification_answer) {
         perScenarioRows.push(
           computeMetrics(
@@ -335,6 +419,7 @@ async function main(): Promise<void> {
       [
         "id",
         "split",
+        "label_status",
         "version",
         "topic",
         "article_hit",
@@ -353,6 +438,7 @@ async function main(): Promise<void> {
       perScenarioRows.map((r) => [
         r.id,
         r.split,
+        r.label_status,
         r.version,
         r.topic,
         r.article_hit,
@@ -372,23 +458,22 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // Summary CSV for label_scope (all_labeled, verified_only) x split (dev, heldout, all)
+  // Three label scopes: "all", "checked", "human_verified"
   const allVersions = ["v1", "v2", "v3_pre_verifier", "v3"];
-  const labelScopes: ("all_labeled" | "verified_only")[] = ["all_labeled", "verified_only"];
+  const labelScopes = ["all", "checked", "human_verified"] as const;
   const splits: ("dev" | "heldout" | "all")[] = ["dev", "heldout", "all"];
   const summaryRows: (string | number | null)[][] = [];
 
-  for (const scope of labelScopes) {
-    const scopeRows =
-      scope === "all_labeled"
-        ? perScenarioRows
-        : perScenarioRows.filter((r) => r.label_status === "verified");
+  const filterByScope = (rows: ScenarioMetrics[], scope: (typeof labelScopes)[number]) => {
+    if (scope === "all") return rows;
+    if (scope === "checked") return rows.filter((r) => isCheckedStatus(r.label_status));
+    return rows.filter((r) => isHumanVerifiedStatus(r.label_status));
+  };
 
+  for (const scope of labelScopes) {
+    const scopeRows = filterByScope(perScenarioRows, scope);
     for (const sp of splits) {
-      const spRows =
-        sp === "all"
-          ? scopeRows
-          : scopeRows.filter((r) => r.split === sp);
+      const spRows = sp === "all" ? scopeRows : scopeRows.filter((r) => r.split === sp);
       if (spRows.length === 0) continue;
 
       for (const v of allVersions) {
@@ -473,14 +558,11 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // By topic CSV (all_labeled and verified_only)
+  // By topic CSV
   const topics = Array.from(new Set(perScenarioRows.map((r) => r.topic)));
   const byTopicRows: (string | number | null)[][] = [];
   for (const scope of labelScopes) {
-    const scopeRows =
-      scope === "all_labeled"
-        ? perScenarioRows
-        : perScenarioRows.filter((r) => r.label_status === "verified");
+    const scopeRows = filterByScope(perScenarioRows, scope);
     for (const t of topics) {
       for (const v of ["v1", "v2", "v3"]) {
         const rows = scopeRows.filter((r) => r.topic === t && r.version === v);
@@ -504,7 +586,6 @@ async function main(): Promise<void> {
   const v3Hits = perScenarioRows.filter((r) => r.version === "v3").map((r) => r.article_hit);
   const v2Hits = perScenarioRows.filter((r) => r.version === "v2").map((r) => r.article_hit);
   const pVal = exactMcNemarPValue(v3Hits, v2Hits);
-  console.log(`\nExact McNemar test (V3 vs V2 article_hit, n=${scenarios.length}): p = ${pVal.toFixed(4)} (Note: n is small; interpret with caution.)`);
 
   // Retrieval-level ablation (no generation)
   const chunks = JSON.parse(fs.readFileSync(CHUNKS_PATH, "utf-8")) as Chunk[];
@@ -520,8 +601,8 @@ async function main(): Promise<void> {
     "scoped_hybrid_with_expand",
   ] as const;
 
-  const ablationStats: Record<string, { r5: number[]; h1: number[]; isVerified: boolean[] }> = {};
-  for (const m of ablationModes) ablationStats[m] = { r5: [], h1: [], isVerified: [] };
+  const ablationStats: Record<string, { r5: number[]; h1: number[]; statuses: string[] }> = {};
+  for (const m of ablationModes) ablationStats[m] = { r5: [], h1: [], statuses: [] };
 
   for (const scn of scenarios) {
     const gold = new Set(scn.gold_articles);
@@ -577,15 +658,20 @@ async function main(): Promise<void> {
       const hits = top5.filter((a) => gold.has(a));
       ablationStats[m].r5.push(gold.size > 0 ? hits.length / gold.size : 1);
       ablationStats[m].h1.push(top5.length > 0 && gold.has(top5[0]) ? 1 : 0);
-      ablationStats[m].isVerified.push((scn.label_status ?? "draft") === "verified");
+      ablationStats[m].statuses.push(scn.label_status ?? "draft");
     }
   }
 
   const ablationRows: (string | number | null)[][] = [];
   for (const scope of labelScopes) {
     for (const m of ablationModes) {
-      const indices = ablationStats[m].isVerified
-        .map((v, idx) => (scope === "all_labeled" || v ? idx : -1))
+      const indices = ablationStats[m].statuses
+        .map((st, idx) => {
+          if (scope === "all") return idx;
+          if (scope === "checked" && isCheckedStatus(st)) return idx;
+          if (scope === "human_verified" && isHumanVerifiedStatus(st)) return idx;
+          return -1;
+        })
         .filter((idx) => idx !== -1);
       if (indices.length === 0) continue;
       const r5Mean = indices.reduce((a, idx) => a + ablationStats[m].r5[idx], 0) / indices.length;
@@ -599,7 +685,121 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  console.log("Wrote results/summary.csv, per_scenario.csv, by_topic.csv, ablation.csv");
+  // Generate results/REPORT_FACTS.md, results/tables.md, results/error_analysis.md
+  const articlesCount = (JSON.parse(fs.readFileSync(ARTICLES_PATH, "utf-8")) as unknown[]).length;
+  const ruleFiles = ["applicability.json", "time_limits.json", "checklists.json"];
+  const ruleLevelCounts: Record<string, number> = { unreviewed: 0, auto_checked: 0, human_verified: 0 };
+  for (const rf of ruleFiles) {
+    const arr = JSON.parse(fs.readFileSync(path.join(RULES_DIR, rf), "utf-8")) as { verified_level?: string }[];
+    for (const r of arr) {
+      const lv = r.verified_level ?? "unreviewed";
+      ruleLevelCounts[lv] = (ruleLevelCounts[lv] ?? 0) + 1;
+    }
+  }
+  const labelStatusCounts: Record<string, number> = {};
+  for (const s of scenarios) {
+    const st = s.label_status ?? "draft";
+    labelStatusCounts[st] = (labelStatusCounts[st] ?? 0) + 1;
+  }
+
+  const labelCheckPath = path.resolve(process.cwd(), "data/eval/label_check.json");
+  const labelCheckInfo = fs.existsSync(labelCheckPath)
+    ? (JSON.parse(fs.readFileSync(labelCheckPath, "utf-8")) as { method: string; model: string; counts: Record<string, number> })
+    : { method: "not run", model: GENERATION_MODEL, counts: {} };
+
+  const factsLines: string[] = [
+    "# LabourLens Evaluation Report Facts",
+    "",
+    `- **Generated at:** ${new Date().toISOString()}`,
+    `- **Law corpus:** ${articlesCount} articles, ${chunks.length} chunks`,
+    `- **Models:** Generation=\`${GENERATION_MODEL}\`, Embedding=\`${EMBEDDING_MODEL}\``,
+    `- **Independent label check:** method="${labelCheckInfo.method}", model=\`${labelCheckInfo.model}\`, counts=${JSON.stringify(labelCheckInfo.counts)}`,
+    `- **Rules verification levels:** ${JSON.stringify(ruleLevelCounts)}`,
+    `- **Scenario counts:** total=${scenarios.length}, dev=${scenarios.filter((s) => s.split === "dev").length}, heldout=${scenarios.filter((s) => s.split === "heldout").length}, by label_status=${JSON.stringify(labelStatusCounts)}`,
+    `- **Exact McNemar test (V3 vs V2 \`article_hit\`, n=${scenarios.length}):** p = ${pVal.toFixed(4)}`,
+    "",
+    "## Summary Metrics (all label scopes & splits)",
+    "",
+    "| Label Scope | Split | Version | n | Article Hit (95% CI) | Recall (95% CI) | Precision (95% CI) | Fabricated (95% CI) | Unsupported Ctx | Outside Gold | Removed | Applicability (95% CI) | Avg Latency (ms) | Avg Tokens |",
+    "| :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: | ---: |",
+  ];
+  for (const r of summaryRows) {
+    factsLines.push(
+      `| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} (${r[5]}–${r[6]}) | ${r[7]} (${r[8]}–${r[9]}) | ${r[10]} (${r[11]}–${r[12]}) | ${r[13]} (${r[14]}–${r[15]}) | ${r[16]} | ${r[17]} | ${r[18]} | ${r[19]} (${r[20]}–${r[21]}) | ${r[23]} | ${r[24]} |`
+    );
+  }
+  factsLines.push("", "## Retrieval Ablation (No Generation)", "", "| Label Scope | Method | n | Recall@5 | Hit@1 |", "| :--- | :--- | ---: | ---: | ---: |");
+  for (const r of ablationRows) {
+    factsLines.push(`| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} |`);
+  }
+  fs.writeFileSync(path.join(RESULTS_DIR, "REPORT_FACTS.md"), factsLines.join("\n") + "\n", "utf-8");
+
+  // results/tables.md (clean Markdown tables ready to paste)
+  const tablesLines = [
+    "# Ready-to-Paste Evaluation Tables",
+    "",
+    "## Table 1: Main Metrics (All Labelled Scenarios, Split = all)",
+    "",
+    "| Version | n | Article Hit (95% CI) | Recall (95% CI) | Precision (95% CI) | Fabricated Rate (95% CI) | Applicability Acc | Removed |",
+    "| :--- | ---: | :--- | :--- | :--- | :--- | ---: | ---: |",
+  ];
+  for (const r of summaryRows.filter((row) => row[0] === "all" && row[1] === "all")) {
+    tablesLines.push(
+      `| ${r[2]} | ${r[3]} | ${r[4]} (${r[5]}–${r[6]}) | ${r[7]} (${r[8]}–${r[9]}) | ${r[10]} (${r[11]}–${r[12]}) | ${r[13]} (${r[14]}–${r[15]}) | ${r[19]} | ${r[18]} |`
+    );
+  }
+  tablesLines.push("", "## Table 2: Retrieval Ablation (All Labelled Scenarios)", "", "| Method | n | Recall@5 | Hit@1 |", "| :--- | ---: | ---: | ---: |");
+  for (const r of ablationRows.filter((row) => row[0] === "all")) {
+    tablesLines.push(`| ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} |`);
+  }
+  fs.writeFileSync(path.join(RESULTS_DIR, "tables.md"), tablesLines.join("\n") + "\n", "utf-8");
+
+  // results/error_analysis.md
+  const errLines = ["# Error Analysis", ""];
+  const scnById = new Map(scenarios.map((s) => [s.id, s]));
+  for (const v of ["v1", "v2", "v3"] as const) {
+    const vRows = perScenarioRows
+      .filter((r) => r.version === v)
+      .sort((a, b) => {
+        if (a.recall !== b.recall) return a.recall - b.recall;
+        return b.fabricated_citation_rate - a.fabricated_citation_rate;
+      })
+      .slice(0, 5);
+    errLines.push(`## Worst 5 Scenarios — ${v.toUpperCase()}`, "");
+    for (const row of vRows) {
+      const scn = scnById.get(row.id)!;
+      const raw = rawByKey.get(`${v}:${row.id}`)!;
+      const cited = citedArticlesFromAnswer(raw.answer);
+      const reasons = raw.verifier_report.details
+        .filter((d) => !d.passed)
+        .flatMap((d) => d.reasons);
+      errLines.push(`### ${row.id} (${row.topic}, ${row.split})`);
+      errLines.push(`- **Question:** ${scn.question}`);
+      errLines.push(`- **Gold articles:** [${scn.gold_articles.join(", ")}]`);
+      errLines.push(`- **Cited articles:** [${cited.join(", ")}]`);
+      errLines.push(`- **Recall:** ${row.recall.toFixed(2)} | **Fabricated rate:** ${row.fabricated_citation_rate.toFixed(2)}`);
+      errLines.push(`- **Verifier reasons:** ${reasons.length > 0 ? reasons.join("; ") : "None"}`);
+      errLines.push("");
+    }
+  }
+
+  // Scenarios where V3 did worse than V2
+  errLines.push("## Scenarios Where V3 Scored Lower Recall Than V2", "");
+  const worseList: string[] = [];
+  for (const scn of scenarios) {
+    const r2 = perScenarioRows.find((r) => r.id === scn.id && r.version === "v2");
+    const r3 = perScenarioRows.find((r) => r.id === scn.id && r.version === "v3");
+    if (r2 && r3 && r3.recall < r2.recall) {
+      const raw3 = rawByKey.get(`v3:${scn.id}`)!;
+      worseList.push(
+        `- **${scn.id}** (${scn.topic}): V2 recall=${r2.recall.toFixed(2)}, V3 recall=${r3.recall.toFixed(2)} | Verifier removed=${raw3.verifier_report.removed_count}`
+      );
+    }
+  }
+  errLines.push(worseList.length > 0 ? worseList.join("\n") : "None.");
+  fs.writeFileSync(path.join(RESULTS_DIR, "error_analysis.md"), errLines.join("\n") + "\n", "utf-8");
+
+  console.log("Wrote summary.csv, per_scenario.csv, by_topic.csv, ablation.csv, REPORT_FACTS.md, tables.md, error_analysis.md");
 }
 
 main().catch((err: unknown) => {

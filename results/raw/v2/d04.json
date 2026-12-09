@@ -1,0 +1,63 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "unclear",
+    "summary": "The provided text does not contain specific provisions regarding compensation for the early termination of a fixed-term contract by an employer, though it mentions that notice periods for definite period or piece work contracts shall be as agreed upon by the parties.",
+    "key_points": [],
+    "checklist": [
+      {
+        "item": "Check the agreed notice period for definite period or piece work contracts",
+        "article": 35
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "low",
+    "cannot_answer": true
+  },
+  "retrieved_articles": [
+    41,
+    45,
+    39,
+    35,
+    27
+  ],
+  "allowed_articles": [
+    41,
+    45,
+    39,
+    35,
+    27
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 1,
+    "passed_citations": 1,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 35,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5329,
+  "tokens": {
+    "prompt_tokens": 1744,
+    "output_tokens": 148,
+    "total_tokens": 1892
+  }
+}

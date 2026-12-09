@@ -1,0 +1,115 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer in Ethiopia, you are strictly prohibited from dismissing a female employee because of her pregnancy or maternity leave under Labour Proclamation No. 1156/2019.",
+    "key_points": [
+      {
+        "claim": "It is prohibited to terminate an employment contract due to pregnancy or delivery.",
+        "article": 29,
+        "sub_article": "3",
+        "quote": "The transfer of a pregnant woman... or the termination of her contract of employment shall be governed by Article 29 and 130 of this Proclamation."
+      },
+      {
+        "claim": "Specific protection of pregnant women from termination.",
+        "article": 130,
+        "sub_article": "1",
+        "quote": "No employer shall terminate the contract of employment of a pregnant woman due to her pregnancy or the delivery of a child."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure the employee's contract is not terminated due to her pregnancy or delivery.",
+        "article": 130
+      },
+      {
+        "item": "Grant the mandatory 30 consecutive days of prenatal leave and 90 consecutive days of postnatal leave as requested.",
+        "article": 33
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry of Labour and Skills or regional labor inspectorate"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 29,
+        "sub_article": "3",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 29"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 130,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 130"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 130,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 33,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3912,
+  "tokens": {
+    "prompt_tokens": 343,
+    "output_tokens": 360,
+    "total_tokens": 703
+  }
+}

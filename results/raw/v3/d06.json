@@ -1,0 +1,392 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with over 5 years of tenure on an indefinite contract who has been dismissed, you are entitled to severance pay calculated based on your average daily wages of the last week of service. Specifically, severance pay is thirty times your average daily wages of the last week of service for the first year, increased by one-third of that amount for every additional year of service, subject to a maximum cap of twelve months' wage. Furthermore, if you have given service for a minimum of five years and your contract is terminated on your own initiative (or under specific statutory conditions), you retain the right to receive severance pay.",
+    "key_points": [
+      {
+        "claim": "Severance pay for the first year of service is thirty times the average daily wages of the last week of service.",
+        "article": 40,
+        "sub_article": "2/",
+        "quote": "Be thirty times the average daily wages of the last week of service for the first year of service; and for the service of less than one year, be calculated in proportion to the period of service."
+      },
+      {
+        "claim": "For service exceeding one year, payment is increased by one-third for every additional year, up to a maximum of twelve months' wage.",
+        "article": 40,
+        "sub_article": "3/",
+        "quote": "In the case of a worker who has served for more than a year, payment shall be increased by one-third of the amount referred to in Sub-Article (1) of this Article for every additional year of service; provided, however, that the total amount shall not exceed twelve months’ wage of the worker."
+      },
+      {
+        "claim": "A worker who has given service for a minimum of five years and whose contract is terminated has the right to receive severance pay.",
+        "article": 39,
+        "sub_article": "1/ h)",
+        "quote": "Where he has given service to the employer for a minimum of five years’ service and his contract of employment is terminated because of sickness or death or his contract of employment is terminated on his own initiative provided that he has no contractual obligation relating to training to render service to the employer;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request written reasons for termination and a certificate of service detailing your length of service and wage.",
+        "article": 27
+      },
+      {
+        "item": "Ensure all termination payments and wages are settled within seven working days from the date of termination.",
+        "article": 36
+      },
+      {
+        "item": "Gather your employment contract, payslips, and any termination notices (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Approach employer HR or management first regarding final calculations (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Wages and other payments connected with termination due to the worker must be paid within seven working days from the date of termination.",
+        "article": 36
+      },
+      {
+        "text": "Any claim by a worker for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management (general practice, not stated in the law)",
+      "Labour division of a competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with over 5 years of tenure on an indefinite contract who has been dismissed, you are entitled to severance pay calculated based on your average daily wages of the last week of service. Specifically, severance pay is thirty times your average daily wages of the last week of service for the first year, increased by one-third of that amount for every additional year of service, subject to a maximum cap of twelve months' wage. Furthermore, if you have given service for a minimum of five years and your contract is terminated on your own initiative (or under specific statutory conditions), you retain the right to receive severance pay.",
+    "key_points": [
+      {
+        "claim": "Severance pay for the first year of service is thirty times the average daily wages of the last week of service.",
+        "article": 40,
+        "sub_article": "2/",
+        "quote": "Be thirty times the average daily wages of the last week of service for the first year of service; and for the service of less than one year, be calculated in proportion to the period of service."
+      },
+      {
+        "claim": "For service exceeding one year, payment is increased by one-third for every additional year, up to a maximum of twelve months' wage.",
+        "article": 40,
+        "sub_article": "3/",
+        "quote": "In the case of a worker who has served for more than a year, payment shall be increased by one-third of the amount referred to in Sub-Article (1) of this Article for every additional year of service; provided, however, that the total amount shall not exceed twelve months’ wage of the worker."
+      },
+      {
+        "claim": "A worker who has given service for a minimum of five years and whose contract is terminated has the right to receive severance pay.",
+        "article": 39,
+        "sub_article": "1/ h)",
+        "quote": "Where he has given service to the employer for a minimum of five years’ service and his contract of employment is terminated because of sickness or death or his contract of employment is terminated on his own initiative provided that he has no contractual obligation relating to training to render service to the employer;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request written reasons for termination and a certificate of service detailing your length of service and wage.",
+        "article": 27
+      },
+      {
+        "item": "Ensure all termination payments and wages are settled within seven working days from the date of termination.",
+        "article": 36
+      },
+      {
+        "item": "Gather your employment contract, payslips, and any termination notices (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Approach employer HR or management first regarding final calculations (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Wages and other payments connected with termination due to the worker must be paid within seven working days from the date of termination.",
+        "article": 36
+      },
+      {
+        "text": "Any claim by a worker for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management (general practice, not stated in the law)",
+      "Labour division of a competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    40,
+    43,
+    41,
+    39,
+    45,
+    36,
+    38,
+    27
+  ],
+  "allowed_articles": [
+    40,
+    43,
+    41,
+    39,
+    45,
+    36,
+    38,
+    27,
+    21,
+    35,
+    163,
+    12,
+    138
+  ],
+  "chapters_display": [
+    "CHAPTER TWO - TERMINATION OF EMPLOYMENT RELATIONS",
+    "CHAPTER THREE - COMMON PROVISIONS WITH RESPECT TO TERMINATION OF CONTRACT OF EMPLOYMENT"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_1_to_9yr",
+      "outcome": "2 months notice (above 1 year up to 9 years)",
+      "article_refs": [
+        "Article 35(1)(b)"
+      ],
+      "plain_explanation": "Notice given by the employer is 2 months for service above 1 year and not exceeding 9 years.",
+      "source_quote": "b) Two months, in the case of a worker who\nhas a period of service above one year and\nnot exceeding nine years;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_over_9yr",
+      "outcome": "3 months notice (more than 9 years)",
+      "article_refs": [
+        "Article 35(1)(c)"
+      ],
+      "plain_explanation": "Notice given by the employer is 3 months for service of more than 9 years.",
+      "source_quote": "c) Three months, in the case of a worker\nwho has a period of service of more than\nnine years;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_payment_7days",
+      "outcome": "Within 7 working days from termination",
+      "article_refs": [
+        "Article 36"
+      ],
+      "plain_explanation": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+      "source_quote": "Where a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_delay_penalty",
+      "outcome": "Penalty up to 3 months' wage",
+      "article_refs": [
+        "Article 38"
+      ],
+      "plain_explanation": "If the employer fails to pay within the 7-working-day limit in Article 36, the labour court may order a penalty of up to 3 months' wage unless delay was beyond the employer's control.",
+      "source_quote": "Where an employer fails to pay the sum due to\nthe worker within the time limit specified under\nArticle 36 of this Proclamation, the labour\ndivision of a competent court may order a\npenalty payment of up to three months’ the\nworker’s wage except where the delay is due to\ncauses beyond the control of the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_reinstatement_3mo",
+      "outcome": "3 months from date of termination",
+      "article_refs": [
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination.",
+      "source_quote": "2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_termination_payment_6mo",
+      "outcome": "6 months from date of termination",
+      "article_refs": [
+        "Article 163(4)"
+      ],
+      "plain_explanation": "Any claim by a worker or employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+      "source_quote": "4/ Any claim by a worker or employer for\nany payment arising from termination of\nemployment contract shall be barred unless an\naction is brought within six months from the\ndate of termination of the contract of\nemployment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_dismissed",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 27(2)",
+        "Article 12(8)",
+        "Article 36",
+        "Article 138(1)",
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Steps for a dismissed worker: request written reasons (Art. 27(2)) and service certificate (Art. 12(8)), track the 7-working-day final pay deadline (Art. 36), and file within 3 months for reinstatement (Art. 163(2)) or 6 months for termination pay (Art. 163(4)) at a competent labour division court (Art. 138(1)).",
+      "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\n2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 7,
+    "passed_citations": 7,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 2,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 40,
+        "sub_article": "2/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 40,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 39,
+        "sub_article": "1/ h)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 27,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 36,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 36,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 1,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 15886,
+  "tokens": {
+    "prompt_tokens": 3305,
+    "output_tokens": 824,
+    "total_tokens": 4129
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "A worker whose length of service is below one year is entitled to an annual leave proportional to the length of their service.",
+    "key_points": [
+      {
+        "claim": "Where the length of service of a worker is below one year, they are entitled to an annual leave proportional to the length of their service.",
+        "article": 77,
+        "sub_article": "5/",
+        "quote": "Where the length of service of a worker is below one year, the worker shall be entitled to an annual leave proportional to the length of his service."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Calculate proportional annual leave based on your eight months of service.",
+        "article": 77
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    77,
+    78,
+    79,
+    81,
+    80
+  ],
+  "allowed_articles": [
+    77,
+    78,
+    79,
+    81,
+    80
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 77,
+        "sub_article": "5/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 77,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 8956,
+  "tokens": {
+    "prompt_tokens": 1107,
+    "output_tokens": 230,
+    "total_tokens": 1337
+  }
+}

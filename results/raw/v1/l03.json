@@ -1,0 +1,138 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer, you can postpone a worker's annual leave if it would seriously prejudice your enterprise's normal operation, provided that the worker agrees or the labor inspector authorizes it, and it is taken within the next year or paid out under specific conditions upon contract termination.",
+    "key_points": [
+      {
+        "claim": "Annual leave shall be granted at the time requested by the worker unless it would seriously prejudice the normal operation of the undertaking.",
+        "article": 81,
+        "sub_article": "3",
+        "quote": "Annual leave shall be granted at the time requested by the worker unless it would seriously prejudice the normal operation of the undertaking."
+      },
+      {
+        "claim": "Leave may not be postponed for more than one year, except with the worker's consent, and postponed leave must be granted separately or added to the subsequent leave.",
+        "article": 82,
+        "sub_article": "1",
+        "quote": "Annual leave may not be postponed for more than one year. However, annual leave may be postponed with the consent of the worker."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify if granting leave during the busy season would seriously prejudice the normal operation of the enterprise.",
+        "article": 81
+      },
+      {
+        "item": "Consult with the worker to obtain their consent for postponing the annual leave.",
+        "article": 82
+      },
+      {
+        "item": "If agreement cannot be reached, seek authorization from the appropriate labor inspector before postponing the leave.",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Postponed annual leave must be granted within one year from the date it became due.",
+        "article": 82
+      }
+    ],
+    "who_to_approach": [
+      "Ministry of Labour and Skills or regional labor inspection authorities"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 3,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 81,
+        "sub_article": "3",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 81"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 82,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 82",
+          "Quote not found verbatim in Article 82"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 81,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 82,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 82,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3704,
+  "tokens": {
+    "prompt_tokens": 340,
+    "output_tokens": 473,
+    "total_tokens": 813
+  }
+}

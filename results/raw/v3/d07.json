@@ -1,0 +1,383 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and 1 to 5 years of tenure who has been approached by your employer to sign an agreement ending your job, you have the right to refuse. Under Ethiopian Labour Proclamation No. 1156/2019, terminating a contract by agreement requires mutual consent, and any waiver of your rights under the law has no legal effect. If you choose not to agree, your employment cannot be forcibly terminated this way, and any agreed termination must be made in writing to be effective and binding.",
+    "key_points": [
+      {
+        "claim": "Termination by agreement requires mutual consent and cannot be used to waive your legal rights.",
+        "article": 25,
+        "sub_article": "1",
+        "quote": "the parties may terminate their contract of employment by agreement; provided, however, that waiver by the worker of any of his right under the law shall have no legal effect."
+      },
+      {
+        "claim": "Termination of employment by agreement must be in writing to be effective and binding on the worker.",
+        "article": 25,
+        "sub_article": "2",
+        "quote": "termination of employment by agreement shall be effective and binding on the worker only where it is made in writing."
+      },
+      {
+        "claim": "A contract of employment can only be terminated upon initiation by the employer or worker in accordance with the law, collective agreement, or mutual agreement.",
+        "article": 23,
+        "sub_article": "1",
+        "quote": "a contract of employment shall only be terminated upon initiation by the employer or worker and in accordance with the provisions of the law or a collective agreement or by the agreement of the parties."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Review the proposed termination agreement carefully and assess whether you wish to give your consent.",
+        "article": 25
+      },
+      {
+        "item": "Consult with workplace representatives or union officials if available (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Communicate your refusal to sign the agreement to your employer if you do not agree to terminate your employment.",
+        "article": 25
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "1 year from date right becomes exercisable — Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management",
+      "Workplace trade union representative (if applicable)",
+      "Labour division of a competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and 1 to 5 years of tenure who has been approached by your employer to sign an agreement ending your job, you have the right to refuse. Under Ethiopian Labour Proclamation No. 1156/2019, terminating a contract by agreement requires mutual consent, and any waiver of your rights under the law has no legal effect. If you choose not to agree, your employment cannot be forcibly terminated this way, and any agreed termination must be made in writing to be effective and binding.",
+    "key_points": [
+      {
+        "claim": "Termination by agreement requires mutual consent and cannot be used to waive your legal rights.",
+        "article": 25,
+        "sub_article": "1",
+        "quote": "the parties may terminate their contract of employment by agreement; provided, however, that waiver by the worker of any of his right under the law shall have no legal effect."
+      },
+      {
+        "claim": "Termination of employment by agreement must be in writing to be effective and binding on the worker.",
+        "article": 25,
+        "sub_article": "2",
+        "quote": "termination of employment by agreement shall be effective and binding on the worker only where it is made in writing."
+      },
+      {
+        "claim": "A contract of employment can only be terminated upon initiation by the employer or worker in accordance with the law, collective agreement, or mutual agreement.",
+        "article": 23,
+        "sub_article": "1",
+        "quote": "a contract of employment shall only be terminated upon initiation by the employer or worker and in accordance with the provisions of the law or a collective agreement or by the agreement of the parties."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Review the proposed termination agreement carefully and assess whether you wish to give your consent.",
+        "article": 25
+      },
+      {
+        "item": "Consult with workplace representatives or union officials if available (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "Communicate your refusal to sign the agreement to your employer if you do not agree to terminate your employment.",
+        "article": 25
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "1 year from date right becomes exercisable — Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management",
+      "Workplace trade union representative (if applicable)",
+      "Labour division of a competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    25,
+    23,
+    39,
+    32,
+    28,
+    27,
+    34,
+    36
+  ],
+  "allowed_articles": [
+    25,
+    23,
+    39,
+    32,
+    28,
+    27,
+    34,
+    36,
+    21,
+    33,
+    35,
+    38,
+    163,
+    12,
+    138,
+    31
+  ],
+  "chapters_display": [
+    "CHAPTER TWO - TERMINATION OF EMPLOYMENT RELATIONS",
+    "CHAPTER THREE - COMMON PROVISIONS WITH RESPECT TO TERMINATION OF CONTRACT OF EMPLOYMENT"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_worker_resign_without_notice_lapse",
+      "outcome": "15 working days from the act",
+      "article_refs": [
+        "Article 33"
+      ],
+      "plain_explanation": "A worker's right to terminate the contract without prior notice under Article 32(1) expires after 15 working days from the date the act occurred or ceased to exist.",
+      "source_quote": "A worker's right to terminate his contract of\nemployment in accordance with Article 32 (1) of\nthis Proclamation shall expire after fifteen\nworking days from the date on which the act\noccurred or ceased to exist.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_1_to_9yr",
+      "outcome": "2 months notice (above 1 year up to 9 years)",
+      "article_refs": [
+        "Article 35(1)(b)"
+      ],
+      "plain_explanation": "Notice given by the employer is 2 months for service above 1 year and not exceeding 9 years.",
+      "source_quote": "b) Two months, in the case of a worker who\nhas a period of service above one year and\nnot exceeding nine years;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_payment_7days",
+      "outcome": "Within 7 working days from termination",
+      "article_refs": [
+        "Article 36"
+      ],
+      "plain_explanation": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+      "source_quote": "Where a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_delay_penalty",
+      "outcome": "Penalty up to 3 months' wage",
+      "article_refs": [
+        "Article 38"
+      ],
+      "plain_explanation": "If the employer fails to pay within the 7-working-day limit in Article 36, the labour court may order a penalty of up to 3 months' wage unless delay was beyond the employer's control.",
+      "source_quote": "Where an employer fails to pay the sum due to\nthe worker within the time limit specified under\nArticle 36 of this Proclamation, the labour\ndivision of a competent court may order a\npenalty payment of up to three months’ the\nworker’s wage except where the delay is due to\ncauses beyond the control of the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_reinstatement_3mo",
+      "outcome": "3 months from date of termination",
+      "article_refs": [
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination.",
+      "source_quote": "2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_termination_payment_6mo",
+      "outcome": "6 months from date of termination",
+      "article_refs": [
+        "Article 163(4)"
+      ],
+      "plain_explanation": "Any claim by a worker or employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+      "source_quote": "4/ Any claim by a worker or employer for\nany payment arising from termination of\nemployment contract shall be barred unless an\naction is brought within six months from the\ndate of termination of the contract of\nemployment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_dismissed",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 27(2)",
+        "Article 12(8)",
+        "Article 36",
+        "Article 138(1)",
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Steps for a dismissed worker: request written reasons (Art. 27(2)) and service certificate (Art. 12(8)), track the 7-working-day final pay deadline (Art. 36), and file within 3 months for reinstatement (Art. 163(2)) or 6 months for termination pay (Art. 163(4)) at a competent labour division court (Art. 138(1)).",
+      "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\n2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_resigning",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 31",
+        "Article 33",
+        "Article 34",
+        "Article 12(8)",
+        "Article 36"
+      ],
+      "plain_explanation": "Steps for a resigning worker: give written notice (Art. 34) unless terminating without notice for cause under Art. 32 within 15 working days (Art. 33), obtain a certificate of service (Art. 12(8)), and collect final pay within 7 working days (Art. 36).",
+      "source_quote": "A worker's right to terminate his contract of\nemployment in accordance with Article 32 (1) of\nthis Proclamation shall expire after fifteen\nworking days from the date on which the act\noccurred or ceased to exist.\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 6,
+    "passed_citations": 6,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 25,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 25,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 23,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 25,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 25,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 13758,
+  "tokens": {
+    "prompt_tokens": 3796,
+    "output_tokens": 655,
+    "total_tokens": 4451
+  }
+}

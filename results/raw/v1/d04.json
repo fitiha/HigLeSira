@@ -1,0 +1,172 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopia's Labour Proclamation No. 1156/2019, if an employer unlawfully terminates a fixed-term employment contract before its agreed expiration date without a lawful ground, the worker is entitled to compensation equal to the wages that would have been paid up to the expiration of the contract.",
+    "key_points": [
+      {
+        "claim": "Premature termination of a contract of employment for a definite period without grounds makes the party liable for damages.",
+        "article": 26,
+        "sub_article": "3",
+        "quote": "Where a contract of employment for a definite period or for piece work is terminated unlawfully, the party responsible for the termination shall pay damages to the other party."
+      },
+      {
+        "claim": "The damages for unlawful termination of a fixed-term contract shall not exceed the remuneration that the worker would have been entitled to if the contract had lasted up to its date of expiration.",
+        "article": 26,
+        "sub_article": "4",
+        "quote": "The damages payable under sub-article (3) of this Article shall not exceed the remuneration that the worker would have been entitled to if the contract had lasted up to its date of expiration or the completion of the work."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify that your termination lacks a lawful ground recognized under the Proclamation.",
+        "article": 26
+      },
+      {
+        "item": "Calculate the remaining wages owed to you up to the original expiration date of your fixed-term contract.",
+        "article": 26
+      },
+      {
+        "item": "Submit a grievance to your employer or attempt conciliation.",
+        "article": 142
+      },
+      {
+        "item": "File a claim with the labor relations board or competent court if the dispute is not resolved.",
+        "article": 143
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Claims arising from employer-employee relations must be instituted within three months from the date on which the entitlement to the claim arose.",
+        "article": 159
+      }
+    ],
+    "who_to_approach": [
+      "Employer",
+      "Ministry of Labor and Skills (or regional equivalent)",
+      "Labor Relations Board",
+      "Competent Court of Law"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 7,
+    "passed_citations": 5,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 26,
+        "sub_article": "3",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 3 not found in Article 26",
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 26,
+        "sub_article": "4",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 4 not found in Article 26",
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 26,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 26,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 142,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 3,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 159,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6109,
+  "tokens": {
+    "prompt_tokens": 346,
+    "output_tokens": 572,
+    "total_tokens": 918
+  }
+}

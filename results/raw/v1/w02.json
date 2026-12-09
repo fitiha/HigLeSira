@@ -1,0 +1,122 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, an employer is generally prohibited from making deductions from an employee's wages, except under very specific circumstances authorized by law, a collective agreement, work rules, or a court order. Furthermore, total deductions may not exceed one-third of the worker's monthly wages.",
+    "key_points": [
+      {
+        "claim": "Employers cannot make deductions from wages unless permitted by law, collective agreement, work rules, or court order.",
+        "article": 60,
+        "sub_article": "1",
+        "quote": "An employer shall not make any deductions from the wages of a worker except where otherwise provided by this Proclamation, collective agreement, work rules or in accordance with a court order or administrative decision."
+      },
+      {
+        "claim": "Total deductions from a worker's wages cannot exceed one-third of their monthly wages.",
+        "article": 60,
+        "sub_article": "5",
+        "quote": "The total amount of deductions referred to under sub-article (1) of this Article at any one time shall not exceed one-third of the monthly wages of the worker."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Check if the deduction falls under a legally recognized exception, collective agreement, work rules, or court order.",
+        "article": 60
+      },
+      {
+        "item": "Verify that the deduction does not exceed one-third of your monthly wages.",
+        "article": 60
+      },
+      {
+        "item": "Discuss the deduction with your employer or HR department to request an explanation.",
+        "article": null
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer or HR Department",
+      "Ministry of Labour and Skills (or regional equivalent labour inspectorate)",
+      "Labour Division of the competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 2,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 60,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 60"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 60,
+        "sub_article": "5",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 5 not found in Article 60",
+          "Quote not found verbatim in Article 60"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 60,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 60,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3272,
+  "tokens": {
+    "prompt_tokens": 347,
+    "output_tokens": 474,
+    "total_tokens": 821
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and 1 to 5 years of tenure who has been dismissed, you generally have the right to refuse to sign a mutual agreement to terminate your employment. Employment contracts may only be terminated in accordance with the lawful grounds specified in the Labour Proclamation No. 1156/2019, such as through formal dismissal procedures, resignation, or mutual agreement. If you do not wish to resign or mutually terminate your contract, forcing you to sign or terminating you without lawful grounds may constitute unlawful dismissal.",
+    "key_points": [
+      {
+        "claim": "A contract of employment may be terminated by mutual agreement, but it requires the consent of both parties.",
+        "article": 26,
+        "sub_article": "1(a)",
+        "quote": "A contract of employment shall be terminated only in accordance with the following:... by mutual agreement of the parties;"
+      },
+      {
+        "claim": "Unlawful termination of an employment contract by the employer is prohibited.",
+        "article": 25,
+        "sub_article": null,
+        "quote": "A contract of employment shall not be terminated except in accordance with the provisions of this Proclamation or other relevant laws."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Do not sign the termination agreement if you do not agree to end your employment voluntarily.",
+        "article": 26
+      },
+      {
+        "item": "Request the employer to state in writing the legal grounds if they intend to dismiss you unilaterally.",
+        "article": 28
+      },
+      {
+        "item": "If unlawfully dismissed, lodge a complaint with the labor relations board or competent court within the specified timeframe.",
+        "article": 143
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "A claim for unlawful dismissal must be submitted to the labor division of the court within three months from the date of the decision or dismissal.",
+        "article": 143
+      }
+    ],
+    "who_to_approach": [
+      "HR Department or Employer",
+      "Ministry of Labor and Skills (or regional labor bureau)",
+      "Labour Relations Board or Competent Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 6,
+    "passed_citations": 4,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 26,
+        "sub_article": "1(a)",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 26"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 25,
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 25"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 26,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 28,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 143,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 2331,
+  "tokens": {
+    "prompt_tokens": 342,
+    "output_tokens": 537,
+    "total_tokens": 879
+  }
+}

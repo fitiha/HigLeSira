@@ -1,0 +1,126 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, an employer is generally prohibited from terminating the contract of employment of a woman during her pregnancy and until four months after her confinement. Pregnancy cannot be used as a ground for termination, and expectant mothers are also protected as a priority group to be affected last in workforce reductions.",
+    "key_points": [
+      {
+        "claim": "An employer is prohibited from terminating the employment contract of a woman during her pregnancy and until four months after her confinement.",
+        "article": 87,
+        "sub_article": "6",
+        "quote": "An employer shall not terminate the contract of employment of women during her pregnancy and until four months after her confinement."
+      },
+      {
+        "claim": "Termination may only occur for specific disciplinary or operational reasons not related to pregnancy and delivery.",
+        "article": 87,
+        "sub_article": "7",
+        "quote": "Notwithstanding the provisions of Sub-Article (6) of this Article, contract of employment may be terminated for reasons stipulated under Article 27 (b-k) and Article 29 (3) but not related pregnancy and delivery."
+      },
+      {
+        "claim": "Pregnancy is not a legitimate ground for the termination of a contract of employment.",
+        "article": 26,
+        "sub_article": "2(d)",
+        "quote": "The following shall not be deemed to constitute legitimate grounds for the termination of a contract of employment: ... Pregnancy"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure that the employment contract is not terminated due to pregnancy or during the protected period (pregnancy until four months after confinement).",
+        "article": 87
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    87,
+    29,
+    88,
+    26,
+    14
+  ],
+  "allowed_articles": [
+    87,
+    29,
+    88,
+    26,
+    14
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 87,
+        "sub_article": "6",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 87,
+        "sub_article": "7",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 26,
+        "sub_article": "2(d)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 87,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 6029,
+  "tokens": {
+    "prompt_tokens": 1683,
+    "output_tokens": 456,
+    "total_tokens": 2139
+  }
+}

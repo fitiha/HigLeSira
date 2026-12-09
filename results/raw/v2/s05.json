@@ -1,0 +1,68 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "no",
+    "summary": "The Labour Proclamation No. 1156/2019 does not apply to contracts of personal service, which includes domestic work such as being a cook in a family's home.",
+    "key_points": [
+      {
+        "claim": "The Proclamation is not applicable to contracts of personal service.",
+        "article": 3,
+        "sub_article": "2/d",
+        "quote": "This Proclamation shall not, however, be applicable to the following employment relations: d) contracts of personal service ;"
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    3,
+    32,
+    23,
+    46,
+    26
+  ],
+  "allowed_articles": [
+    3,
+    32,
+    23,
+    46,
+    26
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 1,
+    "passed_citations": 0,
+    "failed_citations": 1,
+    "fabricated_citations": 1,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "2/d",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 3"
+        ]
+      }
+    ]
+  },
+  "latency_ms": 11842,
+  "tokens": {
+    "prompt_tokens": 1353,
+    "output_tokens": 183,
+    "total_tokens": 1536
+  }
+}

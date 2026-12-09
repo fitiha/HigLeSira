@@ -1,0 +1,134 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Ethiopian Labour Proclamation No. 1156/2019, normal daily working hours shall not exceed eight hours a day. Any time worked beyond this normal daily limit is considered overtime and is subject to strict daily and weekly limits, as well as special premium pay rates.",
+    "key_points": [
+      {
+        "claim": "Normal daily working hours shall not exceed eight hours.",
+        "article": 61,
+        "sub_article": "1",
+        "quote": "Normal hours of work shall not exceed eight hours a day or forty eight hours a week."
+      },
+      {
+        "claim": "Overtime work cannot exceed four hours in a day, subject to a maximum of twelve hours per week.",
+        "article": 67,
+        "sub_article": "2",
+        "quote": "The maximum overtime hours allowed shall not exceed four hours in a day and twelve hours in a week."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Verify your regular schedule against the statutory 8-hour daily limit.",
+        "article": 61
+      },
+      {
+        "item": "Check if hours worked beyond 8 hours are properly compensated as overtime.",
+        "article": 68
+      },
+      {
+        "item": "Ensure total overtime does not exceed 4 hours per day or 12 hours per week.",
+        "article": 67
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer or HR Department",
+      "Ministry of Labour and Skills / Regional Labour Office",
+      "Labour Division of the relevant court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 3,
+    "failed_citations": 2,
+    "fabricated_citations": 2,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 61,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 61"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 67,
+        "sub_article": "2",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Quote not found verbatim in Article 67"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 61,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 68,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 67,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 4521,
+  "tokens": {
+    "prompt_tokens": 341,
+    "output_tokens": 414,
+    "total_tokens": 755
+  }
+}

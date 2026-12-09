@@ -1,0 +1,123 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "Under Article 88 of the Labour Proclamation, a pregnant worker is granted 30 consecutive days of pre-natal leave with pay and 90 consecutive days of post-natal leave with pay.",
+    "key_points": [
+      {
+        "claim": "A pregnant worker is granted 30 consecutive days of pre-natal leave with pay.",
+        "article": 88,
+        "sub_article": "3/",
+        "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
+      },
+      {
+        "claim": "A pregnant worker is granted 90 consecutive days of post-natal leave with pay.",
+        "article": 88,
+        "sub_article": "3/",
+        "quote": "A pregnant worker shall be granted a period of 30 consecutive days of leave with pay of pre-natal leave and a period of 90 consecutive days of leave post- natal."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure pre-natal leave of 30 consecutive days with pay is granted.",
+        "article": 88
+      },
+      {
+        "item": "Ensure post-natal leave of 90 consecutive days with pay is granted.",
+        "article": 88
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    88,
+    81,
+    77,
+    87,
+    17
+  ],
+  "allowed_articles": [
+    88,
+    81,
+    77,
+    87,
+    17
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 88,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 88,
+        "sub_article": "3/",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 88,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5588,
+  "tokens": {
+    "prompt_tokens": 1305,
+    "output_tokens": 379,
+    "total_tokens": 1684
+  }
+}

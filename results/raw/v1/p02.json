@@ -1,0 +1,143 @@
+{
+  "version": "v1",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract in Ethiopia, you are entitled to a total of 98 consecutive days of maternity leave: 30 consecutive days preceding the presumed date of confinement, and 68 consecutive days commencing from the actual date of delivery.",
+    "key_points": [
+      {
+        "claim": "A pregnant female worker is entitled to a total of 98 consecutive days of maternity leave.",
+        "article": 33,
+        "sub_article": "1",
+        "quote": "A pregnant female worker shall be granted a period of 30 consecutive days of prenatal leave preceding the presumed date of confinement and a period of 68 consecutive days of postnatal leave after her confinement."
+      },
+      {
+        "claim": "Maternity leave includes 30 consecutive days of prenatal leave before the birth.",
+        "article": 33,
+        "sub_article": "1",
+        "quote": "a period of 30 consecutive days of prenatal leave preceding the presumed date of confinement"
+      },
+      {
+        "claim": "Maternity leave includes 68 consecutive days of postnatal leave after the birth.",
+        "article": 33,
+        "sub_article": "1",
+        "quote": "a period of 68 consecutive days of postnatal leave after her confinement."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Notify your employer and present a medical certificate confirming your pregnancy and presumed date of confinement.",
+        "article": 33
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Prenatal leave must be taken starting 30 consecutive days preceding the presumed date of confinement.",
+        "article": 33
+      }
+    ],
+    "who_to_approach": [
+      "Employer or Human Resources Department",
+      "Ministry of Labour and Skills (or regional labor office)",
+      "Labour Division of the Court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [],
+  "allowed_articles": [],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 2,
+    "failed_citations": 3,
+    "fabricated_citations": 3,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 33,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 33",
+          "Quote not found verbatim in Article 33"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 33,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 33",
+          "Quote not found verbatim in Article 33"
+        ]
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 33,
+        "sub_article": "1",
+        "passed": false,
+        "article_exists": true,
+        "sub_article_exists": false,
+        "in_allowed_context": null,
+        "quote_found": false,
+        "is_fabricated": true,
+        "is_unsupported_context": false,
+        "reasons": [
+          "Sub-article 1 not found in Article 33",
+          "Quote not found verbatim in Article 33"
+        ]
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 33,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 33,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": null,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3657,
+  "tokens": {
+    "prompt_tokens": 343,
+    "output_tokens": 473,
+    "total_tokens": 816
+  }
+}

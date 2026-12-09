@@ -1,0 +1,225 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and eight months of service, you are entitled to annual leave proportional to your length of service under Ethiopia's Labour Proclamation No. 1156/2019.",
+    "key_points": [
+      {
+        "claim": "Where the length of service of a worker is below one year, the worker shall be entitled to an annual leave proportional to the length of his service.",
+        "article": 77,
+        "sub_article": "5",
+        "quote": "Where the length of service of a worker is below one year, the worker shall be entitled to an annual leave proportional to the length of his service."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Notify the employer in advance and present necessary supporting evidence if requested.",
+        "article": 84
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer",
+      "Human Resources Department"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a regular employee with an indefinite contract and eight months of service, you are entitled to annual leave proportional to your length of service under Ethiopia's Labour Proclamation No. 1156/2019.",
+    "key_points": [
+      {
+        "claim": "Where the length of service of a worker is below one year, the worker shall be entitled to an annual leave proportional to the length of his service.",
+        "article": 77,
+        "sub_article": "5",
+        "quote": "Where the length of service of a worker is below one year, the worker shall be entitled to an annual leave proportional to the length of his service."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Notify the employer in advance and present necessary supporting evidence if requested.",
+        "article": 84
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer",
+      "Human Resources Department"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    77,
+    85,
+    79,
+    78,
+    81,
+    76,
+    86,
+    84
+  ],
+  "allowed_articles": [
+    77,
+    85,
+    79,
+    78,
+    81,
+    76,
+    86,
+    84,
+    21,
+    35,
+    88,
+    163
+  ],
+  "chapters_display": [
+    "CHAPTER ONE - ANNUAL LEAVE",
+    "CHAPTER TWO - SPECIAL LEAVES",
+    "CHAPTER THREE - SICK LEAVE"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_under_1yr",
+      "outcome": "1 month notice",
+      "article_refs": [
+        "Article 35(1)(a)"
+      ],
+      "plain_explanation": "Notice given by the employer is 1 month for a worker who completed probation and has service not exceeding 1 year.",
+      "source_quote": "a) One month, in the case of a worker who\nhas completed his probation and has a\nperiod of service not exceeding one year;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_annual_leave_entitlement",
+      "outcome": "16 working days (1st year) + 1 day per 2 additional years",
+      "article_refs": [
+        "Article 77(1)"
+      ],
+      "plain_explanation": "Minimum annual leave with pay is 16 working days for the first year of service, plus 1 working day for every additional 2 years of service.",
+      "source_quote": "1/ A worker pursuant to this Article shall be\nentitled to uninterrupted annual leave with\npay. Such leave shall in no case be less than:\na) Sixteen (16) working days for the first year\nof service;\nb) Sixteen (16) working days plus one\nworking day for every additional two\nyears’ service.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_sick_leave_duration_and_pay",
+      "outcome": "Up to 6 months in 12 months (1 mo 100%, 2 mo 50%, 3 mo unpaid)",
+      "article_refs": [
+        "Article 85(2)",
+        "Article 86(1)",
+        "Article 86(2)",
+        "Article 86(3)"
+      ],
+      "plain_explanation": "After probation, sick leave is up to 6 months in any 12-month period: first month at 100% wages, next 2 months at 50% wages, and next 3 months without pay.",
+      "source_quote": "2/ The leave referred to in Sub-Article (1) of this\nArticle shall, in no case, be more than six\nmonths counted consecutively or separately in\nthe course of any twelve months’ period\nstarting from the first day of his sickness.\n\nThe period of sick leave provided for in Article 85\nshall be granted to a worker in the following\nmanner:\n1/ For the first one month, with payment of\n100% of his wages;\n2/ For the next two months, with payment of 50%\nof his wage;\n3/ For the next three months, without pay.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_maternity_leave",
+      "outcome": "30 consecutive days pre-natal + 90 consecutive days post-natal with pay",
+      "article_refs": [
+        "Article 88(3)"
+      ],
+      "plain_explanation": "A pregnant worker is entitled to 30 consecutive days of paid pre-natal leave and 90 consecutive days of paid post-natal leave.",
+      "source_quote": "3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 77,
+        "sub_article": "5",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 84,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 9030,
+  "tokens": {
+    "prompt_tokens": 2050,
+    "output_tokens": 262,
+    "total_tokens": 2312
+  }
+}

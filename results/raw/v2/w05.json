@@ -1,0 +1,104 @@
+{
+  "version": "v2",
+  "answer": {
+    "applies": "yes",
+    "summary": "A worker is entitled to payment of their wage if they are ready to work but unable to do so due to an interruption in the supply of tools or raw materials, or due to other causes not attributable to them.",
+    "key_points": [
+      {
+        "claim": "A worker is entitled to wage payment if they are ready to work but unable to work because of an interruption in tools/raw materials or other causes not attributable to them.",
+        "article": 54,
+        "sub_article": "2",
+        "quote": "a worker shall be entitled to payment of his wage if, while being ready to work, he is unable to work due to an interruption in the supply of tools or raw materials or due to other causes not attributable to him."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure you were ready to work during the period of the machine breakdown.",
+        "article": 54
+      },
+      {
+        "item": "Confirm that the interruption was due to causes not attributable to you.",
+        "article": 54
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Employer",
+      "Competent court"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    54,
+    17,
+    71,
+    185,
+    38
+  ],
+  "allowed_articles": [
+    54,
+    17,
+    71,
+    185,
+    38
+  ],
+  "gate_result": null,
+  "verifier_report": {
+    "total_citations": 3,
+    "passed_citations": 3,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 54,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 54,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 54,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 5766,
+  "tokens": {
+    "prompt_tokens": 1272,
+    "output_tokens": 312,
+    "total_tokens": 1584
+  }
+}
