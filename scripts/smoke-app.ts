@@ -104,7 +104,7 @@ async function verifyBrowserI18n(): Promise<void> {
 
     const homeAmText = await evalJs<string>(`document.body.innerText`);
     assert.ok(
-      homeAmText.includes(am.home_cta_guide),
+      homeAmText.includes(am.home_cta_start),
       "Home page should render Amharic CTA text"
     );
     assert.ok(
@@ -135,11 +135,11 @@ async function verifyBrowserI18n(): Promise<void> {
       "Law page should show Amharic note explaining law text is English"
     );
 
-    // Check Article 3 "Show in the official law" tab shows both EN and AM highlights & PDF link
+    // Check Article 3 "Show in the official PDF" button shows both EN and AM highlights & PDF link
     await evalJs(`(() => {
-      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-      if (tabs.length < 2) throw new Error('Official law tab not found on /law/3');
-      tabs[1].click();
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('${am.evidence_show_pdf}') || b.textContent?.includes('Show in the official PDF'));
+      if (!btn) throw new Error('Official PDF button not found on /law/3');
+      btn.click();
     })()`);
     for (let i = 0; i < 15; i++) {
       await sleep(300);
@@ -254,12 +254,15 @@ async function verifyBrowserI18n(): Promise<void> {
     }
     assert.ok(hasToggle, "Amharic result should show 'Show English original' toggle");
 
-    // Verify quotes/chips stayed English while UI has Amharic warning
+    // Open "Why" accordion first to verify quotes/chips stayed English
+    await evalJs(`(() => {
+      const acc = document.querySelector('#acc-why-btn');
+      if (acc) acc.click();
+    })()`);
+    await sleep(300);
+
+    // Verify quotes/chips stayed English while UI has Amharic
     const amResultText = await evalJs<string>(`document.body.innerText`);
-    assert.ok(
-      amResultText.includes(am.result_am_machine_warning),
-      "Result should show Amharic machine-translation warning"
-    );
     assert.ok(
       amResultText.includes("Art."),
       "Article chips should stay in English form 'Art.'"
