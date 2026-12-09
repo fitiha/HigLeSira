@@ -1,0 +1,10 @@
+{
+  "raw": "{\"articles\": [163], \"applies\": \"yes\", \"deadline_article\": 163}",
+  "parsed": {
+    "articles": [
+      163
+    ],
+    "applies": "yes",
+    "deadline_article": 163
+  }
+}

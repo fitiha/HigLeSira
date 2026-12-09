@@ -1,0 +1,1210 @@
+{
+  "method": "two-stage (TOC candidate selection + dual-prompt full-text consensus)",
+  "model": "gemini-3.5-flash-lite",
+  "counts": {
+    "match": 18,
+    "partial": 26,
+    "conflict": 2
+  },
+  "results": [
+    {
+      "id": "scn_01",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        2,
+        3
+      ],
+      "draft_applies": "unclear",
+      "promptA_articles": [
+        2,
+        3
+      ],
+      "promptB_articles": [
+        2,
+        3
+      ],
+      "consensus_articles": [
+        2,
+        3
+      ],
+      "consensus_applies": "unclear",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "scn_02",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        27,
+        35,
+        36,
+        163
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        28,
+        42,
+        43
+      ],
+      "promptB_articles": [
+        3,
+        28,
+        43
+      ],
+      "consensus_articles": [
+        28,
+        43
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "conflict",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "scn_03",
+      "split": "dev",
+      "topic": "pregnancy_maternity",
+      "draft_articles": [
+        26,
+        87,
+        88
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        27,
+        87,
+        88
+      ],
+      "promptB_articles": [
+        3,
+        87,
+        88
+      ],
+      "consensus_articles": [
+        87,
+        88
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "s01",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        2,
+        3
+      ],
+      "draft_applies": "no",
+      "promptA_articles": [
+        2,
+        3
+      ],
+      "promptB_articles": [
+        2,
+        3
+      ],
+      "consensus_articles": [
+        2,
+        3
+      ],
+      "consensus_applies": "no",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "s02",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        3
+      ],
+      "draft_applies": "no",
+      "promptA_articles": [
+        2,
+        3
+      ],
+      "promptB_articles": [
+        2,
+        3
+      ],
+      "consensus_articles": [
+        2,
+        3
+      ],
+      "consensus_applies": "no",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "s03",
+      "split": "heldout",
+      "topic": "scope",
+      "draft_articles": [
+        3
+      ],
+      "draft_applies": "no",
+      "promptA_articles": [
+        2,
+        3,
+        48
+      ],
+      "promptB_articles": [
+        3,
+        48
+      ],
+      "consensus_articles": [
+        3,
+        48
+      ],
+      "consensus_applies": "no",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "s04",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        3
+      ],
+      "draft_applies": "no",
+      "promptA_articles": [
+        2,
+        3
+      ],
+      "promptB_articles": [
+        2,
+        3,
+        77
+      ],
+      "consensus_articles": [
+        2,
+        3
+      ],
+      "consensus_applies": "no",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "s05",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        2,
+        3
+      ],
+      "draft_applies": "unclear",
+      "promptA_articles": [
+        2,
+        3
+      ],
+      "promptB_articles": [
+        3
+      ],
+      "consensus_articles": [
+        3
+      ],
+      "consensus_applies": "unclear",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "s06",
+      "split": "heldout",
+      "topic": "scope",
+      "draft_articles": [
+        3
+      ],
+      "draft_applies": "unclear",
+      "promptA_articles": [
+        3
+      ],
+      "promptB_articles": [
+        3
+      ],
+      "consensus_articles": [
+        3
+      ],
+      "consensus_applies": "unclear",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "s07",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        2,
+        3
+      ],
+      "draft_applies": "unclear",
+      "promptA_articles": [
+        2,
+        3
+      ],
+      "promptB_articles": [
+        3,
+        2
+      ],
+      "consensus_articles": [
+        2,
+        3
+      ],
+      "consensus_applies": "unclear",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "s08",
+      "split": "dev",
+      "topic": "scope",
+      "draft_articles": [
+        3
+      ],
+      "draft_applies": "unclear",
+      "promptA_articles": [
+        3
+      ],
+      "promptB_articles": [
+        3
+      ],
+      "consensus_articles": [
+        3
+      ],
+      "consensus_applies": "unclear",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "d01",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        27,
+        43
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        27,
+        43,
+        163
+      ],
+      "promptB_articles": [
+        27,
+        43,
+        163
+      ],
+      "consensus_articles": [
+        27,
+        43,
+        163
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 163,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "d02",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        27,
+        43,
+        85
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        27
+      ],
+      "promptB_articles": [
+        27,
+        85,
+        86
+      ],
+      "consensus_articles": [
+        27
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 27,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "d03",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        27
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        2,
+        3,
+        27
+      ],
+      "promptB_articles": [
+        2,
+        3,
+        27
+      ],
+      "consensus_articles": [
+        2,
+        3,
+        27
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 27,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "d04",
+      "split": "heldout",
+      "topic": "dismissed",
+      "draft_articles": [
+        43
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        3,
+        10
+      ],
+      "promptB_articles": [
+        3,
+        10,
+        41
+      ],
+      "consensus_articles": [
+        3,
+        10
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "conflict",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "d05",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        29,
+        40
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        28,
+        29,
+        35,
+        40
+      ],
+      "promptB_articles": [
+        28,
+        29,
+        35
+      ],
+      "consensus_articles": [
+        28,
+        29,
+        35
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "d06",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        39,
+        40
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        39,
+        40
+      ],
+      "promptB_articles": [
+        39,
+        40
+      ],
+      "consensus_articles": [
+        39,
+        40
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "d07",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        25
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        25
+      ],
+      "promptB_articles": [
+        23,
+        25
+      ],
+      "consensus_articles": [
+        25
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "d08",
+      "split": "dev",
+      "topic": "dismissed",
+      "draft_articles": [
+        28,
+        34,
+        35
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        28,
+        34,
+        35
+      ],
+      "promptB_articles": [
+        28,
+        34,
+        35
+      ],
+      "consensus_articles": [
+        28,
+        34,
+        35
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "w01",
+      "split": "dev",
+      "topic": "unpaid_wages",
+      "draft_articles": [
+        58,
+        163
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        2,
+        53,
+        163
+      ],
+      "promptB_articles": [
+        2,
+        3,
+        53,
+        58,
+        163
+      ],
+      "consensus_articles": [
+        2,
+        53,
+        163
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 163,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "w02",
+      "split": "dev",
+      "topic": "unpaid_wages",
+      "draft_articles": [
+        59
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        2,
+        3,
+        59
+      ],
+      "promptB_articles": [
+        3,
+        59,
+        60
+      ],
+      "consensus_articles": [
+        3,
+        59
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "w03",
+      "split": "heldout",
+      "topic": "unpaid_wages",
+      "draft_articles": [
+        58
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        56,
+        58
+      ],
+      "promptB_articles": [
+        56,
+        58
+      ],
+      "consensus_articles": [
+        56,
+        58
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "w04",
+      "split": "dev",
+      "topic": "unpaid_wages",
+      "draft_articles": [
+        55
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        55
+      ],
+      "promptB_articles": [
+        2,
+        3,
+        55
+      ],
+      "consensus_articles": [
+        55
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "w05",
+      "split": "dev",
+      "topic": "unpaid_wages",
+      "draft_articles": [
+        54
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        2,
+        3,
+        54
+      ],
+      "promptB_articles": [
+        2,
+        3,
+        54
+      ],
+      "consensus_articles": [
+        2,
+        3,
+        54
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "o01",
+      "split": "dev",
+      "topic": "overtime",
+      "draft_articles": [
+        61
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        61
+      ],
+      "promptB_articles": [
+        61,
+        63,
+        64
+      ],
+      "consensus_articles": [
+        61
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "o02",
+      "split": "dev",
+      "topic": "overtime",
+      "draft_articles": [
+        68
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        66,
+        67,
+        68
+      ],
+      "promptB_articles": [
+        66,
+        67,
+        68
+      ],
+      "consensus_articles": [
+        66,
+        67,
+        68
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "o03",
+      "split": "dev",
+      "topic": "overtime",
+      "draft_articles": [
+        66,
+        67
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        3,
+        66,
+        67
+      ],
+      "promptB_articles": [
+        66,
+        67
+      ],
+      "consensus_articles": [
+        66,
+        67
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "o04",
+      "split": "heldout",
+      "topic": "overtime",
+      "draft_articles": [
+        75
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        73,
+        75
+      ],
+      "promptB_articles": [
+        3,
+        73,
+        75
+      ],
+      "consensus_articles": [
+        73,
+        75
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "o05",
+      "split": "dev",
+      "topic": "overtime",
+      "draft_articles": [
+        69
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        69,
+        70,
+        71
+      ],
+      "promptB_articles": [
+        3,
+        69,
+        70
+      ],
+      "consensus_articles": [
+        69,
+        70
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "l01",
+      "split": "dev",
+      "topic": "leave",
+      "draft_articles": [
+        76,
+        77
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        3,
+        77,
+        79
+      ],
+      "promptB_articles": [
+        3,
+        77,
+        78
+      ],
+      "consensus_articles": [
+        3,
+        77
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "l02",
+      "split": "heldout",
+      "topic": "leave",
+      "draft_articles": [
+        77
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        77
+      ],
+      "promptB_articles": [
+        3,
+        77,
+        78
+      ],
+      "consensus_articles": [
+        77
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "l03",
+      "split": "dev",
+      "topic": "leave",
+      "draft_articles": [
+        78
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        78,
+        79
+      ],
+      "promptB_articles": [
+        3,
+        78,
+        79
+      ],
+      "consensus_articles": [
+        78,
+        79
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "l04",
+      "split": "dev",
+      "topic": "leave",
+      "draft_articles": [
+        81
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        2,
+        3,
+        81
+      ],
+      "promptB_articles": [
+        2,
+        3,
+        81
+      ],
+      "consensus_articles": [
+        2,
+        3,
+        81
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "l05",
+      "split": "dev",
+      "topic": "leave",
+      "draft_articles": [
+        85,
+        86
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        3,
+        85,
+        86
+      ],
+      "promptB_articles": [
+        3,
+        85,
+        86
+      ],
+      "consensus_articles": [
+        3,
+        85,
+        86
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "r01",
+      "split": "dev",
+      "topic": "resigning",
+      "draft_articles": [
+        31,
+        34,
+        35
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        31
+      ],
+      "promptB_articles": [
+        31
+      ],
+      "consensus_articles": [
+        31
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "r02",
+      "split": "dev",
+      "topic": "resigning",
+      "draft_articles": [
+        32
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        32
+      ],
+      "promptB_articles": [
+        3,
+        32
+      ],
+      "consensus_articles": [
+        32
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "r03",
+      "split": "heldout",
+      "topic": "resigning",
+      "draft_articles": [
+        45
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        35,
+        45
+      ],
+      "promptB_articles": [
+        35,
+        45
+      ],
+      "consensus_articles": [
+        35,
+        45
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "r04",
+      "split": "dev",
+      "topic": "resigning",
+      "draft_articles": [
+        11
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        11
+      ],
+      "promptB_articles": [
+        3,
+        11
+      ],
+      "consensus_articles": [
+        11
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "p01",
+      "split": "dev",
+      "topic": "pregnancy_maternity",
+      "draft_articles": [
+        87
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        3,
+        87
+      ],
+      "promptB_articles": [
+        3,
+        87,
+        88
+      ],
+      "consensus_articles": [
+        3,
+        87
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "p02",
+      "split": "heldout",
+      "topic": "pregnancy_maternity",
+      "draft_articles": [
+        88
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        88
+      ],
+      "promptB_articles": [
+        3,
+        87,
+        88
+      ],
+      "consensus_articles": [
+        88
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "p03",
+      "split": "dev",
+      "topic": "pregnancy_maternity",
+      "draft_articles": [
+        87
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        87
+      ],
+      "promptB_articles": [
+        3,
+        27,
+        87
+      ],
+      "consensus_articles": [
+        87
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "i01",
+      "split": "dev",
+      "topic": "injury",
+      "draft_articles": [
+        105
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        96,
+        105
+      ],
+      "promptB_articles": [
+        3,
+        96,
+        105
+      ],
+      "consensus_articles": [
+        96,
+        105
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "i02",
+      "split": "heldout",
+      "topic": "injury",
+      "draft_articles": [
+        110
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        95,
+        96,
+        110
+      ],
+      "promptB_articles": [
+        95,
+        96,
+        110
+      ],
+      "consensus_articles": [
+        95,
+        96,
+        110
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": null,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "t01",
+      "split": "dev",
+      "topic": "deadlines",
+      "draft_articles": [
+        163
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        3,
+        163
+      ],
+      "promptB_articles": [
+        3,
+        163,
+        164
+      ],
+      "consensus_articles": [
+        3,
+        163
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 163,
+      "comparison": "partial",
+      "label_status": "needs_review"
+    },
+    {
+      "id": "t02",
+      "split": "heldout",
+      "topic": "deadlines",
+      "draft_articles": [
+        163
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        163
+      ],
+      "promptB_articles": [
+        3,
+        68,
+        163
+      ],
+      "consensus_articles": [
+        163
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 163,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    },
+    {
+      "id": "t03",
+      "split": "dev",
+      "topic": "deadlines",
+      "draft_articles": [
+        163
+      ],
+      "draft_applies": "yes",
+      "promptA_articles": [
+        163
+      ],
+      "promptB_articles": [
+        3,
+        58,
+        163
+      ],
+      "consensus_articles": [
+        163
+      ],
+      "consensus_applies": "yes",
+      "consensus_deadline_article": 163,
+      "comparison": "match",
+      "label_status": "ai_checked"
+    }
+  ]
+}

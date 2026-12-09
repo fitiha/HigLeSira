@@ -3,6 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Article } from "../src/lib/chunks.ts";
 
+const QUEUE_PATH = path.resolve(
+  process.cwd(),
+  "data/eval/human_review_queue.md"
+);
 const VERIFICATION_PATH = path.resolve(
   process.cwd(),
   "data/eval/label_verification.md"
@@ -12,20 +16,19 @@ const ARTICLES_PATH = path.resolve(
   process.cwd(),
   "data/processed/articles.json"
 );
+const RULES_DIR = path.resolve(process.cwd(), "data/rules");
 
-interface VerificationEntry {
+interface QueueEntry {
+  kind: "scenario" | "rule";
   id: string;
   verdictRaw: string;
-  changeArticlesRaw: string;
-  missingArticlesRaw: string;
-  appliesRaw: string;
+  correctRaw: string;
 }
 
 function parseCsvLine(line: string): string[] {
   const fields: string[] = [];
   let current = "";
   let inQuotes = false;
-
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if (ch === '"') {
@@ -53,21 +56,23 @@ function csvEscape(value: string): string {
   return value;
 }
 
-function parseVerificationSheet(content: string): VerificationEntry[] {
-  const entries: VerificationEntry[] = [];
-  let current: VerificationEntry | null = null;
+function parseReviewQueue(content: string): QueueEntry[] {
+  const entries: QueueEntry[] = [];
+  let current: QueueEntry | null = null;
 
   for (const rawLine of content.split(/\r?\n/)) {
     const line = rawLine.trim();
-    const headerMatch = line.match(/^##\s+([^\s|]+)/);
-    if (headerMatch) {
+    const mScn = line.match(/^###\s+\[SCENARIO\]\s+([^\s|]+)/);
+    const mRule = line.match(/^###\s+\[RULE\]\s+([^\s(]+)/);
+    const mLegacy = !mScn && !mRule ? line.match(/^##\s+([^\s|]+)/) : null;
+
+    if (mScn || mRule || mLegacy) {
       if (current) entries.push(current);
       current = {
-        id: headerMatch[1].trim(),
+        kind: mRule ? "rule" : "scenario",
+        id: (mScn?.[1] ?? mRule?.[1] ?? mLegacy?.[1] ?? "").trim(),
         verdictRaw: "",
-        changeArticlesRaw: "",
-        missingArticlesRaw: "",
-        appliesRaw: "",
+        correctRaw: "",
       };
       continue;
     }
@@ -75,19 +80,14 @@ function parseVerificationSheet(content: string): VerificationEntry[] {
 
     if (line.startsWith("Verdict:")) {
       current.verdictRaw = line.slice("Verdict:".length).trim();
+    } else if (line.startsWith("If CHANGE, correct value:")) {
+      current.correctRaw = line
+        .slice("If CHANGE, correct value:".length)
+        .trim();
     } else if (line.startsWith("If CHANGE, correct gold articles:")) {
-      current.changeArticlesRaw = line
+      current.correctRaw = line
         .slice("If CHANGE, correct gold articles:".length)
         .trim();
-    } else if (line.startsWith("Missing articles a good answer must cite:")) {
-      current.missingArticlesRaw = line
-        .slice("Missing articles a good answer must cite:".length)
-        .trim();
-    } else if (line.startsWith("Applies (yes/no/unclear):")) {
-      current.appliesRaw = line
-        .slice("Applies (yes/no/unclear):".length)
-        .trim()
-        .toLowerCase();
     }
   }
   if (current) entries.push(current);
@@ -97,29 +97,17 @@ function parseVerificationSheet(content: string): VerificationEntry[] {
 function parseArticleList(
   raw: string,
   validArticles: Set<number>,
-  id: string,
-  fieldName: string
+  id: string
 ): { nums: number[]; error: string | null } {
-  const cleaned = raw.trim();
-  if (!cleaned || /^(none|n\/a|-)$/i.test(cleaned)) {
-    return { nums: [], error: null };
-  }
-
-  const tokens = cleaned.split(/[;,|\s]+/).filter(Boolean);
+  const tokens = raw.split(/[;,|\s]+/).filter(Boolean);
   const nums: number[] = [];
   for (const tok of tokens) {
     if (!/^\d+$/.test(tok)) {
-      return {
-        nums: [],
-        error: `${id}: malformed ${fieldName} token '${tok}'`,
-      };
+      return { nums: [], error: `${id}: malformed article token '${tok}'` };
     }
     const n = Number(tok);
     if (!validArticles.has(n)) {
-      return {
-        nums: [],
-        error: `${id}: ${fieldName} references non-existent Article ${n}`,
-      };
+      return { nums: [], error: `${id}: non-existent Article ${n}` };
     }
     if (!nums.includes(n)) nums.push(n);
   }
@@ -132,9 +120,11 @@ function main(): void {
   ) as Article[];
   const validArticles = new Set(articles.map((a) => a.article_number));
 
-  const entries = parseVerificationSheet(
-    fs.readFileSync(VERIFICATION_PATH, "utf-8")
-  );
+  const targetFile = fs.existsSync(QUEUE_PATH)
+    ? QUEUE_PATH
+    : VERIFICATION_PATH;
+  const entries = parseReviewQueue(fs.readFileSync(targetFile, "utf-8"));
+
   const rawCsvLines = fs
     .readFileSync(CSV_PATH, "utf-8")
     .split(/\r?\n/)
@@ -148,118 +138,89 @@ function main(): void {
     });
     return obj;
   });
-
   const rowById = new Map(rows.map((r) => [r.id, r]));
+
+  const ruleFiles = ["applicability.json", "time_limits.json", "checklists.json"];
+  const rulesByFile = new Map<string, Record<string, unknown>[]>();
+  const ruleIndex = new Map<string, Record<string, unknown>>();
+  for (const rf of ruleFiles) {
+    const arr = JSON.parse(
+      fs.readFileSync(path.join(RULES_DIR, rf), "utf-8")
+    ) as Record<string, unknown>[];
+    rulesByFile.set(rf, arr);
+    for (const r of arr) {
+      ruleIndex.set(String(r.id), r);
+    }
+  }
+
   const errors: string[] = [];
-  let verifiedNow = 0;
-  let changedNow = 0;
+  let scnVerified = 0;
+  let ruleVerified = 0;
 
   for (const entry of entries) {
-    const row = rowById.get(entry.id);
-    if (!row) {
-      errors.push(`${entry.id}: scenario id not found in scenarios_template.csv`);
-      continue;
-    }
-
     const vUpper = entry.verdictRaw.toUpperCase();
-    // Blank or untouched template placeholder ("OK / CHANGE") stays draft
-    if (!vUpper || vUpper === "OK / CHANGE") {
-      continue;
-    }
-
+    if (!vUpper || vUpper === "OK / CHANGE") continue;
     if (vUpper !== "OK" && vUpper !== "CHANGE") {
-      errors.push(
-        `${entry.id}: invalid Verdict '${entry.verdictRaw}' (expected OK or CHANGE)`
-      );
+      errors.push(`${entry.id}: invalid Verdict '${entry.verdictRaw}'`);
       continue;
     }
 
-    if (entry.appliesRaw) {
-      if (!["yes", "no", "unclear"].includes(entry.appliesRaw)) {
-        errors.push(
-          `${entry.id}: invalid Applies '${entry.appliesRaw}' (expected yes, no, or unclear)`
-        );
+    if (entry.kind === "scenario") {
+      const row = rowById.get(entry.id);
+      if (!row) {
+        errors.push(`${entry.id}: scenario not found in scenarios_template.csv`);
         continue;
       }
-      row.applies = entry.appliesRaw;
-    }
-
-    if (vUpper === "OK") {
-      const missingParsed = parseArticleList(
-        entry.missingArticlesRaw,
-        validArticles,
-        entry.id,
-        "Missing articles"
-      );
-      if (missingParsed.error) {
-        errors.push(missingParsed.error);
+      if (vUpper === "CHANGE") {
+        const parsed = parseArticleList(entry.correctRaw, validArticles, entry.id);
+        if (parsed.error) {
+          errors.push(parsed.error);
+          continue;
+        }
+        if (parsed.nums.length === 0) {
+          errors.push(`${entry.id}: Verdict CHANGE requires corrected articles`);
+          continue;
+        }
+        row.gold_articles = parsed.nums.join(";");
+      }
+      row.label_status = "human_verified";
+      scnVerified += 1;
+    } else {
+      const rule = ruleIndex.get(entry.id);
+      if (!rule) {
+        errors.push(`${entry.id}: rule not found in data/rules/*.json`);
         continue;
       }
-      if (missingParsed.nums.length > 0) {
-        const existing = row.gold_articles
-          .split(/[;|]/)
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .map(Number);
-        const merged = Array.from(new Set([...existing, ...missingParsed.nums]));
-        row.gold_articles = merged.join(";");
+      if (vUpper === "CHANGE" && entry.correctRaw) {
+        rule.outcome = entry.correctRaw;
       }
-      row.label_status = "verified";
-      verifiedNow += 1;
-      continue;
+      rule.verified_level = "human_verified";
+      ruleVerified += 1;
     }
-
-    // Verdict === CHANGE
-    const changedParsed = parseArticleList(
-      entry.changeArticlesRaw,
-      validArticles,
-      entry.id,
-      "If CHANGE, correct gold articles"
-    );
-    if (changedParsed.error) {
-      errors.push(changedParsed.error);
-      continue;
-    }
-    const missingParsed = parseArticleList(
-      entry.missingArticlesRaw,
-      validArticles,
-      entry.id,
-      "Missing articles"
-    );
-    if (missingParsed.error) {
-      errors.push(missingParsed.error);
-      continue;
-    }
-
-    const finalGold = Array.from(
-      new Set([...changedParsed.nums, ...missingParsed.nums])
-    );
-    if (finalGold.length === 0) {
-      errors.push(
-        `${entry.id}: Verdict is CHANGE but no corrected gold articles were provided`
-      );
-      continue;
-    }
-
-    row.gold_articles = finalGold.join(";");
-    row.label_status = "verified";
-    changedNow += 1;
   }
 
   if (errors.length > 0) {
-    console.error("Validation errors in label_verification.md:");
+    console.error("Import errors:");
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
 
-  const outLines = [
+  const outCsv = [
     headers.join(","),
     ...rows.map((r) => headers.map((h) => csvEscape(r[h] ?? "")).join(",")),
   ];
-  fs.writeFileSync(CSV_PATH, outLines.join("\n") + "\n", "utf-8");
+  fs.writeFileSync(CSV_PATH, outCsv.join("\n") + "\n", "utf-8");
+
+  for (const [rf, arr] of rulesByFile.entries()) {
+    fs.writeFileSync(
+      path.join(RULES_DIR, rf),
+      JSON.stringify(arr, null, 2) + "\n",
+      "utf-8"
+    );
+  }
 
   console.log(
-    `Processed label_verification.md: ${verifiedNow} marked verified (OK), ${changedNow} updated & verified (CHANGE).`
+    `Imported review verdicts from ${path.basename(targetFile)}: ${scnVerified} scenarios and ${ruleVerified} rules marked human_verified.`
   );
 
   execFileSync(
@@ -268,30 +229,12 @@ function main(): void {
     { stdio: "inherit" }
   );
 
-  const splitCounts = new Map<string, { verified: number; draft: number }>();
-  const topicCounts = new Map<string, { verified: number; draft: number }>();
-
+  const byStatus = new Map<string, number>();
   for (const r of rows) {
-    const isVer = r.label_status === "verified";
-    const sp = splitCounts.get(r.split) ?? { verified: 0, draft: 0 };
-    if (isVer) sp.verified += 1;
-    else sp.draft += 1;
-    splitCounts.set(r.split, sp);
-
-    const tp = topicCounts.get(r.topic) ?? { verified: 0, draft: 0 };
-    if (isVer) tp.verified += 1;
-    else tp.draft += 1;
-    topicCounts.set(r.topic, tp);
+    const st = r.label_status || "draft";
+    byStatus.set(st, (byStatus.get(st) ?? 0) + 1);
   }
-
-  console.log("\nCounts per split:");
-  for (const [sp, c] of splitCounts.entries()) {
-    console.log(`  ${sp}: verified=${c.verified}, draft=${c.draft}`);
-  }
-  console.log("\nCounts per topic:");
-  for (const [tp, c] of Array.from(topicCounts.entries()).sort()) {
-    console.log(`  ${tp}: verified=${c.verified}, draft=${c.draft}`);
-  }
+  console.log("Scenario label_status counts:", Object.fromEntries(byStatus));
 }
 
 main();

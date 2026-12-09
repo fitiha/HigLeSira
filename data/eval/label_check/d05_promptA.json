@@ -1,0 +1,13 @@
+{
+  "raw": "```json\n{\"articles\": [28, 29, 35, 40], \"applies\": \"yes\", \"deadline_article\": null}\n```",
+  "parsed": {
+    "articles": [
+      28,
+      29,
+      35,
+      40
+    ],
+    "applies": "yes",
+    "deadline_article": null
+  }
+}

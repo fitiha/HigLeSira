@@ -76,9 +76,17 @@ function main(): void {
     }
 
     const labelStatus = String(row.label_status ?? "draft");
-    if (!["draft", "verified"].includes(labelStatus)) {
+    if (
+      ![
+        "draft",
+        "ai_checked",
+        "needs_review",
+        "human_verified",
+        "verified",
+      ].includes(labelStatus)
+    ) {
       throw new Error(
-        `Scenario '${String(row.id)}' has invalid label_status: ${labelStatus} (expected 'draft' or 'verified')`
+        `Scenario '${String(row.id)}' has invalid label_status: ${labelStatus}`
       );
     }
 
@@ -124,8 +132,11 @@ function main(): void {
       .map((s) => s.trim())
       .filter(Boolean);
 
-    if (labelStatus === "verified") verifiedCount += 1;
-    else draftCount += 1;
+    if (labelStatus === "human_verified" || labelStatus === "verified") {
+      verifiedCount += 1;
+    } else {
+      draftCount += 1;
+    }
 
     scenarios.push(row);
   }

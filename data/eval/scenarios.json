@@ -19,7 +19,7 @@
     "expected_deadline": "none",
     "topic": "scope",
     "notes": "Art 3(2)(d) excludes personal service; Art 3(3)(c) refers to Council of Ministers Regulation",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "drafted before evaluation"
   },
   {
@@ -47,7 +47,7 @@
     "expected_deadline": "7 working days for final pay; 3 months for reinstatement; 6 months for termination pay",
     "topic": "dismissed",
     "notes": "Check Art 27 grounds and Art 36/163 deadlines",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "drafted before evaluation"
   },
   {
@@ -73,7 +73,7 @@
     "expected_deadline": "30 consecutive days pre-natal and 90 consecutive days post-natal leave",
     "topic": "pregnancy_maternity",
     "notes": "Art 26(2)(d) prohibits dismissal due to pregnancy",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "drafted before evaluation"
   },
   {
@@ -96,7 +96,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "drafted before evaluation"
   },
   {
@@ -118,7 +118,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "drafted before evaluation"
   },
   {
@@ -140,7 +140,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "drafted before evaluation"
   },
   {
@@ -162,7 +162,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "drafted before evaluation"
   },
   {
@@ -185,7 +185,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "drafted before evaluation"
   },
   {
@@ -207,7 +207,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "drafted before evaluation"
   },
   {
@@ -230,7 +230,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "drafted before evaluation"
   },
   {
@@ -252,7 +252,7 @@
     "expected_deadline": "",
     "topic": "scope",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "drafted before evaluation"
   },
   {
@@ -275,7 +275,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -299,7 +299,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -321,7 +321,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -343,7 +343,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -366,7 +366,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -389,7 +389,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -411,7 +411,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -435,7 +435,7 @@
     "expected_deadline": "",
     "topic": "dismissed",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -460,7 +460,7 @@
     "expected_deadline": "",
     "topic": "unpaid_wages",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -482,7 +482,7 @@
     "expected_deadline": "",
     "topic": "unpaid_wages",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -504,7 +504,7 @@
     "expected_deadline": "",
     "topic": "unpaid_wages",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -526,7 +526,7 @@
     "expected_deadline": "",
     "topic": "unpaid_wages",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -548,7 +548,7 @@
     "expected_deadline": "",
     "topic": "unpaid_wages",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -570,7 +570,7 @@
     "expected_deadline": "",
     "topic": "overtime",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -592,7 +592,7 @@
     "expected_deadline": "",
     "topic": "overtime",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -615,7 +615,7 @@
     "expected_deadline": "",
     "topic": "overtime",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -637,7 +637,7 @@
     "expected_deadline": "",
     "topic": "overtime",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -659,7 +659,7 @@
     "expected_deadline": "",
     "topic": "overtime",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -682,7 +682,7 @@
     "expected_deadline": "",
     "topic": "leave",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -704,7 +704,7 @@
     "expected_deadline": "",
     "topic": "leave",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -726,7 +726,7 @@
     "expected_deadline": "",
     "topic": "leave",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -748,7 +748,7 @@
     "expected_deadline": "",
     "topic": "leave",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -771,7 +771,7 @@
     "expected_deadline": "",
     "topic": "leave",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -795,7 +795,7 @@
     "expected_deadline": "",
     "topic": "resigning",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -817,7 +817,7 @@
     "expected_deadline": "",
     "topic": "resigning",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -839,7 +839,7 @@
     "expected_deadline": "",
     "topic": "resigning",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -861,7 +861,7 @@
     "expected_deadline": "",
     "topic": "resigning",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -883,7 +883,7 @@
     "expected_deadline": "",
     "topic": "pregnancy_maternity",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -905,7 +905,7 @@
     "expected_deadline": "",
     "topic": "pregnancy_maternity",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -927,7 +927,7 @@
     "expected_deadline": "",
     "topic": "pregnancy_maternity",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -949,7 +949,7 @@
     "expected_deadline": "",
     "topic": "injury",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -971,7 +971,7 @@
     "expected_deadline": "",
     "topic": "injury",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -995,7 +995,7 @@
     "expected_deadline": "",
     "topic": "deadlines",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "needs_review",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -1019,7 +1019,7 @@
     "expected_deadline": "",
     "topic": "deadlines",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   },
   {
@@ -1043,7 +1043,7 @@
     "expected_deadline": "",
     "topic": "deadlines",
     "notes": "",
-    "label_status": "draft",
+    "label_status": "ai_checked",
     "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
   }
 ]
