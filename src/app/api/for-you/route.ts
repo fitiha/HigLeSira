@@ -5,7 +5,7 @@ import { computeRelatedArticles } from "@/adapt/related";
 import { assessApplicability } from "@/lib/applicability";
 import type { Article } from "@/lib/chunks";
 import { validateProfile } from "@/lib/profile";
-import { formatChapterDisplay, getChaptersForTopics } from "@/lib/router";
+import { formatChapterDisplay, getSituationChapterMap } from "@/lib/router";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -32,8 +32,17 @@ export async function POST(request: Request) {
       fs.readFileSync(articlesPath, "utf-8")
     ) as Article[];
 
-    const route = getChaptersForTopics(profile.situations, "");
-    const recChapters = new Set(route.chapters);
+    const chapterMap = getSituationChapterMap(articlesPath);
+    const recChapters = new Set<string>();
+    for (const sit of profile.situations) {
+      if (sit === "other") continue;
+      for (const ch of chapterMap[sit] ?? []) {
+        recChapters.add(ch);
+      }
+    }
+    const recChaptersDisplay = Array.from(recChapters).map((c) =>
+      formatChapterDisplay(c)
+    );
 
     const ranked = articles.map((a) => {
       const chDisp = a.chapter ? formatChapterDisplay(a.chapter) : null;
@@ -80,7 +89,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       gate_result: gate.result,
-      recommended_chapters: route.chapters_display,
+      recommended_chapters: recChaptersDisplay,
       articles: ranked,
     });
   } catch (err: unknown) {

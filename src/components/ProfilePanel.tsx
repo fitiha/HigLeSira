@@ -31,7 +31,7 @@ export function ProfilePanel({
       : t("adapt_source_default");
 
   const explanations = explainPipelineAdaptation(userModel, {
-    gateResult: result.gate_result.result,
+    gateResult: result.gate_result?.result ?? "unclear",
     chaptersDisplay: result.chapters_display,
     rulesUsedCount: result.rules_used?.length ?? 0,
   });
