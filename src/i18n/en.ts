@@ -10,7 +10,7 @@ export const en = {
     "The Amharic interface text is machine-translated and may contain errors.",
 
   privacy_notice_api:
-    "Your question is sent to Google's Gemini API to generate the answer. Do not enter names, ID numbers, employer names or other identifying details.",
+    "Your Amharic and English question text is sent to Google's Gemini API to translate and generate the answer. Do not enter names, ID numbers, employer names or other identifying details.",
   privacy_notice_browser:
     "User profiles remain in browser memory only and are never stored or logged on the server.",
 
@@ -118,6 +118,13 @@ export const en = {
   guide_err_generic: "Something went wrong. Please try again.",
   guide_err_rate_limit:
     "The Gemini free-tier rate limit was reached. Please wait a moment and try again.",
+  guide_translate_btn: "Translate & Review",
+  guide_translating_msg: "Translating your question to English…",
+  guide_original_am_label: "Original Amharic question",
+  guide_translated_confirm_label: "Translated question (check that it is correct)",
+  guide_translated_freetext_label: "Translated extra context (check that it is correct)",
+  guide_confirm_run_btn: "Confirm & Check Law",
+  guide_edit_am_btn: "Edit Amharic",
 
   // Profile Options
   wt_regular_employee: "Regular employee (private / enterprise)",
@@ -196,6 +203,13 @@ export const en = {
   result_no_rights_advice_note:
     "Because the Labour Proclamation may not apply here, general rights advice is withheld.",
   result_view_article_btn: "Read Art. {article}",
+  result_am_machine_warning:
+    "Machine translation, may contain errors. Check the article text and the English original.",
+  result_show_english_btn: "Show English original",
+  result_show_amharic_btn: "Show Amharic translation",
+  result_field_fallback_notice:
+    "This part could not be translated reliably and is shown in English.",
+  result_translating_answer: "Translating answer to Amharic…",
 
   // Evidence Drawer
   evidence_eyebrow: "Source Evidence · Article {article}",
