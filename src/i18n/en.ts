@@ -40,17 +40,19 @@ export const en = {
   verification_badge: "All {count} citations checked against the law text",
   verification_details: "{removed} removed · {nonLegal} non-legal items",
   warning_unreviewed_rules:
-    "Contains unreviewed rules that have not yet been verified.",
+    "Includes rules not yet reviewed by a person.",
   warning_auto_checked_rules:
-    "Contains rules checked automatically, not yet reviewed by a person.",
+    "Includes rules checked by computer, not yet reviewed by a person.",
   warning_partly_supported_rules:
-    "Contains rules marked partly supported during automated checks.",
+    "Includes rules marked partly supported during checks.",
 
   // Navigation & Theme
   nav_guide: "Guide",
-  nav_law: "Law Explorer",
+  nav_law: "Law",
   nav_evaluation: "Evaluation",
-  nav_about: "About & Limits",
+  nav_about: "About",
+  nav_more: "More",
+  nav_menu: "Menu",
   nav_dark: "Dark",
   nav_light: "Light",
   nav_switch_to_light: "Switch to light mode",
@@ -65,12 +67,18 @@ export const en = {
     "Every claim is linked to an article of Ethiopia's Labour Proclamation No. 1156/2019 and checked against the parsed law text.",
   home_eyebrow: "Ethiopia · Labour Proclamation No. 1156/2019",
   home_title:
-    "Understand your workplace rights and obligations, article by article.",
+    "Know your Ethiopian workplace rights, linked to the exact law.",
   home_subtitle:
-    "HigLeSira helps workers and small employers in Ethiopia check whether the Labour Proclamation applies to their work, find the exact articles that govern their situation, and see practical next steps with verifiable citations.",
+    "Check if Labour Proclamation No. 1156/2019 covers you, see what to do next, and read the exact article.",
+  home_cta_start: "Start",
   home_cta_guide: "Start Situation Guide",
   home_cta_law: "Browse Law Explorer",
   home_cta_eval: "View Evaluation",
+  home_promise_1: "Personalized to your job and situation",
+  home_promise_2: "Shows the exact article of the law",
+  home_promise_3: "Checks its own citations against the law text",
+  home_disclaimer_short: "Legal information, not legal advice.",
+  home_read_more: "Read more",
   home_card1_title: "1. Personalized Applicability",
   home_card1_body:
     "Before giving any rights summary, HigLeSira checks Articles 2 and 3 against your work type and role to see whether the Proclamation applies or if a separate regulation may exist.",
@@ -112,7 +120,11 @@ export const en = {
   guide_btn_submitting: "Checking law…",
   guide_btn_cancel: "Cancel",
   guide_loading_msg:
-    "Checking applicability, searching relevant articles, and verifying citations…",
+    "Checking if the law applies, finding the right articles, and checking every citation…",
+  guide_not_sure: "Not sure?",
+  guide_details: "Details",
+  privacy_notice_short:
+    "Your question is sent to Google Gemini to translate and answer. Do not share names or IDs.",
   guide_err_empty_question: "Please enter a question about your situation.",
   guide_err_cancelled: "Request cancelled.",
   guide_err_generic: "Something went wrong. Please try again.",
@@ -210,6 +222,31 @@ export const en = {
   result_field_fallback_notice:
     "This part could not be translated reliably and is shown in English.",
   result_translating_answer: "Translating answer to Amharic…",
+  result_see_article: "See the article",
+  result_your_answer: "Your answer",
+  result_what_to_do_next: "What to do next",
+  result_why_accordion: "Why ({count} articles)",
+  result_checklist_accordion: "Full checklist ({count})",
+  result_deadlines_accordion: "Deadlines ({count})",
+  result_who_accordion: "Who to approach ({count})",
+  result_checked_accordion: "How this answer was checked",
+  result_role_accordion: "See the same situation as an {role}",
+  result_find_more_accordion: "Find more in the law",
+  result_report_accordion: "Report a problem",
+  result_combined_notice: "Important notes about this answer",
+  result_notice_details: "Details",
+  result_save_print: "Save / Print checklist",
+  result_ask_another: "Ask another question",
+  result_labour_office_pointer:
+    "For personal advice, contact your local labour office or a legal professional.",
+  result_checked_summary:
+    "{passed} citations checked against the law text ({removed} removed, {nonLegal} general practice items).",
+  result_model_info: "Generated with {model}.",
+  evidence_show_pdf: "Show in the official PDF",
+  evidence_show_text: "Back to English text",
+  law_browse_tree: "Browse by Part and Chapter",
+  eval_plain_summary:
+    "This page compares three ways of answering labour law questions across {n} test cases. HigLeSira (V3) checks whether the law applies first and removes any citation that does not match the law text.",
 
   // Evidence Drawer
   evidence_eyebrow: "Source Evidence · Article {article}",

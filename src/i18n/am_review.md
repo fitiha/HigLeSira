@@ -247,3 +247,49 @@
 | `lookup_pages_label` | p. {pages} | ገጽ {pages} | machine-translated, not yet reviewed |
 | `beyond_title` | Your question may go beyond this explanation. Here is where the law covers it | ጥያቄዎ ከዚህ ማብራሪያ አልፎ ሊሄድ ይችላል። ሕጉ የሚሸፍነው እዚህ ላይ ነው | machine-translated, not yet reviewed |
 | `beyond_subtitle` | These pointers show the closest matching articles in the official proclamation. | እነዚህ ጠቋሚዎች በኦፊሴላዊው አዋጅ ውስጥ በጣም ተዛማጅ የሆኑ አንቀጾችን ያሳያሉ። | machine-translated, not yet reviewed |
+
+## 4. Plain-Language & Declutter Strings (Changed / Added)
+
+| Key | English | Amharic | Status |
+| :--- | :--- | :--- | :--- |
+| `warning_unreviewed_rules` | Includes rules not yet reviewed by a person. | በሰው ያልተገመገሙ ደንቦችን ያካትታል። | changed/new — machine-translated, not yet reviewed |
+| `warning_auto_checked_rules` | Includes rules checked by computer, not yet reviewed by a person. | በኮምፒውተር የተረጋገጡ ነገር ግን ገና በሰው ያልተገመገሙ ደንቦችን ያካትታል። | changed/new — machine-translated, not yet reviewed |
+| `warning_partly_supported_rules` | Includes rules marked partly supported during checks. | በምርመራ ወቅት በከፊል የተደገፉ ተብለው የተለዩ ደንቦችን ያካትታል። | changed/new — machine-translated, not yet reviewed |
+| `nav_law` | Law | ሕግ | changed/new — machine-translated, not yet reviewed |
+| `nav_about` | About | ስለ እኛ | changed/new — machine-translated, not yet reviewed |
+| `nav_more` | More | ተጨማሪ | changed/new — machine-translated, not yet reviewed |
+| `nav_menu` | Menu | ሜኑ | changed/new — machine-translated, not yet reviewed |
+| `home_title` | Know your Ethiopian workplace rights, linked to the exact law. | የኢትዮጵያ የሥራ ቦታ መብቶችዎን ከሕጉ አንቀጽ ጋር በማያያዝ ይወቁ። | changed/new — machine-translated, not yet reviewed |
+| `home_subtitle` | Check if Labour Proclamation No. 1156/2019 covers you, see what to do next, and read the exact article. | የአሠሪና ሠራተኛ ጉዳይ አዋጅ ቁጥር 1156/2011 እንደሚመለከትዎት ያረጋግጡ፣ ቀጣይ እርምጃዎችን ይመልከቱ፣ እና ትክክለኛውን አንቀጽ ያንብቡ። | changed/new — machine-translated, not yet reviewed |
+| `home_cta_start` | Start | ጀምር | changed/new — machine-translated, not yet reviewed |
+| `home_promise_1` | Personalized to your job and situation | ለሥራዎትና ለሁኔታዎት የተዘጋጀ | changed/new — machine-translated, not yet reviewed |
+| `home_promise_2` | Shows the exact article of the law | ትክክለኛውን የሕግ አንቀጽ ያሳያል | changed/new — machine-translated, not yet reviewed |
+| `home_promise_3` | Checks its own citations against the law text | የተጠቀሱ የሕግ ማስረጃዎችን ከሕጉ ጽሑፍ ጋር ያረጋግጣል | changed/new — machine-translated, not yet reviewed |
+| `home_disclaimer_short` | Legal information, not legal advice. | የሕግ መረጃ እንጂ የሕግ ምክር አይደለም። | changed/new — machine-translated, not yet reviewed |
+| `home_read_more` | Read more | ተጨማሪ ያንብቡ | changed/new — machine-translated, not yet reviewed |
+| `guide_loading_msg` | Checking if the law applies, finding the right articles, and checking every citation… | ሕጉ የሚመለከትዎት መሆኑን በማረጋገጥ፣ ተስማሚ አንቀጾችን በመፈለግ እና የሕግ ጥቅሶችን በማረጋገጥ ላይ ይገኛል… | changed/new — machine-translated, not yet reviewed |
+| `guide_not_sure` | Not sure? | እርግጠኛ አይደሉም? | changed/new — machine-translated, not yet reviewed |
+| `guide_details` | Details | ዝርዝሮች | changed/new — machine-translated, not yet reviewed |
+| `privacy_notice_short` | Your question is sent to Google Gemini to translate and answer. Do not share names or IDs. | ጥያቄዎት ለመተርጎምና ለመመለስ ወደ Google Gemini ይላካል፤ ስም ወይም የማንነት መታወቂያ መረጃዎችን አያጋሩ። | changed/new — machine-translated, not yet reviewed |
+| `result_see_article` | See the article | አንቀጹን ይመልከቱ | changed/new — machine-translated, not yet reviewed |
+| `result_your_answer` | Your answer | መልስዎ | changed/new — machine-translated, not yet reviewed |
+| `result_what_to_do_next` | What to do next | ቀጣይ የሚደረጉ እርምጃዎች | changed/new — machine-translated, not yet reviewed |
+| `result_why_accordion` | Why ({count} articles) | ምክንያት ({count} አንቀጾች) | changed/new — machine-translated, not yet reviewed |
+| `result_checklist_accordion` | Full checklist ({count}) | ሙሉ የማረጋገጫ ዝርዝር ({count}) | changed/new — machine-translated, not yet reviewed |
+| `result_deadlines_accordion` | Deadlines ({count}) | የጊዜ ገደቦች ({count}) | changed/new — machine-translated, not yet reviewed |
+| `result_who_accordion` | Who to approach ({count}) | ማንን ማነጋገር እንዳለብዎት ({count}) | changed/new — machine-translated, not yet reviewed |
+| `result_checked_accordion` | How this answer was checked | ይህ መልስ እንዴት እንደተረጋገጠ | changed/new — machine-translated, not yet reviewed |
+| `result_role_accordion` | See the same situation as an {role} | ተመሳሳይ ሁኔታን እንደ {role} ይመልከቱ | changed/new — machine-translated, not yet reviewed |
+| `result_find_more_accordion` | Find more in the law | በሕጉ ውስጥ ተጨማሪ ይፈልጉ | changed/new — machine-translated, not yet reviewed |
+| `result_report_accordion` | Report a problem | ችግር ሪፖርት ያድርጉ | changed/new — machine-translated, not yet reviewed |
+| `result_combined_notice` | Important notes about this answer | ስለዚህ መልስ አስፈላጊ ማስታወሻዎች | changed/new — machine-translated, not yet reviewed |
+| `result_notice_details` | Details | ዝርዝሮች | changed/new — machine-translated, not yet reviewed |
+| `result_save_print` | Save / Print checklist | ዝርዝሩን አስቀምጥ / አትም | changed/new — machine-translated, not yet reviewed |
+| `result_ask_another` | Ask another question | ሌላ ጥያቄ ይጠይቁ | changed/new — machine-translated, not yet reviewed |
+| `result_labour_office_pointer` | For personal advice, contact your local labour office or a legal professional. | ለግል የሕግ ምክር የአካባቢዎን የአሠሪና ሠራተኛ ጉዳይ መሥሪያ ቤት ወይም የሕግ ባለሙያ ያነጋግሩ። | changed/new — machine-translated, not yet reviewed |
+| `result_checked_summary` | {passed} citations checked against the law text ({removed} removed, {nonLegal} general practice items). | {passed} ጥቅሶች ከሕጉ ጽሑፍ ጋር ተረጋግጠዋል ({removed} ተወግደዋል፣ {nonLegal} አጠቃላይ የልማድ አሠራሮች ናቸው)። | changed/new — machine-translated, not yet reviewed |
+| `result_model_info` | Generated with {model}. | በ{model} ተዘጋጅቷል። | changed/new — machine-translated, not yet reviewed |
+| `evidence_show_pdf` | Show in the official PDF | በኦፊሴላዊው PDF ውስጥ አሳይ | changed/new — machine-translated, not yet reviewed |
+| `evidence_show_text` | Back to English text | ወደ እንግሊዝኛ ጽሑፍ ተመለስ | changed/new — machine-translated, not yet reviewed |
+| `law_browse_tree` | Browse by Part and Chapter | በክፍል እና ምዕራፍ ይፈልጉ | changed/new — machine-translated, not yet reviewed |
+| `eval_plain_summary` | This page compares three ways of answering labour law questions across {n} test cases. HigLeSira (V3) checks whether the law applies first and removes any citation that does not match the law text. | ይህ ገጽ በ{n} የፈተና ሁኔታዎች ውስጥ የሠራተኛ ሕግ ጥያቄዎችን ለመመለስ የሚያስችሉ ሦስት መንገዶችን ያወዳድራል። ህግለሥራ (V3) በመጀመሪያ ሕጉ የሚመለከተው መሆኑን ያረጋግጣል፤ እንዲሁም ከሕጉ ጽሑፍ ጋር የማይጣጣም ማንኛውንም የሕግ ጥቅስ ያስወግዳል። | changed/new — machine-translated, not yet reviewed |
