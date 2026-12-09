@@ -384,6 +384,25 @@ export const en = {
   about_limit_5_label: "Regulations and directives not included:",
   about_limit_5_body:
     "Council of Ministers Regulations, Ministry directives, collective agreements, and Federal Supreme Court Cassation decisions are not included.",
+
+  // Personalized Workspace & Context Bar
+  home_personas_heading: "Quick start for your situation",
+  home_persona_worker: "I am a worker",
+  home_persona_worker_desc:
+    "Check rights on dismissal, wages, leave, or overtime",
+  home_persona_employer: "I am an employer",
+  home_persona_employer_desc:
+    "Check legal procedures, notice periods, and obligations",
+  home_persona_domestic: "Domestic / household work",
+  home_persona_domestic_desc: "Check Article 2 & 3 applicability rules",
+  home_workspace_heading: "Your HigLeSira Workspace",
+  home_workspace_tailored: "Tailored for: {summary}",
+  home_workspace_recommended: "Recommended articles for your profile",
+  home_workspace_recent: "Recently opened in this session",
+  home_workspace_continue_guide: "Ask about your situation",
+  home_workspace_open_law: "Browse For You",
+  adapt_tailored_for: "Tailored for: {summary}",
+  adapt_device_mode: "View: {mode}",
 } as const;
 
 export type TranslationKey = keyof typeof en;

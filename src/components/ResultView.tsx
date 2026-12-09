@@ -11,6 +11,7 @@ import {
 import { LookupBox } from "@/components/LookupBox";
 import { PdfPageViewer } from "@/components/PdfPageViewer";
 import { ProfilePanel } from "@/components/ProfilePanel";
+import { TailoredBar } from "@/components/TailoredBar";
 import { useT } from "@/i18n/context";
 import { GENERATION_MODEL, TRANSLATION_MODEL } from "@/lib/config";
 import type { PipelineResult } from "@/lib/generate";
@@ -492,11 +493,14 @@ export function ResultView({
       </section>
 
       {onRerunWithModel && onClearSession && (
-        <ProfilePanel
+        <>
+          <TailoredBar onClear={onClearSession} />
+          <ProfilePanel
           result={result}
           onRerunWithModel={onRerunWithModel}
           onClearSession={onClearSession}
         />
+        </>
       )}
 
       {/* e) Non-applicable / unclear: only quoted provisions, labour office pointer, and PDF highlight */}

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
 import { LookupBox } from "@/components/LookupBox";
+import { TailoredBar } from "@/components/TailoredBar";
 import { useT } from "@/i18n/context";
 import { useAdaptive } from "@/adapt/AdaptiveContext";
-import { toUserProfile } from "@/adapt/userModel";
+import { hasActiveProfile, toUserProfile } from "@/adapt/userModel";
 
 interface ForYouArticleItem {
   article_number: number;
@@ -49,6 +50,18 @@ export default function LawExplorerPage() {
   const { t } = useT();
   const { userModel, session, trackArticle, clearAllSession } = useAdaptive();
   const [tab, setTab] = useState<"all" | "for_you">("all");
+  const [tabAutoSet, setTabAutoSet] = useState(false);
+
+  useEffect(() => {
+    if (tabAutoSet) return;
+    if (hasActiveProfile(userModel)) {
+      const raf = requestAnimationFrame(() => {
+        setTab("for_you");
+        setTabAutoSet(true);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [userModel, tabAutoSet]);
   const [showAllForYou, setShowAllForYou] = useState(false);
   const [forYouData, setForYouData] = useState<ForYouResponse | null>(null);
   const [forYouLoading, setForYouLoading] = useState(false);
@@ -197,6 +210,8 @@ export default function LawExplorerPage() {
           trackArticle(artNum, match?.chapter ?? null);
         }}
       />
+
+      <TailoredBar />
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
         <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">

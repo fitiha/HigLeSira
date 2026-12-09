@@ -303,6 +303,21 @@ export const amMeta: Record<TranslationKey, { status: typeof AM_TRANSLATION_STAT
   about_limit_4_body: { status: AM_TRANSLATION_STATUS },
   about_limit_5_label: { status: AM_TRANSLATION_STATUS },
   about_limit_5_body: { status: AM_TRANSLATION_STATUS },
+  home_personas_heading: { status: AM_TRANSLATION_STATUS },
+  home_persona_worker: { status: AM_TRANSLATION_STATUS },
+  home_persona_worker_desc: { status: AM_TRANSLATION_STATUS },
+  home_persona_employer: { status: AM_TRANSLATION_STATUS },
+  home_persona_employer_desc: { status: AM_TRANSLATION_STATUS },
+  home_persona_domestic: { status: AM_TRANSLATION_STATUS },
+  home_persona_domestic_desc: { status: AM_TRANSLATION_STATUS },
+  home_workspace_heading: { status: AM_TRANSLATION_STATUS },
+  home_workspace_tailored: { status: AM_TRANSLATION_STATUS },
+  home_workspace_recommended: { status: AM_TRANSLATION_STATUS },
+  home_workspace_recent: { status: AM_TRANSLATION_STATUS },
+  home_workspace_continue_guide: { status: AM_TRANSLATION_STATUS },
+  home_workspace_open_law: { status: AM_TRANSLATION_STATUS },
+  adapt_tailored_for: { status: AM_TRANSLATION_STATUS },
+  adapt_device_mode: { status: AM_TRANSLATION_STATUS },
 };
 
 export const am: Dictionary = {
@@ -605,5 +620,20 @@ export const am: Dictionary = {
   "about_limit_4_label": "የአንድ ገምጋሚ ደንቦች:",
   "about_limit_4_body": "በ መረጃ/ደንቦች/ (data/rules/) ውስጥ ያሉት የጊዜ ገደብ እና የፍተሻ ዝርዝር ደንቦች በሰው እስኪገመገሙ ድረስ የማረጋገጫ ደረጃ ይይዛሉ፤ ያልተገመገሙ እና በራስ-ሰር የተፈተሹ ደንቦች በመተግበሪያው ላይ ተለይተው ይታያሉ።",
   "about_limit_5_label": "ደንቦች እና መመሪያዎች አልተካተቱም:",
-  "about_limit_5_body": "የሚኒስትሮች ምክር ቤት ደንቦች፣ የሚኒስቴር መመሪያዎች፣ የጋራ ስምምነቶች እና የፌዴራል ጠቅላይ ፍርድ ቤት የሰበር ውሳኔዎች አልተካተቱም።"
+  "about_limit_5_body": "የሚኒስትሮች ምክር ቤት ደንቦች፣ የሚኒስቴር መመሪያዎች፣ የጋራ ስምምነቶች እና የፌዴራል ጠቅላይ ፍርድ ቤት የሰበር ውሳኔዎች አልተካተቱም።",
+  "home_personas_heading": "ለሁኔታዎ ፈጣን መጀመሪያ",
+  "home_persona_worker": "ሠራተኛ ነኝ",
+  "home_persona_worker_desc": "ስለ ስንብት፣ ደመወዝ፣ ፈቃድ ወይም ትርፍ ሰዓት መብቶችዎን ይመልከቱ",
+  "home_persona_employer": "አሠሪ ነኝ",
+  "home_persona_employer_desc": "የህግ ሂደቶችን፣ የማስጠንቀቂያ ጊዜን እና ግዴታዎችን ይመልከቱ",
+  "home_persona_domestic": "የቤት ውስጥ ሠራተኛ",
+  "home_persona_domestic_desc": "የአንቀጽ 2 እና 3 ተፈጻሚነት ደንቦችን ይመልከቱ",
+  "home_workspace_heading": "የእርስዎ ህግ ለሥራ የስራ ቦታ",
+  "home_workspace_tailored": "ለእርስዎ የተዘጋጀ: {summary}",
+  "home_workspace_recommended": "ለመገለጫዎ የተመከሩ አንቀጾች",
+  "home_workspace_recent": "በዚህ ክፍለ ጊዜ በቅርቡ የከፈቷቸው",
+  "home_workspace_continue_guide": "ስለ ሁኔታዎ ይጠይቁ",
+  "home_workspace_open_law": "ለእርስዎ የተመረጡትን ያስሱ",
+  "adapt_tailored_for": "ለእርስዎ የተዘጋጀ: {summary}",
+  "adapt_device_mode": "እይታ: {mode}"
 };

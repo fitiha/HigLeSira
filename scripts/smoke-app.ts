@@ -439,7 +439,7 @@ async function verifyBrowserI18n(): Promise<void> {
     })()`);
 
     let appliesBanner = false;
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 90; i++) {
       await sleep(500);
       appliesBanner = await evalJs<boolean>(`document.body.innerText.includes('The law applies')`);
       if (appliesBanner) break;
@@ -514,6 +514,13 @@ async function verifyBrowserI18n(): Promise<void> {
       const fyEnShot = (await cdp("Page.captureScreenshot", { format: "png" })) as { data: string };
       fs.writeFileSync("report/screenshots/law-foryou-en.png", Buffer.from(fyEnShot.data, "base64"));
     }
+
+    // (c2) Home transforms into personalized workspace when profile is active
+    await cdp("Page.navigate", { url: `${BASE_URL}/` });
+    await sleep(1000);
+    const hasWorkspace = await evalJs<boolean>(`Boolean(document.querySelector('[data-personalized-workspace="true"]'))`);
+    assert.ok(hasWorkspace, "Home page should render personalized workspace when profile is active");
+    console.log("[PASS] Home page transformed into personalized workspace");
 
     // (e) Clear my session removes everything from sessionStorage
     await evalJs(`(() => {

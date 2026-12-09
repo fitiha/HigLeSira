@@ -131,3 +131,22 @@ export function explainPipelineAdaptation(
   });
   return items;
 }
+
+export function hasActiveProfile(model: AdaptiveUserModel): boolean {
+  return (
+    model.role.source !== "default" ||
+    model.work_type.source !== "default" ||
+    model.contract_type.source !== "default" ||
+    model.tenure.source !== "default" ||
+    model.situations.source !== "default"
+  );
+}
+
+export function formatProfileSummary(model: AdaptiveUserModel): string {
+  const roleLabel = model.role.value === "employer" ? "Employer" : "Worker";
+  const workLabel = model.work_type.value.replace(/_/g, " ");
+  const sits = model.situations.value
+    .map((s) => s.replace(/_/g, " "))
+    .join(", ");
+  return `${roleLabel} · ${workLabel}${sits ? ` · ${sits}` : ""}`;
+}
