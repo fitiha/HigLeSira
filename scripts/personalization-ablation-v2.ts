@@ -206,8 +206,8 @@ function collectAllowedRuleArticles(
   ruleArticlesMap: Map<string, number[]>
 ): Set<number> {
   const allowed = new Set<number>(res.retrieved_articles ?? []);
-  for (const id of res.rules_used ?? []) {
-    for (const art of ruleArticlesMap.get(id) ?? []) {
+  for (const rule of res.rules_used ?? []) {
+    for (const art of ruleArticlesMap.get(rule.id) ?? []) {
       allowed.add(art);
     }
   }

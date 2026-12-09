@@ -67,7 +67,8 @@ export function computeRelatedArticles(
   for (const art of articles) {
     if (
       art.chapter &&
-      targetChapters.has(art.chapter) &&
+      (targetChapters.has(art.chapter) ||
+        targetChapters.has(formatChapterDisplay(art.chapter))) &&
       !seedSet.has(art.article_number) &&
       !added.has(art.article_number)
     ) {

@@ -782,6 +782,7 @@ export default function GuidePage() {
       {/* Adaptive Follow-up / Screening Questions (at most 3, each skippable) */}
       {!result && showFollowups && !isBusy && (
         <div
+          id="adapt-followups"
           data-adapt-followups="true"
           className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-5"
         >
@@ -873,6 +874,7 @@ export default function GuidePage() {
               {t("guide_btn_back")}
             </button>
             <button
+              id="adapt-followup-submit"
               type="button"
               onClick={handleConfirmFollowups}
               className="min-h-[44px] rounded-lg bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
@@ -943,8 +945,13 @@ export default function GuidePage() {
             setStep(1);
           }}
           onOpenEvidence={(article, sub, tab) => {
-            trackArticle(article, null);
             setEvidenceTarget({ article, sub, tab: tab ?? "text" });
+            fetch(`/api/article/${article}`)
+              .then((r) => (r.ok ? r.json() : null))
+              .then((d) =>
+                trackArticle(article, d?.chapter_display ?? d?.chapter ?? null)
+              )
+              .catch(() => trackArticle(article, null));
           }}
           onAskAnother={() => {
             setResult(null);
