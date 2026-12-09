@@ -293,3 +293,35 @@
 | `evidence_show_text` | Back to English text | ወደ እንግሊዝኛ ጽሑፍ ተመለስ | changed/new — machine-translated, not yet reviewed |
 | `law_browse_tree` | Browse by Part and Chapter | በክፍል እና ምዕራፍ ይፈልጉ | changed/new — machine-translated, not yet reviewed |
 | `eval_plain_summary` | This page compares three ways of answering labour law questions across {n} test cases. HigLeSira (V3) checks whether the law applies first and removes any citation that does not match the law text. | ይህ ገጽ በ{n} የፈተና ሁኔታዎች ውስጥ የሠራተኛ ሕግ ጥያቄዎችን ለመመለስ የሚያስችሉ ሦስት መንገዶችን ያወዳድራል። ህግ ለሥራ (V3) በመጀመሪያ ሕጉ የሚመለከተው መሆኑን ያረጋግጣል፤ እንዲሁም ከሕጉ ጽሑፍ ጋር የማይጣጣም ማንኛውንም የሕግ ጥቅስ ያስወግዳል። | changed/new — machine-translated, not yet reviewed |
+
+## 5. Adaptive Follow-Ups, Profile Panel & For-You Tab Strings
+
+| Key | English | Amharic | Status |
+| :--- | :--- | :--- | :--- |
+| `adapt_followup_title` | Quick follow-up questions (optional) | ፈጣን የክትትል ጥያቄዎች (አማራጭ) | machine-translated, not yet reviewed |
+| `adapt_followup_skip` | Skip | እለፍ | machine-translated, not yet reviewed |
+| `adapt_followup_yes` | Yes | አዎ | machine-translated, not yet reviewed |
+| `adapt_followup_no` | No | አይ | machine-translated, not yet reviewed |
+| `adapt_followup_continue` | Continue to answer | መልስ ወደ መስጠት ቀጥል | machine-translated, not yet reviewed |
+| `adapt_source_stated` | stated by user | በተጠቃሚው የተገለጸ | machine-translated, not yet reviewed |
+| `adapt_source_inferred` | inferred from answers | ከመልሶች የተወሰደ | machine-translated, not yet reviewed |
+| `adapt_source_default` | default | ነባሪ | machine-translated, not yet reviewed |
+| `adapt_profile_btn` | Your profile & why | መገለጫዎ እና ምክንያቱ | machine-translated, not yet reviewed |
+| `adapt_profile_title` | Your current profile | የአሁኑ መገለጫዎ | machine-translated, not yet reviewed |
+| `adapt_why_btn` | Why am I seeing this? | ይህ ለምን ይታየኛል? | machine-translated, not yet reviewed |
+| `adapt_apply_rerun` | Update & re-run | አዘምን እና እንደገና አስኪድ | machine-translated, not yet reviewed |
+| `adapt_clear_session` | Clear my session | ክፍለ-ጊዜዬን አጽዳ | machine-translated, not yet reviewed |
+| `adapt_export_trace` | Export my session trace | የክፍለ-ጊዜ ታሪክን ወደ ውጭ ላክ | machine-translated, not yet reviewed |
+| `adapt_reordered_notice` | Sections were reordered based on what you opened most. | ክፍሎች አብዛኛውን ጊዜ ከከፈቱት አንጻር እንደገና ተደርድረዋል። | machine-translated, not yet reviewed |
+| `adapt_chapter_suggestion` | Suggested from {chapter} (opened {count} times): | ከ{chapter} የተጠቆመ ({count} ጊዜ ተከፍቷል)፦ | machine-translated, not yet reviewed |
+| `adapt_detail_inferred_notice` | Switched to detailed view after repeated expansions. | ተደጋጋሚ ዝርዝሮችን ከተመለከቱ በኋላ ወደ ዝርዝር እይታ ተቀይሯል። | machine-translated, not yet reviewed |
+| `adapt_undo` | Undo | ወደ ነበረበት መልስ | machine-translated, not yet reviewed |
+| `adapt_related_articles` | Related articles | ተዛማጅ አንቀጾች | machine-translated, not yet reviewed |
+| `law_tab_all` | All articles | ሁሉም አንቀጾች | machine-translated, not yet reviewed |
+| `law_tab_for_you` | For you | ለእርስዎ | machine-translated, not yet reviewed |
+| `law_show_all_toggle` | Show all | ሁሉንም አሳይ | machine-translated, not yet reviewed |
+| `law_opened_badge` | Opened | ተከፍቷል | machine-translated, not yet reviewed |
+| `law_tier_recommended` | Recommended | የተመከረ | machine-translated, not yet reviewed |
+| `law_tier_maybe` | Maybe | ምናልባት | machine-translated, not yet reviewed |
+| `law_tier_not_relevant` | Probably not relevant | ምናልባት ተዛማጅ አይደለም | machine-translated, not yet reviewed |
+| `law_for_you_hint` | Ranked for your current session profile. Complete the Guide to personalize further. | በአሁኑ የክፍለ-ጊዜ መገለጫዎ መሠረት የተደረደረ። የበለጠ ግላዊ ለማድረግ መመሪያውን ያጠናቅቁ። | machine-translated, not yet reviewed |
