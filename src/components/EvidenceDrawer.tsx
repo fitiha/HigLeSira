@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useT } from "@/i18n/context";
 
 interface SubArticle {
   number: string;
@@ -35,6 +36,7 @@ export function EvidenceDrawer({
   highlightSubArticle,
   onClose,
 }: EvidenceDrawerProps) {
+  const { t } = useT();
   const [fetched, setFetched] = useState<{
     num: number;
     article: ArticleDetail | null;
@@ -46,7 +48,7 @@ export function EvidenceDrawer({
     let cancelled = false;
     fetch(`/api/article/${articleNumber}`)
       .then(async (res) => {
-        if (!res.ok) throw new Error(`Article ${articleNumber} not found.`);
+        if (!res.ok) throw new Error("not_found");
         return (await res.json()) as ArticleDetail;
       })
       .then((data) => {
@@ -60,14 +62,16 @@ export function EvidenceDrawer({
             num: articleNumber,
             article: null,
             error:
-              err instanceof Error ? err.message : "Failed to load article.",
+              err instanceof Error && err.message === "not_found"
+                ? t("evidence_not_found", { article: articleNumber })
+                : t("evidence_failed"),
           });
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [articleNumber]);
+  }, [articleNumber, t]);
 
   if (articleNumber === null) return null;
 
@@ -79,23 +83,26 @@ export function EvidenceDrawer({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-end justify-end bg-black/40 backdrop-blur-[1px] md:items-stretch"
+      className="no-print fixed inset-0 z-50 flex items-end justify-end bg-black/45 backdrop-blur-[1px] md:items-stretch"
       role="dialog"
       aria-modal="true"
-      aria-label={`Evidence for Article ${articleNumber}`}
+      aria-label={t("evidence_eyebrow", { article: articleNumber })}
       onClick={onClose}
     >
       <div
-        className="w-full max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl md:h-full md:max-h-full md:w-[480px] md:rounded-none md:border-l md:border-t-0 sm:p-6"
+        className="w-full max-h-[84vh] overflow-y-auto rounded-t-2xl border-t border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl md:h-full md:max-h-full md:w-[500px] md:rounded-none md:border-l md:border-t-0 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
-          <div>
+          <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Source Evidence · Article {articleNumber}
+              {t("evidence_eyebrow", { article: articleNumber })}
             </p>
             {article && (
-              <h2 className="mt-1 text-lg font-bold text-[var(--foreground)]">
+              <h2
+                lang="en"
+                className="text-lg font-bold text-[var(--foreground)]"
+              >
                 {article.title}
               </h2>
             )}
@@ -103,38 +110,51 @@ export function EvidenceDrawer({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close evidence panel"
-            className="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
+            aria-label={t("evidence_close")}
+            className="min-h-[36px] rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            Close
+            {t("evidence_close")}
           </button>
         </div>
 
+        <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]/60 px-3 py-2 text-xs text-[var(--muted)]">
+          {t("law_text_english_note")}
+        </p>
+
         {loading && (
-          <p className="mt-6 text-sm text-[var(--muted)]">Loading article text…</p>
+          <div className="mt-6 space-y-3" aria-busy="true" aria-label={t("evidence_loading")}>
+            <div className="h-4 w-3/4 animate-pulse rounded bg-[var(--surface-muted)]" />
+            <div className="h-20 w-full animate-pulse rounded-lg bg-[var(--surface-muted)]" />
+            <div className="h-20 w-full animate-pulse rounded-lg bg-[var(--surface-muted)]" />
+          </div>
         )}
         {error && (
-          <p className="mt-6 text-sm text-rose-600 dark:text-rose-400">{error}</p>
+          <p className="mt-6 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+            {error}
+          </p>
         )}
 
         {article && !loading && (
           <div className="mt-4 space-y-4">
-            <div className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--muted)] space-y-0.5">
+            <div
+              lang="en"
+              className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--muted)] space-y-0.5"
+            >
               {article.part && <div>{article.part}</div>}
               {article.chapter_display && <div>{article.chapter_display}</div>}
             </div>
 
             {article.sub_articles.length > 0 ? (
-              <div className="space-y-3">
+              <div lang="en" className="space-y-3">
                 {article.sub_articles.map((sub) => {
                   const isHighlighted = targetSub === sub.number;
                   return (
                     <div
                       key={sub.number}
-                      className={`rounded-lg border p-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                      className={`rounded-lg border p-3.5 text-sm leading-relaxed whitespace-pre-wrap transition-colors ${
                         isHighlighted
                           ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--foreground)]"
-                          : "border-transparent bg-transparent text-[var(--foreground)]"
+                          : "border-[var(--border)]/60 bg-transparent text-[var(--foreground)]"
                       }`}
                     >
                       <span className="font-semibold text-[var(--accent)]">
@@ -146,7 +166,10 @@ export function EvidenceDrawer({
                 })}
               </div>
             ) : (
-              <div className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--foreground)]">
+              <div
+                lang="en"
+                className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--foreground)]"
+              >
                 {article.text}
               </div>
             )}
@@ -154,9 +177,11 @@ export function EvidenceDrawer({
             <div className="border-t border-[var(--border)] pt-3">
               <Link
                 href={`/law/${article.article_number}`}
-                className="text-xs font-medium text-[var(--accent)] hover:underline"
+                className="inline-flex min-h-[36px] items-center text-xs font-semibold text-[var(--accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
               >
-                Open Article {article.article_number} in Law Explorer →
+                {t("evidence_open_explorer", {
+                  article: article.article_number,
+                })}
               </Link>
             </div>
           </div>

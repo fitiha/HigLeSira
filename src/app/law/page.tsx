@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useT } from "@/i18n/context";
 
 interface SearchArticleItem {
   article_number: number;
@@ -25,6 +26,7 @@ interface ArticleDetail {
 }
 
 export default function LawExplorerPage() {
+  const { t } = useT();
   const [allArticles, setAllArticles] = useState<SearchArticleItem[]>([]);
   const [results, setResults] = useState<SearchArticleItem[]>([]);
   const [query, setQuery] = useState("");
@@ -106,14 +108,16 @@ export default function LawExplorerPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-          Law Explorer
+          {t("law_eyebrow")}
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-          Labour Proclamation No. 1156/2019
+          {t("law_title")}
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Browse by part and chapter, or search all 193 articles using keyword,
-          meaning-based, or hybrid search.
+          {t("law_subtitle")}
+        </p>
+        <p className="mt-2 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]/60 px-3 py-2 text-xs text-[var(--muted)]">
+          {t("law_text_english_note")}
         </p>
       </div>
 
@@ -130,15 +134,15 @@ export default function LawExplorerPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search articles (e.g. annual leave, probation, severance)…"
-            className="min-w-[220px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none"
+            placeholder={t("law_search_placeholder")}
+            className="min-h-[42px] min-w-[220px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           />
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            className="min-h-[42px] rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
           >
-            {loading ? "Searching…" : "Search"}
+            {loading ? t("law_searching") : t("law_search_btn")}
           </button>
         </div>
 
@@ -146,9 +150,9 @@ export default function LawExplorerPage() {
           <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5">
             {(
               [
-                ["hybrid", "Hybrid"],
-                ["keyword", "Keyword (BM25)"],
-                ["vector", "Meaning (Vector)"],
+                ["hybrid", t("law_mode_hybrid")],
+                ["keyword", t("law_mode_bm25")],
+                ["vector", t("law_mode_vector")],
               ] as const
             ).map(([m, label]) => (
               <button
@@ -158,7 +162,7 @@ export default function LawExplorerPage() {
                   setMode(m);
                   if (query.trim()) runSearch(query, m, partFilter, chapterFilter);
                 }}
-                className={`rounded-md px-2.5 py-1 font-medium ${
+                className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium ${
                   mode === m
                     ? "bg-[var(--accent)] text-white"
                     : "text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -170,7 +174,7 @@ export default function LawExplorerPage() {
           </div>
 
           <select
-            aria-label="Filter by Part"
+            aria-label={t("law_all_parts")}
             value={partFilter}
             onChange={(e) => {
               const p = e.target.value;
@@ -178,9 +182,9 @@ export default function LawExplorerPage() {
               setChapterFilter("");
               runSearch(query, mode, p, "");
             }}
-            className="max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+            className="min-h-[34px] max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
           >
-            <option value="">All Parts</option>
+            <option value="">{t("law_all_parts")}</option>
             {parts.map((p) => (
               <option key={p} value={p}>
                 {p}
@@ -189,16 +193,16 @@ export default function LawExplorerPage() {
           </select>
 
           <select
-            aria-label="Filter by Chapter"
+            aria-label={t("law_all_chapters")}
             value={chapterFilter}
             onChange={(e) => {
               const c = e.target.value;
               setChapterFilter(c);
               runSearch(query, mode, partFilter, c);
             }}
-            className="max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+            className="min-h-[34px] max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
           >
-            <option value="">All Chapters</option>
+            <option value="">{t("law_all_chapters")}</option>
             {chapters.map(([raw, disp]) => (
               <option key={raw} value={raw}>
                 {disp}
@@ -218,7 +222,7 @@ export default function LawExplorerPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-2 max-h-[65vh] overflow-y-auto pr-1">
           <p className="text-xs font-medium text-[var(--muted)]">
-            Showing {results.length} article{results.length === 1 ? "" : "s"}
+            {t("law_results_heading", { count: results.length })}
           </p>
           {results.map((item) => {
             const active = selectedNum === item.article_number;
@@ -226,6 +230,7 @@ export default function LawExplorerPage() {
               <button
                 key={item.article_number}
                 type="button"
+                lang="en"
                 onClick={() => setSelectedNum(item.article_number)}
                 className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
                   active
@@ -258,7 +263,10 @@ export default function LawExplorerPage() {
 
         <div className="lg:col-span-7">
           {selectedArticle ? (
-            <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
+            <article
+              lang="en"
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4"
+            >
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[var(--accent)]">

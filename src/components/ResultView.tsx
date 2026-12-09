@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/i18n/context";
 import type { PipelineResult } from "@/lib/generate";
 import type { Role } from "@/lib/profile";
 
@@ -41,7 +42,6 @@ function computeDeadlineFromQuote(
     ninety: 90,
   };
 
-  // Match explicit day counts (calendar/consecutive or working days)
   const dayMatch = q.match(
     /\b(\d+|one|two|three|six|seven|fifteen|thirty|sixty|ninety)\s+(?:consecutive\s+|working\s+)?days?\b/
   );
@@ -56,7 +56,7 @@ function computeDeadlineFromQuote(
         while (added < n) {
           target.setDate(target.getDate() + 1);
           const dow = target.getDay();
-          if (dow !== 0) added += 1; // Sun off; working days approximation
+          if (dow !== 0) added += 1;
         }
         return {
           dateStr: target.toISOString().slice(0, 10),
@@ -71,10 +71,7 @@ function computeDeadlineFromQuote(
     }
   }
 
-  // Match explicit month counts
-  const monthMatch = q.match(
-    /\b(\d+|one|two|three|six)\s+months?\b/
-  );
+  const monthMatch = q.match(/\b(\d+|one|two|three|six)\s+months?\b/);
   if (monthMatch) {
     const rawN = monthMatch[1];
     const n = /^\d+$/.test(rawN) ? Number(rawN) : wordNums[rawN];
@@ -88,7 +85,6 @@ function computeDeadlineFromQuote(
     }
   }
 
-  // Match explicit year counts
   const yearMatch = q.match(/\b(\d+|one)\s+year\b/);
   if (yearMatch) {
     const rawN = yearMatch[1];
@@ -106,6 +102,55 @@ function computeDeadlineFromQuote(
   return null;
 }
 
+function BannerIcon({ applies }: { applies: "yes" | "unclear" | "no" }) {
+  if (applies === "yes") {
+    return (
+      <svg
+        className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fillRule="evenodd"
+          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+          clipRule="evenodd"
+        />
+      </svg>
+    );
+  }
+  if (applies === "unclear") {
+    return (
+      <svg
+        className="h-5 w-5 shrink-0 text-amber-800 dark:text-amber-300"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fillRule="evenodd"
+          d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z"
+          clipRule="evenodd"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      className="h-5 w-5 shrink-0 text-rose-700 dark:text-rose-300"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
 export function ResultView({
   result,
   role,
@@ -113,10 +158,12 @@ export function ResultView({
   onSwitchRole,
   onOpenEvidence,
 }: ResultViewProps) {
+  const { t } = useT();
   const [eventDate, setEventDate] = useState("");
   const [reportOpen, setReportOpen] = useState(false);
   const [reportIssue, setReportIssue] = useState("Incorrect citation");
   const [copied, setCopied] = useState(false);
+
   const {
     answer,
     verifier_report,
@@ -151,47 +198,56 @@ export function ResultView({
 
   const bannerStyles =
     answer.applies === "yes"
-      ? "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100"
+      ? "border-emerald-400 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100"
       : answer.applies === "unclear"
-      ? "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
-      : "border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-100";
+      ? "border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100"
+      : "border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/50 dark:text-rose-100";
 
   const bannerTitle =
     answer.applies === "yes"
-      ? "The law applies"
+      ? t("banner_applies_yes")
       : answer.applies === "unclear"
-      ? "Unclear, check with the labour office"
-      : "The law does not apply to this situation";
+      ? t("banner_applies_unclear")
+      : t("banner_applies_no");
 
   const otherRole: Role = role === "worker" ? "employer" : "worker";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-4">
       {/* Applicability Banner */}
       <section className={`rounded-xl border p-5 ${bannerStyles}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold">{bannerTitle}</h2>
-          <span className="rounded-full border border-current/25 px-2.5 py-0.5 text-xs font-medium uppercase">
+          <div className="flex items-center gap-2.5">
+            <BannerIcon applies={answer.applies} />
+            <h2 className="text-lg font-bold">{bannerTitle}</h2>
+          </div>
+          <span
+            lang="en"
+            className="rounded-full border border-current/30 px-2.5 py-0.5 text-xs font-semibold uppercase"
+          >
             {answer.applies}
           </span>
         </div>
-        <p className="mt-2 text-sm leading-relaxed">{answer.summary}</p>
+        <p lang="en" className="mt-2.5 text-sm leading-relaxed">
+          {answer.summary}
+        </p>
 
         {!isApplicable && answer.key_points.length > 0 && (
-          <div className="mt-4 space-y-2 border-t border-current/15 pt-3">
-            <p className="text-xs font-semibold uppercase tracking-wide opacity-80">
-              Quoted Provisions
+          <div className="mt-4 space-y-2.5 border-t border-current/15 pt-3">
+            <p className="text-xs text-current/80">
+              {t("law_text_english_note")}
             </p>
             {answer.key_points.map((kp, i) => (
               <div
                 key={i}
-                className="rounded-lg bg-white/60 p-3 text-xs dark:bg-black/25"
+                lang="en"
+                className="rounded-lg bg-white/75 p-3 text-xs text-neutral-900 dark:bg-black/30 dark:text-neutral-100"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onOpenEvidence(kp.article, kp.sub_article)}
-                    className="inline-flex items-center rounded-md bg-[var(--accent)] px-2 py-0.5 font-mono text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+                    className="inline-flex min-h-[30px] items-center rounded-md bg-[var(--accent)] px-2.5 py-1 font-mono text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     {formatChipLabel(kp.article, kp.sub_article)}
                   </button>
@@ -205,7 +261,6 @@ export function ResultView({
         )}
       </section>
 
-      {/* For non-"applies" results, do NOT show rights advice, checklists, or deadlines */}
       {isApplicable && (
         <>
           {/* Controls bar: Verification Badge, Role Switch, Print */}
@@ -213,12 +268,15 @@ export function ResultView({
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
                 <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
-                All {verifier_report.passed_citations} citations checked against
-                the law text
+                {t("verification_badge", {
+                  count: verifier_report.passed_citations,
+                })}
               </div>
               <p className="text-xs text-[var(--muted)]">
-                Removed by verifier: {verifier_report.removed_count} · Non-legal
-                items: {verifier_report.non_legal_items}
+                {t("verification_details", {
+                  removed: verifier_report.removed_count,
+                  nonLegal: verifier_report.non_legal_items,
+                })}
               </p>
             </div>
 
@@ -227,63 +285,55 @@ export function ResultView({
                 type="button"
                 disabled={switchingRole}
                 onClick={() => onSwitchRole(otherRole)}
-                className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--accent)] disabled:opacity-50"
+                className="min-h-[38px] rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 {switchingRole
-                  ? "Switching role…"
-                  : `View as ${otherRole === "employer" ? "Employer" : "Worker"}`}
+                  ? t("result_switching_role", { role: otherRole })
+                  : otherRole === "employer"
+                  ? t("result_switch_to_employer")
+                  : t("result_switch_to_worker")}
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+                className="min-h-[38px] rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
-                Print / Save as PDF
+                {t("result_print_btn")}
               </button>
             </div>
           </div>
 
           {has_unreviewed_rules && (
             <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-950 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-200">
-              <span className="font-semibold">
-                Contains unreviewed rules:
-              </span>{" "}
-              Some rules used in this response have not yet been checked or
-              reviewed. Verify directly against the cited articles.
+              {t("warning_unreviewed_rules")}
             </div>
           )}
 
           {!has_unreviewed_rules && has_auto_checked_only_rules && (
             <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-              <span className="font-semibold">
-                Checked automatically, not yet reviewed by a person:
-              </span>{" "}
-              The matching time-limit or checklist rules were checked
-              automatically against the law text and are awaiting human review.
+              {t("warning_auto_checked_rules")}
             </div>
           )}
 
           {has_partly_supported_rules && (
             <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-              <span className="font-semibold">
-                Partly supported rule included:
-              </span>{" "}
-              At least one matched rule was flagged as partly supported during
-              automated verification; check the cited article text directly.
+              {t("warning_partly_supported_rules")}
             </div>
           )}
+
+          <p className="text-xs text-[var(--muted)]">
+            {t("law_text_english_note")}
+          </p>
 
           {/* Key Points with clickable article chips */}
           <section className="print-break-inside-avoid rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
             <h3 className="text-base font-semibold">
-              Key Points ({role === "worker" ? "Worker Rights" : "Employer Obligations"})
+              {t("result_key_points_heading")}
             </h3>
             {answer.key_points.length === 0 ? (
-              <p className="text-sm text-[var(--muted)]">
-                No verified citations were available for this question.
-              </p>
+              <p className="text-sm text-[var(--muted)]">—</p>
             ) : (
-              <ul className="space-y-3">
+              <ul lang="en" className="space-y-3">
                 {answer.key_points.map((kp, i) => (
                   <li
                     key={i}
@@ -298,7 +348,7 @@ export function ResultView({
                         onClick={() =>
                           onOpenEvidence(kp.article, kp.sub_article)
                         }
-                        className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors"
+                        className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                       >
                         {formatChipLabel(kp.article, kp.sub_article)}
                       </button>
@@ -312,94 +362,79 @@ export function ResultView({
             )}
           </section>
 
-          {/* Checklist grouped into What to document, Who to approach, Deadlines */}
+          {/* Checklist */}
           <section className="print-break-inside-avoid rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
-            <h3 className="text-base font-semibold">Action Checklist</h3>
+            <h3 className="text-base font-semibold">
+              {t("result_checklist_heading")}
+            </h3>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3 print:grid-cols-3">
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  What to Document
+                  {t("result_checklist_heading")}
                 </h4>
                 <ul className="mt-2 space-y-2 text-sm">
-                  {answer.checklist.length === 0 ? (
-                    <li className="text-xs text-[var(--muted)]">
-                      No specific checklist items returned.
-                    </li>
-                  ) : (
-                    answer.checklist.map((chk, idx) => (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                      >
-                        <span>{chk.item}</span>
-                        {chk.article ? (
-                          <button
-                            type="button"
-                            onClick={() => onOpenEvidence(chk.article!)}
-                            className="ml-1.5 inline-block font-mono font-semibold text-[var(--accent)] hover:underline"
-                          >
-                            [Art. {chk.article}]
-                          </button>
-                        ) : (
-                          <span className="mt-1 block text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                            General practice, not stated in the law
-                          </span>
-                        )}
-                      </li>
-                    ))
-                  )}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  Who to Approach
-                </h4>
-                <ul className="mt-2 space-y-2 text-sm">
-                  {answer.who_to_approach.length === 0 ? (
-                    <li className="text-xs text-[var(--muted)]">
-                      Check with your local labour office.
-                    </li>
-                  ) : (
-                    answer.who_to_approach.map((w, idx) => (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                      >
-                        {w}
-                      </li>
-                    ))
-                  )}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  Deadlines
-                </h4>
-                <ul className="mt-2 space-y-2 text-sm">
-                  {answer.deadlines.length === 0 ? (
-                    <li className="text-xs text-[var(--muted)]">
-                      No deadlines cited for this query.
-                    </li>
-                  ) : (
-                    answer.deadlines.map((d, idx) => (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                      >
-                        <span>{d.text}</span>{" "}
+                  {answer.checklist.map((chk, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
+                    >
+                      <span lang="en">{chk.item}</span>
+                      {chk.article ? (
                         <button
                           type="button"
-                          onClick={() => onOpenEvidence(d.article)}
-                          className="font-mono font-semibold text-[var(--accent)] hover:underline"
+                          lang="en"
+                          onClick={() => onOpenEvidence(chk.article!)}
+                          className="ml-1.5 inline-block font-mono font-semibold text-[var(--accent)] hover:underline"
                         >
-                          [Art. {d.article}]
+                          [Art. {chk.article}]
                         </button>
-                      </li>
-                    ))
-                  )}
+                      ) : (
+                        <span className="mt-1 block text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                          {t("result_general_practice_badge")}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+                  {t("result_who_to_approach_heading")}
+                </h4>
+                <ul lang="en" className="mt-2 space-y-2 text-sm">
+                  {answer.who_to_approach.map((w, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
+                    >
+                      {w}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+                  {t("result_deadlines_heading")}
+                </h4>
+                <ul lang="en" className="mt-2 space-y-2 text-sm">
+                  {answer.deadlines.map((d, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
+                    >
+                      <span>{d.text}</span>{" "}
+                      <button
+                        type="button"
+                        onClick={() => onOpenEvidence(d.article)}
+                        className="font-mono font-semibold text-[var(--accent)] hover:underline"
+                      >
+                        [Art. {d.article}]
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -409,108 +444,105 @@ export function ResultView({
           <section className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-semibold">Deadline Helper</h3>
+                <h3 className="text-base font-semibold">
+                  {t("result_deadline_helper_heading")}
+                </h3>
                 <p className="text-xs text-[var(--muted)]">
-                  Enter an event date (e.g. termination or due date). Exact
-                  dates are computed only for verified rules with explicit
-                  numerical periods; unverified or non-numerical rules link to
-                  the article.
+                  {t("result_deadline_helper_desc")}
                 </p>
               </div>
               <input
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                aria-label="Event date for deadline calculation"
-                className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm"
+                aria-label={t("result_deadline_event_label")}
+                className="min-h-[38px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm"
               />
             </div>
 
             {eventDate && (
               <div className="space-y-2 pt-2">
-                {(rules_used ?? []).filter((r) => r.id.startsWith("tl_")).length ===
-                0 ? (
-                  <p className="text-xs text-[var(--muted)]">
-                    No time-limit rules matched this scenario.
-                  </p>
-                ) : (
-                  (rules_used ?? [])
-                    .filter((r) => r.id.startsWith("tl_"))
-                    .map((r) => {
-                      const canCompute =
-                        r.verified_level === "auto_checked" ||
-                        r.verified_level === "human_verified";
-                      const computed = canCompute
-                        ? computeDeadlineFromQuote(eventDate, r.source_quote)
-                        : null;
-                      return (
-                        <div
-                          key={r.id}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
-                        >
-                          <div>
-                            <span className="font-semibold">{r.outcome}</span>{" "}
-                            <span className="text-[var(--muted)]">
-                              — {r.article_refs.join(", ")}
-                            </span>
-                            {computed && (
-                              <span className="ml-2 font-mono text-[var(--accent)]">
-                                ({computed.formula} → {computed.dateStr})
-                              </span>
-                            )}
-                          </div>
-                          <span className="font-medium text-amber-700 dark:text-amber-300">
-                            {computed
-                              ? r.verified_level === "human_verified"
-                                ? "Human verified"
-                                : "Auto-checked"
-                              : `See ${r.article_refs[0]}`}
+                {(rules_used ?? [])
+                  .filter((r) => r.id.startsWith("tl_"))
+                  .map((r) => {
+                    const canCompute =
+                      r.verified_level === "auto_checked" ||
+                      r.verified_level === "human_verified";
+                    const computed = canCompute
+                      ? computeDeadlineFromQuote(eventDate, r.source_quote)
+                      : null;
+                    return (
+                      <div
+                        key={r.id}
+                        lang="en"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
+                      >
+                        <div>
+                          <span className="font-semibold">{r.outcome}</span>{" "}
+                          <span className="text-[var(--muted)]">
+                            — {r.article_refs.join(", ")}
                           </span>
+                          {computed && (
+                            <span className="ml-2 font-mono text-[var(--accent)]">
+                              ({computed.formula} → {computed.dateStr})
+                            </span>
+                          )}
                         </div>
-                      );
-                    })
-                )}
+                        <span className="font-medium text-amber-700 dark:text-amber-300">
+                          {computed
+                            ? r.verified_level === "human_verified"
+                              ? "Human verified"
+                              : "Auto-checked"
+                            : `See ${r.article_refs[0]}`}
+                        </span>
+                      </div>
+                    );
+                  })}
               </div>
             )}
           </section>
         </>
       )}
 
-      {/* Local-only problem report (never includes free text) */}
+      {/* Local-only problem report */}
       <div className="no-print flex flex-col items-start gap-2 pt-1">
         <button
           type="button"
           onClick={() => setReportOpen((o) => !o)}
-          className="text-xs font-medium text-[var(--muted)] underline hover:text-[var(--foreground)]"
+          className="text-xs font-medium text-[var(--muted)] underline hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
-          Report a problem with this answer
+          {t("result_report_btn")}
         </button>
 
         {reportOpen && (
           <div className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 text-xs">
             <p className="font-semibold text-[var(--foreground)]">
-              Local-only issue summary (never copies your question or free text)
+              {t("result_report_title")}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <select
-                aria-label="Problem category"
+                aria-label={t("result_report_issue_label")}
                 value={reportIssue}
                 onChange={(e) => setReportIssue(e.target.value)}
-                className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+                className="min-h-[36px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
               >
-                <option value="Incorrect citation">Incorrect citation</option>
-                <option value="Missing article">Missing article</option>
-                <option value="Wrong applicability">Wrong applicability</option>
-                <option value="Other">Other</option>
+                <option value="Incorrect citation">
+                  {t("result_report_issue_citation")}
+                </option>
+                <option value="Missing article">
+                  {t("result_report_issue_missing")}
+                </option>
+                <option value="Wrong applicability">
+                  {t("result_report_issue_applicability")}
+                </option>
+                <option value="Other">{t("result_report_issue_other")}</option>
               </select>
               <button
                 type="button"
                 onClick={copyProblemReport}
-                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
+                className="min-h-[36px] rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
               >
-                {copied
-                  ? "Copied category & cited articles!"
-                  : "Copy category & cited articles"}
+                {copied ? t("result_report_copied") : t("result_report_copy")}
               </button>
             </div>
           </div>

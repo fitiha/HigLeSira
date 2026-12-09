@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useT } from "@/i18n/context";
 
 interface EvalResponse {
   available: boolean;
@@ -48,6 +49,7 @@ interface EvalResponse {
 }
 
 export default function EvaluationPage() {
+  const { t } = useT();
   const [data, setData] = useState<EvalResponse | null>(null);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("");
   const [labelScope, setLabelScope] = useState<"all" | "checked" | "human_verified">("all");
@@ -66,8 +68,9 @@ export default function EvaluationPage() {
 
   if (!data) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 text-sm text-[var(--muted)]">
-        Loading evaluation results…
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-4">
+        <div className="h-6 w-48 animate-pulse rounded bg-[var(--surface-muted)]" />
+        <div className="h-40 w-full animate-pulse rounded-xl bg-[var(--surface-muted)]" />
       </div>
     );
   }
@@ -76,11 +79,9 @@ export default function EvaluationPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center space-y-2">
-          <h1 className="text-xl font-bold">No Evaluation Results Yet</h1>
+          <h1 className="text-xl font-bold">{t("eval_title")}</h1>
           <p className="text-sm text-[var(--muted)]">
-            Run <code className="font-mono">node scripts/eval.ts</code> to
-            generate <code className="font-mono">results/summary.csv</code> and
-            per-scenario outputs.
+            {t("eval_empty_state")}
           </p>
         </div>
       </div>
@@ -141,25 +142,28 @@ export default function EvaluationPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Evaluation Dashboard
+            {t("eval_eyebrow")}
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            V1 vs V2 vs V3 (HigLeSira)
+            {t("eval_title")}
           </h1>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            {t("eval_subtitle")}
+          </p>
         </div>
         <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs">
           {(
             [
-              ["all", "All Labelled"],
-              ["checked", "Checked (AI/Human)"],
-              ["human_verified", "Human Verified"],
+              ["all", t("eval_scope_all")],
+              ["checked", t("eval_scope_checked")],
+              ["human_verified", t("eval_scope_human")],
             ] as const
           ).map(([sc, label]) => (
             <button
               key={sc}
               type="button"
               onClick={() => setLabelScope(sc)}
-              className={`rounded-md px-2.5 py-1.5 font-medium ${
+              className={`min-h-[34px] rounded-md px-2.5 py-1.5 font-medium ${
                 labelScope === sc
                   ? "bg-[var(--accent)] text-white"
                   : "text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -172,9 +176,7 @@ export default function EvaluationPage() {
       </div>
       <div>
         <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-          <strong>Small test set notice:</strong> Results below are measured on{" "}
-          <strong>n = {sampleN}</strong> scenarios with 1,000-resample
-          bootstrap 95% confidence intervals. Treat these numbers as preliminary.
+          {t("eval_small_n_note", { n: sampleN })}
         </p>
       </div>
 
