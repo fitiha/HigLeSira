@@ -1,5 +1,7 @@
 # HigLeSira Adaptation & Personalization Facts
 
+> **SUPERSEDED:** Part B in this file compared only full profile vs unknown (`other_unsure`) safe mode. See [ADAPTATION_FACTS_v2.md](file:///home/fitiha/Class/AWS-AdaptiveWebSystems-Dr.Girma/project/results/adaptation/ADAPTATION_FACTS_v2.md) for the graded personalization ablation (C0–C3).
+
 > **Sample size note:** `n = 46` total scenarios (`n = 18` in the `checked` scope). All metrics are computed by code.
 
 ## Part A: Counterfactual Profile Sensitivity (No Generation Calls)

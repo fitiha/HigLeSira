@@ -1,0 +1,300 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer, you may pay your workers in kind (goods) only under specific conditions: there must be an agreement between you and the workers, the value of the payment in kind must not exceed the market value in the area, and in no case may it exceed 30% of the wages paid in cash.",
+    "key_points": [
+      {
+        "claim": "Wages shall be paid in cash, but may be paid in kind if the employer and workers agree.",
+        "article": 55,
+        "sub_article": "1",
+        "quote": "Wages shall be paid in cash, provided, however, that where the employer and workers agree, it may be paid in kind."
+      },
+      {
+        "claim": "Wages paid in kind cannot exceed the local market value and cannot exceed 30% of the cash wages.",
+        "article": 55,
+        "sub_article": "1",
+        "quote": "Wages paid in kind may not exceed the market value in the area of the payment in kind and in no case may exceed 30% of the wages paid in cash."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Secure a mutual agreement with the workers to pay a portion of wages in kind.",
+        "article": 55
+      },
+      {
+        "item": "Ensure the in-kind payment does not exceed the local market value.",
+        "article": 55
+      },
+      {
+        "item": "Ensure the in-kind portion does not exceed 30% of the wages paid in cash.",
+        "article": 55
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry of Labour and Skills or competent authority"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As an employer, you may pay your workers in kind (goods) only under specific conditions: there must be an agreement between you and the workers, the value of the payment in kind must not exceed the market value in the area, and in no case may it exceed 30% of the wages paid in cash.",
+    "key_points": [
+      {
+        "claim": "Wages shall be paid in cash, but may be paid in kind if the employer and workers agree.",
+        "article": 55,
+        "sub_article": "1",
+        "quote": "Wages shall be paid in cash, provided, however, that where the employer and workers agree, it may be paid in kind."
+      },
+      {
+        "claim": "Wages paid in kind cannot exceed the local market value and cannot exceed 30% of the cash wages.",
+        "article": 55,
+        "sub_article": "1",
+        "quote": "Wages paid in kind may not exceed the market value in the area of the payment in kind and in no case may exceed 30% of the wages paid in cash."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Secure a mutual agreement with the workers to pay a portion of wages in kind.",
+        "article": 55
+      },
+      {
+        "item": "Ensure the in-kind payment does not exceed the local market value.",
+        "article": 55
+      },
+      {
+        "item": "Ensure the in-kind portion does not exceed 30% of the wages paid in cash.",
+        "article": 55
+      }
+    ],
+    "deadlines": [],
+    "who_to_approach": [
+      "Ministry of Labour and Skills or competent authority"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    53,
+    55,
+    60,
+    59,
+    57,
+    54,
+    58,
+    56
+  ],
+  "allowed_articles": [
+    53,
+    55,
+    60,
+    59,
+    57,
+    54,
+    58,
+    56,
+    19,
+    21,
+    35,
+    36,
+    38,
+    163
+  ],
+  "chapters_display": [
+    "CHAPTER ONE - DETERMINATION OF WAGES",
+    "CHAPTER TWO - MODE AND EXECUTION OF PAYMENT"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_inform",
+      "outcome": "Within 3 working days",
+      "article_refs": [
+        "Article 19"
+      ],
+      "plain_explanation": "To suspend rights and obligations due to force majeure or financial problems under Article 18(5) or (6), the employer must inform the Ministry or competent authority in writing within 3 working days.",
+      "source_quote": "in order to suspend rights and obligations\narising from contract of employment are\nsuspended in accordance with Article 18 (5) or\n(6) above the employer shall inform the\nMinistry or the competent authority in writing\nwith in three working days of the occurrence of\nthe ground for suspension.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_under_1yr",
+      "outcome": "1 month notice",
+      "article_refs": [
+        "Article 35(1)(a)"
+      ],
+      "plain_explanation": "Notice given by the employer is 1 month for a worker who completed probation and has service not exceeding 1 year.",
+      "source_quote": "a) One month, in the case of a worker who\nhas completed his probation and has a\nperiod of service not exceeding one year;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_payment_7days",
+      "outcome": "Within 7 working days from termination",
+      "article_refs": [
+        "Article 36"
+      ],
+      "plain_explanation": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+      "source_quote": "Where a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_delay_penalty",
+      "outcome": "Penalty up to 3 months' wage",
+      "article_refs": [
+        "Article 38"
+      ],
+      "plain_explanation": "If the employer fails to pay within the 7-working-day limit in Article 36, the labour court may order a penalty of up to 3 months' wage unless delay was beyond the employer's control.",
+      "source_quote": "Where an employer fails to pay the sum due to\nthe worker within the time limit specified under\nArticle 36 of this Proclamation, the labour\ndivision of a competent court may order a\npenalty payment of up to three months’ the\nworker’s wage except where the delay is due to\ncauses beyond the control of the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_wage_overtime_6mo",
+      "outcome": "6 months from date payment becomes due",
+      "article_refs": [
+        "Article 163(3)"
+      ],
+      "plain_explanation": "A claim by a worker for payment of wage, overtime, or any other payment is barred after 6 months from the date it becomes due.",
+      "source_quote": "3/ Claim by a worker for payment of wage,\nover time or any other payment shall be\nbarred after six months from the date it\nbecomes due.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 5,
+    "passed_citations": 5,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 55,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 55,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 55,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 55,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 2,
+        "article": 55,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3441,
+  "tokens": {
+    "prompt_tokens": 1767,
+    "output_tokens": 442,
+    "total_tokens": 2209
+  }
+}

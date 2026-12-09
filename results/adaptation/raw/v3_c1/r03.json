@@ -1,0 +1,295 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As an employer, if a worker terminates their contract of employment in disregard of the required provisions, you have the legal right to claim compensation. The law limits the maximum compensation you can recover from the worker to 30 days' wages, which must be payable from the remaining payment due to the worker.",
+    "key_points": [
+      {
+        "claim": "A worker who terminates their contract of employment in disregard of Article 31 or 35(2) is liable to pay compensation to the employer.",
+        "article": 45,
+        "sub_article": "1",
+        "quote": "A worker who terminates his contract of employment in disregard of the provisions of Article 31 or 35(2) of this Proclamation shall be liable to pay compensation to the employer."
+      },
+      {
+        "claim": "The compensation payable by the worker shall not exceed 30 days' wages and is payable from the remaining payment due to the worker.",
+        "article": 45,
+        "sub_article": "2",
+        "quote": "However, the compensation payable by the worker in accordance with Sub-Article (1) of this Article shall not exceed 30 days’ wages of the worker and be payable from the remaining payment due to the worker."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Calculate the worker's remaining payments and deduct compensation not exceeding 30 days' wages as permitted by law.",
+        "article": 45
+      },
+      {
+        "item": "Perform final settlement calculation and issue any required documentation (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Any claim by an employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "HR or management department",
+      "Competent labour inspectorate or court if disputes arise"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As an employer, if a worker terminates their contract of employment in disregard of the required provisions, you have the legal right to claim compensation. The law limits the maximum compensation you can recover from the worker to 30 days' wages, which must be payable from the remaining payment due to the worker.",
+    "key_points": [
+      {
+        "claim": "A worker who terminates their contract of employment in disregard of Article 31 or 35(2) is liable to pay compensation to the employer.",
+        "article": 45,
+        "sub_article": "1",
+        "quote": "A worker who terminates his contract of employment in disregard of the provisions of Article 31 or 35(2) of this Proclamation shall be liable to pay compensation to the employer."
+      },
+      {
+        "claim": "The compensation payable by the worker shall not exceed 30 days' wages and is payable from the remaining payment due to the worker.",
+        "article": 45,
+        "sub_article": "2",
+        "quote": "However, the compensation payable by the worker in accordance with Sub-Article (1) of this Article shall not exceed 30 days’ wages of the worker and be payable from the remaining payment due to the worker."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Calculate the worker's remaining payments and deduct compensation not exceeding 30 days' wages as permitted by law.",
+        "article": 45
+      },
+      {
+        "item": "Perform final settlement calculation and issue any required documentation (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Any claim by an employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "HR or management department",
+      "Competent labour inspectorate or court if disputes arise"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    41,
+    27,
+    45,
+    32,
+    31,
+    43,
+    35,
+    34
+  ],
+  "allowed_articles": [
+    41,
+    27,
+    45,
+    32,
+    31,
+    43,
+    35,
+    34,
+    19,
+    21,
+    36,
+    163,
+    25,
+    12
+  ],
+  "chapters_display": [
+    "CHAPTER TWO - TERMINATION OF EMPLOYMENT RELATIONS",
+    "CHAPTER THREE - COMMON PROVISIONS WITH RESPECT TO TERMINATION OF CONTRACT OF EMPLOYMENT",
+    "CHAPTER TWO - LABOUR COURTS",
+    "CHAPTER ONE - PERIOD OF LIMITATION"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_inform",
+      "outcome": "Within 3 working days",
+      "article_refs": [
+        "Article 19"
+      ],
+      "plain_explanation": "To suspend rights and obligations due to force majeure or financial problems under Article 18(5) or (6), the employer must inform the Ministry or competent authority in writing within 3 working days.",
+      "source_quote": "in order to suspend rights and obligations\narising from contract of employment are\nsuspended in accordance with Article 18 (5) or\n(6) above the employer shall inform the\nMinistry or the competent authority in writing\nwith in three working days of the occurrence of\nthe ground for suspension.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_under_1yr",
+      "outcome": "1 month notice",
+      "article_refs": [
+        "Article 35(1)(a)"
+      ],
+      "plain_explanation": "Notice given by the employer is 1 month for a worker who completed probation and has service not exceeding 1 year.",
+      "source_quote": "a) One month, in the case of a worker who\nhas completed his probation and has a\nperiod of service not exceeding one year;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_payment_7days",
+      "outcome": "Within 7 working days from termination",
+      "article_refs": [
+        "Article 36"
+      ],
+      "plain_explanation": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+      "source_quote": "Where a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_termination_payment_6mo",
+      "outcome": "6 months from date of termination",
+      "article_refs": [
+        "Article 163(4)"
+      ],
+      "plain_explanation": "Any claim by a worker or employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+      "source_quote": "4/ Any claim by a worker or employer for\nany payment arising from termination of\nemployment contract shall be barred unless an\naction is brought within six months from the\ndate of termination of the contract of\nemployment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_employer_resigning",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 25(2)",
+        "Article 12(8)",
+        "Article 36"
+      ],
+      "plain_explanation": "Steps for an employer handling a resignation: record any termination by agreement in writing (Art. 25(2)), issue a free certificate of service (Art. 12(8)), and pay due wages/unused leave within 7 working days (Art. 36, 77(4)).",
+      "source_quote": "2/ termination of employment by agreement\nshall be effective and binding on the\nworker only where it is made in writing.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "partly_supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": true,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 4,
+    "passed_citations": 4,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 45,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 45,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 45,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 3533,
+  "tokens": {
+    "prompt_tokens": 2953,
+    "output_tokens": 501,
+    "total_tokens": 3454
+  }
+}

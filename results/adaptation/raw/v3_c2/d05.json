@@ -1,0 +1,421 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a regular employee facing potential workforce reduction, your termination must follow specific legal criteria, consultation requirements, and order of selection under Ethiopia's Labour Proclamation No. 1156/2019. If your employment is terminated due to a workforce reduction, you are entitled to severance pay and final payments within prescribed timeframes.",
+    "key_points": [
+      {
+        "claim": "When a reduction of workforce takes place, the employer must consult with a Trade Union or workers’ representatives to retain workers with skills and higher productivity.",
+        "article": 29,
+        "sub_article": "3",
+        "quote": "Whenever a reduction of workforce takes place in accordance with Article 28 (3) of this Proclamation, the employer shall conduct consultation with a Trade Union or workers’ representatives in order to retain workers having skills and higher rate of productivity in their posts."
+      },
+      {
+        "claim": "In cases of comparable skill and productivity, workers affected first by a reduction must follow a specific statutory order starting with those having the shortest length of service.",
+        "article": 29,
+        "sub_article": "3(a)",
+        "quote": "a) Those having the shortest length of service in the Undertaking;"
+      },
+      {
+        "claim": "A worker who is reduced as per the conditions prescribed under the Proclamation has the right to receive severance pay from the employer.",
+        "article": 39,
+        "sub_article": "1(c)",
+        "quote": "c) He is reduced as per the conditions prescribed under this Proclamation;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request written reasons for termination and a free certificate of service stating the type of work performed, length of service, and wage (Article 12(8), Article 27(2)).",
+        "article": 27
+      },
+      {
+        "item": "Ensure that wages and other payments connected with termination are paid within 7 working days from the date of termination (Article 36).",
+        "article": 36
+      },
+      {
+        "item": "Gather employment contracts, payslips, and workplace communication records (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "File a claim with the labour division court within 3 months if seeking reinstatement (Article 163(2)) or within 6 months for termination payments (Article 163(4)).",
+        "article": 163
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+        "article": 36
+      },
+      {
+        "text": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination.",
+        "article": 163
+      },
+      {
+        "text": "Any claim by a worker for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law)",
+      "Trade Union or workers' representatives for consultation support (Article 29(3))",
+      "Labour division of a competent court (Article 138(1))",
+      "Ministry or appropriate authority labour inspection service (Article 177)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a regular employee facing potential workforce reduction, your termination must follow specific legal criteria, consultation requirements, and order of selection under Ethiopia's Labour Proclamation No. 1156/2019. If your employment is terminated due to a workforce reduction, you are entitled to severance pay and final payments within prescribed timeframes.",
+    "key_points": [
+      {
+        "claim": "When a reduction of workforce takes place, the employer must consult with a Trade Union or workers’ representatives to retain workers with skills and higher productivity.",
+        "article": 29,
+        "sub_article": "3",
+        "quote": "Whenever a reduction of workforce takes place in accordance with Article 28 (3) of this Proclamation, the employer shall conduct consultation with a Trade Union or workers’ representatives in order to retain workers having skills and higher rate of productivity in their posts."
+      },
+      {
+        "claim": "In cases of comparable skill and productivity, workers affected first by a reduction must follow a specific statutory order starting with those having the shortest length of service.",
+        "article": 29,
+        "sub_article": "3(a)",
+        "quote": "a) Those having the shortest length of service in the Undertaking;"
+      },
+      {
+        "claim": "A worker who is reduced as per the conditions prescribed under the Proclamation has the right to receive severance pay from the employer.",
+        "article": 39,
+        "sub_article": "1(c)",
+        "quote": "c) He is reduced as per the conditions prescribed under this Proclamation;"
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Request written reasons for termination and a free certificate of service stating the type of work performed, length of service, and wage (Article 12(8), Article 27(2)).",
+        "article": 27
+      },
+      {
+        "item": "Ensure that wages and other payments connected with termination are paid within 7 working days from the date of termination (Article 36).",
+        "article": 36
+      },
+      {
+        "item": "Gather employment contracts, payslips, and workplace communication records (general practice, not stated in the law).",
+        "article": null
+      },
+      {
+        "item": "File a claim with the labour division court within 3 months if seeking reinstatement (Article 163(2)) or within 6 months for termination payments (Article 163(4)).",
+        "article": 163
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+        "article": 36
+      },
+      {
+        "text": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination.",
+        "article": 163
+      },
+      {
+        "text": "Any claim by a worker for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer HR or management first for written reasons and final payment (general practice, not stated in the law)",
+      "Trade Union or workers' representatives for consultation support (Article 29(3))",
+      "Labour division of a competent court (Article 138(1))",
+      "Ministry or appropriate authority labour inspection service (Article 177)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    29,
+    39,
+    23,
+    33,
+    25,
+    26,
+    28,
+    27
+  ],
+  "allowed_articles": [
+    29,
+    39,
+    23,
+    33,
+    25,
+    26,
+    28,
+    27,
+    21,
+    35,
+    36,
+    38,
+    163,
+    12,
+    138
+  ],
+  "chapters_display": [
+    "CHAPTER TWO - TERMINATION OF EMPLOYMENT RELATIONS",
+    "CHAPTER THREE - COMMON PROVISIONS WITH RESPECT TO TERMINATION OF CONTRACT OF EMPLOYMENT"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_under_1yr",
+      "outcome": "1 month notice",
+      "article_refs": [
+        "Article 35(1)(a)"
+      ],
+      "plain_explanation": "Notice given by the employer is 1 month for a worker who completed probation and has service not exceeding 1 year.",
+      "source_quote": "a) One month, in the case of a worker who\nhas completed his probation and has a\nperiod of service not exceeding one year;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_payment_7days",
+      "outcome": "Within 7 working days from termination",
+      "article_refs": [
+        "Article 36"
+      ],
+      "plain_explanation": "Wages and other payments connected with termination due to the worker must be paid within 7 working days from the date of termination.",
+      "source_quote": "Where a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_termination_delay_penalty",
+      "outcome": "Penalty up to 3 months' wage",
+      "article_refs": [
+        "Article 38"
+      ],
+      "plain_explanation": "If the employer fails to pay within the 7-working-day limit in Article 36, the labour court may order a penalty of up to 3 months' wage unless delay was beyond the employer's control.",
+      "source_quote": "Where an employer fails to pay the sum due to\nthe worker within the time limit specified under\nArticle 36 of this Proclamation, the labour\ndivision of a competent court may order a\npenalty payment of up to three months’ the\nworker’s wage except where the delay is due to\ncauses beyond the control of the employer.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_reinstatement_3mo",
+      "outcome": "3 months from date of termination",
+      "article_refs": [
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Any claim by a worker to be reinstated is barred after 3 months from the date of termination.",
+      "source_quote": "2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_termination_payment_6mo",
+      "outcome": "6 months from date of termination",
+      "article_refs": [
+        "Article 163(4)"
+      ],
+      "plain_explanation": "Any claim by a worker or employer for any payment arising from termination of the employment contract is barred after 6 months from termination.",
+      "source_quote": "4/ Any claim by a worker or employer for\nany payment arising from termination of\nemployment contract shall be barred unless an\naction is brought within six months from the\ndate of termination of the contract of\nemployment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_dismissed",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 27(2)",
+        "Article 12(8)",
+        "Article 36",
+        "Article 138(1)",
+        "Article 163(2)"
+      ],
+      "plain_explanation": "Steps for a dismissed worker: request written reasons (Art. 27(2)) and service certificate (Art. 12(8)), track the 7-working-day final pay deadline (Art. 36), and file within 3 months for reinstatement (Art. 163(2)) or 6 months for termination pay (Art. 163(4)) at a competent labour division court (Art. 138(1)).",
+      "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\n2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 9,
+    "passed_citations": 9,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 29,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 29,
+        "sub_article": "3(a)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 39,
+        "sub_article": "1(c)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 27,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 36,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 3,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 36,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 1,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 2,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 4548,
+  "tokens": {
+    "prompt_tokens": 3459,
+    "output_tokens": 849,
+    "total_tokens": 4308
+  }
+}

@@ -1,0 +1,25 @@
+subset,comparison,n,metric,only_c0,only_other,exact_mcnemar_p
+all,C0_vs_C1,46,article_hit,3,3,1.0000
+all,C0_vs_C1,46,applicability_accuracy,4,2,0.6875
+all,C0_vs_C2,46,article_hit,9,3,0.1460
+all,C0_vs_C2,46,applicability_accuracy,10,3,0.0923
+all,C0_vs_C3,46,article_hit,30,0,p < 0.001
+all,C0_vs_C3,46,applicability_accuracy,38,0,p < 0.001
+checked,C0_vs_C1,18,article_hit,2,1,1.0000
+checked,C0_vs_C1,18,applicability_accuracy,3,1,0.6250
+checked,C0_vs_C2,18,article_hit,4,1,0.3750
+checked,C0_vs_C2,18,applicability_accuracy,8,1,0.0391
+checked,C0_vs_C3,18,article_hit,10,0,0.0020
+checked,C0_vs_C3,18,applicability_accuracy,13,0,p < 0.001
+non_scope,C0_vs_C1,37,article_hit,3,3,1.0000
+non_scope,C0_vs_C1,37,applicability_accuracy,4,2,0.6875
+non_scope,C0_vs_C2,37,article_hit,3,3,1.0000
+non_scope,C0_vs_C2,37,applicability_accuracy,4,2,0.6875
+non_scope,C0_vs_C3,37,article_hit,30,0,p < 0.001
+non_scope,C0_vs_C3,37,applicability_accuracy,35,0,p < 0.001
+scope,C0_vs_C1,9,article_hit,0,0,1.0000
+scope,C0_vs_C1,9,applicability_accuracy,0,0,1.0000
+scope,C0_vs_C2,9,article_hit,6,0,0.0313
+scope,C0_vs_C2,9,applicability_accuracy,6,1,0.1250
+scope,C0_vs_C3,9,article_hit,0,0,1.0000
+scope,C0_vs_C3,9,applicability_accuracy,3,0,0.2500

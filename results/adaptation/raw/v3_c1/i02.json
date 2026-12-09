@@ -1,0 +1,309 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "yes",
+    "summary": "As a worker, you should know that when a worker or apprentice dies as a result of an employment injury, their dependents are legally entitled to specific benefits including dependents' compensation and funeral expenses. The employer is liable irrespective of fault under Article 96.",
+    "key_points": [
+      {
+        "claim": "Dependents are entitled to dependents' compensation and payment for funeral expenses upon the death of a worker from an employment injury.",
+        "article": 110,
+        "sub_article": "1",
+        "quote": "Where a worker or an apprentice dies as a result of an employment injury, the following benefits shall be payable to dependes: a) Dependents’ compensation in accordance with the provisions of Sub-Articles (2) and (3) of this Article; and b) Unless the amount stipulated by the provisions of a collective agreement or work rules is higher, payment for funeral expenses shall be in no case less than two month wages of the worker."
+      },
+      {
+        "claim": "The law defines who is considered a dependent eligible for these benefits.",
+        "article": 110,
+        "sub_article": "2",
+        "quote": "The following shall be considered as dependents: a) The widow or widower; b) Children of the deceased who are under 18 years old; and c) Any parent who was being supported by the deceased."
+      },
+      {
+        "claim": "For workers not covered by the pension scheme, the dependents' benefit is equal to five times the annual salary of the deceased, paid in a lump sum according to a specific proportion.",
+        "article": 110,
+        "sub_article": "3",
+        "quote": "The amount of the dependents’ benefit for workers not covered by the pension scheme, shall be a sum equal to five times the annual salary of the deceased and shall be paid by the employer in lump sum in accordance with the following proportion: a) 50% for the widow or widower; b) 10% each for the deceased’s children who are below the age of 18 years old; c) 10% each for the deceased’s parents who were being supported by him."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure the employer covers funeral expenses of no less than two months' wages of the worker (unless a collective agreement provides higher).",
+        "article": 110
+      },
+      {
+        "item": "Submit dependent benefit claims for eligible family members (widow/widower, children under 18, and supported parents).",
+        "article": 110
+      },
+      {
+        "item": "Gather death certificates and proof of dependency (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer",
+      "Labour Inspection Service",
+      "Competent authorities regarding pension or compensation claims"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "yes",
+    "summary": "As a worker, you should know that when a worker or apprentice dies as a result of an employment injury, their dependents are legally entitled to specific benefits including dependents' compensation and funeral expenses. The employer is liable irrespective of fault under Article 96.",
+    "key_points": [
+      {
+        "claim": "Dependents are entitled to dependents' compensation and payment for funeral expenses upon the death of a worker from an employment injury.",
+        "article": 110,
+        "sub_article": "1",
+        "quote": "Where a worker or an apprentice dies as a result of an employment injury, the following benefits shall be payable to dependes: a) Dependents’ compensation in accordance with the provisions of Sub-Articles (2) and (3) of this Article; and b) Unless the amount stipulated by the provisions of a collective agreement or work rules is higher, payment for funeral expenses shall be in no case less than two month wages of the worker."
+      },
+      {
+        "claim": "The law defines who is considered a dependent eligible for these benefits.",
+        "article": 110,
+        "sub_article": "2",
+        "quote": "The following shall be considered as dependents: a) The widow or widower; b) Children of the deceased who are under 18 years old; and c) Any parent who was being supported by the deceased."
+      },
+      {
+        "claim": "For workers not covered by the pension scheme, the dependents' benefit is equal to five times the annual salary of the deceased, paid in a lump sum according to a specific proportion.",
+        "article": 110,
+        "sub_article": "3",
+        "quote": "The amount of the dependents’ benefit for workers not covered by the pension scheme, shall be a sum equal to five times the annual salary of the deceased and shall be paid by the employer in lump sum in accordance with the following proportion: a) 50% for the widow or widower; b) 10% each for the deceased’s children who are below the age of 18 years old; c) 10% each for the deceased’s parents who were being supported by him."
+      }
+    ],
+    "checklist": [
+      {
+        "item": "Ensure the employer covers funeral expenses of no less than two months' wages of the worker (unless a collective agreement provides higher).",
+        "article": 110
+      },
+      {
+        "item": "Submit dependent benefit claims for eligible family members (widow/widower, children under 18, and supported parents).",
+        "article": 110
+      },
+      {
+        "item": "Gather death certificates and proof of dependency (general practice, not stated in the law).",
+        "article": null
+      }
+    ],
+    "deadlines": [
+      {
+        "text": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+        "article": 163
+      }
+    ],
+    "who_to_approach": [
+      "Employer",
+      "Labour Inspection Service",
+      "Competent authorities regarding pension or compensation claims"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    95,
+    97,
+    96,
+    99,
+    107,
+    110,
+    105,
+    104
+  ],
+  "allowed_articles": [
+    95,
+    97,
+    96,
+    99,
+    107,
+    110,
+    105,
+    104,
+    21,
+    35,
+    163,
+    12
+  ],
+  "chapters_display": [
+    "CHAPTER ONE - PREVENTIVE MEASURES",
+    "CHAPTER TWO - OCCUPATIONAL INJURIES",
+    "CHAPTER THREE - BENEFITS IN THE CASE OF EMPLOYMENT INJURIES"
+  ],
+  "rules_used": [
+    {
+      "id": "tl_suspension_max",
+      "outcome": "Maximum 90 days",
+      "article_refs": [
+        "Article 21(1)"
+      ],
+      "plain_explanation": "Where good cause for suspension is confirmed, the duration fixed by the Ministry or appropriate authority shall not exceed 90 days.",
+      "source_quote": "1/ where the Ministry or the appropriate\nauthority confirms or proves the existence of\ngood causes for suspension, it shall fix the\nduration of the suspension; provided,\nhowever, that duration of the suspension\nshall not exceed 90 days.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_notice_under_1yr",
+      "outcome": "1 month notice",
+      "article_refs": [
+        "Article 35(1)(a)"
+      ],
+      "plain_explanation": "Notice given by the employer is 1 month for a worker who completed probation and has service not exceeding 1 year.",
+      "source_quote": "a) One month, in the case of a worker who\nhas completed his probation and has a\nperiod of service not exceeding one year;",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "tl_claim_general_1yr",
+      "outcome": "1 year from date right becomes exercisable",
+      "article_refs": [
+        "Article 163(1)"
+      ],
+      "plain_explanation": "Unless a specific time limit applies, an action arising from an employment relationship is barred after 1 year from when the right becomes exercisable.",
+      "source_quote": "1/ Unless a specific time limit is provided in\nthis Proclamation or other relevant laws, an\naction arising from an employment\nrelationship shall be barred after one year\nfrom the date on which the right becomes\nexercisable.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    },
+    {
+      "id": "chk_worker_injury",
+      "outcome": "checklist",
+      "article_refs": [
+        "Article 95",
+        "Article 96",
+        "Article 105",
+        "Article 12(7)"
+      ],
+      "plain_explanation": "Steps after a workplace injury: seek immediate medical care (Art. 105), ensure the employer records the employment injury (Art. 12(7)), and claim medical/injury benefits regardless of fault (Art. 96).",
+      "source_quote": "1/ For the purpose of this Proclamation,\n“occupational injury” means an employment\naccident or occupational disease.\n\nWhere a worker sustains employment injury,\nthe employer shall cover the following medical\nservice expenses:\n1/ General and specialized medical and surgical\ncare;\n2/ Hospital and pharmaceutical care;\n3/ Any necessary prosthetic or orthopedic\nappliances.",
+      "verified_level": "auto_checked",
+      "auto_check": "supported"
+    }
+  ],
+  "has_unverified_rules": true,
+  "has_unreviewed_rules": false,
+  "has_auto_checked_only_rules": true,
+  "has_partly_supported_rules": false,
+  "gate_result": {
+    "result": "applies",
+    "reason": "Labour Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(1)",
+        "title": "Definitions",
+        "quote": "1/ “Employer” means a person or an undertaking\nwho employs one or more natural persons in\naccordance with Article 4 of this\nProclamation."
+      },
+      {
+        "article_number": 2,
+        "sub_article": "2(3)",
+        "title": "Definitions",
+        "quote": "3/ “Worker” means a person who has an\nemployment relationship with an employer in\naccordance with Article 4 this Proclamation."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 6,
+    "passed_citations": 6,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 1,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 110,
+        "sub_article": "1",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 110,
+        "sub_article": "2",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 2,
+        "article": 110,
+        "sub_article": "3",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 0,
+        "article": 110,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "checklist",
+        "index": 1,
+        "article": 110,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "deadline",
+        "index": 0,
+        "article": 163,
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": null,
+        "in_allowed_context": true,
+        "quote_found": null,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 4630,
+  "tokens": {
+    "prompt_tokens": 2345,
+    "output_tokens": 756,
+    "total_tokens": 3101
+  }
+}
