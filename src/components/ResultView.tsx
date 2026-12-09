@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { LookupBox } from "@/components/LookupBox";
 import { PdfPageViewer } from "@/components/PdfPageViewer";
 import { useT } from "@/i18n/context";
+import { GENERATION_MODEL, TRANSLATION_MODEL } from "@/lib/config";
 import type { PipelineResult } from "@/lib/generate";
 import type { PageDimension, PdfRegion } from "@/lib/locations";
 import type { Role } from "@/lib/profile";
@@ -21,7 +23,8 @@ interface ResultViewProps {
   } | null;
   translatingAnswer?: boolean;
   onSwitchRole: (nextRole: Role) => void;
-  onOpenEvidence: (article: number, subArticle?: string) => void;
+  onOpenEvidence: (article: number, subArticle?: string, tab?: "text" | "official") => void;
+  onAskAnother?: () => void;
 }
 
 function formatChipLabel(article: number, sub?: string): string {
@@ -162,6 +165,41 @@ function BannerIcon({ applies }: { applies: "yes" | "unclear" | "no" }) {
   );
 }
 
+function Accordion({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="border-b border-[var(--border)] last:border-b-0">
+      <button
+        type="button"
+        id={`${id}-btn`}
+        aria-expanded={open}
+        aria-controls={`${id}-panel`}
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-[48px] w-full items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-[var(--foreground)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
+      >
+        <span>{title}</span>
+        <span aria-hidden="true" className="text-base text-[var(--muted)]">
+          {open ? "−" : "+"}
+        </span>
+      </button>
+      {open && (
+        <div id={`${id}-panel`} aria-labelledby={`${id}-btn`} className="pb-4 pt-1">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ResultView({
   result,
   role,
@@ -170,13 +208,14 @@ export function ResultView({
   translatingAnswer = false,
   onSwitchRole,
   onOpenEvidence,
+  onAskAnother,
 }: ResultViewProps) {
   const { lang, t } = useT();
   const [eventDate, setEventDate] = useState("");
-  const [reportOpen, setReportOpen] = useState(false);
   const [reportIssue, setReportIssue] = useState("Incorrect citation");
   const [copied, setCopied] = useState(false);
   const [showEnglishOriginal, setShowEnglishOriginal] = useState(false);
+  const [noticeDetailsOpen, setNoticeDetailsOpen] = useState(false);
 
   const {
     answer,
@@ -212,43 +251,8 @@ export function ResultView({
     amTranslation?.translated.summary
   );
 
-  const copyProblemReport = async () => {
-    const citedArticles = Array.from(
-      new Set([
-        ...answer.key_points.map((k) => k.article),
-        ...answer.checklist
-          .map((c) => c.article)
-          .filter((a): a is number => typeof a === "number"),
-        ...answer.deadlines.map((d) => d.article),
-      ])
-    );
-    const payload = [
-      `Issue type: ${reportIssue}`,
-      `Role: ${role}`,
-      `Applicability: ${answer.applies}`,
-      `Cited articles: ${citedArticles.length > 0 ? citedArticles.join(", ") : "None"}`,
-      `Verifier passed: ${verifier_report.passed_citations}/${verifier_report.total_citations} (removed: ${verifier_report.removed_count})`,
-    ].join("\n");
-    await navigator.clipboard.writeText(payload);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
-  const bannerStyles =
-    answer.applies === "yes"
-      ? "border-emerald-400 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100"
-      : answer.applies === "unclear"
-      ? "border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100"
-      : "border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/50 dark:text-rose-100";
-
-  const bannerTitle =
-    answer.applies === "yes"
-      ? t("banner_applies_yes")
-      : answer.applies === "unclear"
-      ? t("banner_applies_unclear")
-      : t("banner_applies_no");
-
-  const otherRole: Role = role === "worker" ? "employer" : "worker";
+  const bannerArticle = answer.key_points[0]?.article ?? 3;
+  const bannerSub = answer.key_points[0]?.sub_article;
 
   const showBeyondPointers =
     answer.cannot_answer ||
@@ -268,9 +272,13 @@ export function ResultView({
     [result.retrieved_articles, answer.key_points]
   );
 
-  const [activePointerArt, setActivePointerArt] = useState<number | null>(
-    pointerArticles[0] ?? null
+  const [selectedPointerArt, setActivePointerArt] = useState<number | null>(
+    null
   );
+  const activePointerArt =
+    selectedPointerArt !== null && pointerArticles.includes(selectedPointerArt)
+      ? selectedPointerArt
+      : pointerArticles[0] ?? null;
   const [pointerLocations, setPointerLocations] = useState<
     Record<
       number,
@@ -282,10 +290,6 @@ export function ResultView({
       }
     >
   >({});
-
-  useEffect(() => {
-    setActivePointerArt(pointerArticles[0] ?? null);
-  }, [pointerArticles]);
 
   useEffect(() => {
     if (!showBeyondPointers || activePointerArt === null) return;
@@ -312,153 +316,284 @@ export function ResultView({
     };
   }, [showBeyondPointers, activePointerArt, pointerLocations]);
 
+  const copyProblemReport = async () => {
+    const citedArticles = Array.from(
+      new Set([
+        ...answer.key_points.map((k) => k.article),
+        ...answer.checklist
+          .map((c) => c.article)
+          .filter((a): a is number => typeof a === "number"),
+        ...answer.deadlines.map((d) => d.article),
+      ])
+    );
+    const payload = [
+      `Issue type: ${reportIssue}`,
+      `Role: ${role}`,
+      `Applicability: ${answer.applies}`,
+      `Cited articles: ${citedArticles.length > 0 ? citedArticles.join(", ") : "None"}`,
+      `Checked citations: ${verifier_report.passed_citations}/${verifier_report.total_citations} (removed: ${verifier_report.removed_count})`,
+    ].join("\n");
+    await navigator.clipboard.writeText(payload);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const bannerStyles =
+    answer.applies === "yes"
+      ? "border-emerald-400 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100"
+      : answer.applies === "unclear"
+      ? "border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100"
+      : "border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/50 dark:text-rose-100";
+
+  const bannerTitle =
+    answer.applies === "yes"
+      ? t("banner_applies_yes")
+      : answer.applies === "unclear"
+      ? t("banner_applies_unclear")
+      : t("banner_applies_no");
+
+  const otherRole: Role = role === "worker" ? "employer" : "worker";
+  const otherRoleLabel =
+    otherRole === "employer"
+      ? t("guide_role_employer")
+      : t("guide_role_worker");
+
+  const warningMessages: string[] = [];
+  if (has_unreviewed_rules) warningMessages.push(t("warning_unreviewed_rules"));
+  else if (has_auto_checked_only_rules)
+    warningMessages.push(t("warning_auto_checked_rules"));
+  if (has_partly_supported_rules)
+    warningMessages.push(t("warning_partly_supported_rules"));
+  if (lang === "am" && amTranslation)
+    warningMessages.push(t("result_am_machine_warning"));
+
+  const topSteps = answer.checklist.slice(0, 3);
+
   return (
-    <div className="space-y-6 print:space-y-4">
-      {lang === "am" && translatingAnswer && (
-        <div className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--muted)]">
-          {t("result_translating_answer")}
-        </div>
-      )}
-
-      {lang === "am" && amTranslation && (
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-          <span className="font-medium">{t("result_am_machine_warning")}</span>
-          <button
-            type="button"
-            onClick={() => setShowEnglishOriginal((v) => !v)}
-            className="min-h-[34px] shrink-0 rounded-lg border border-amber-400/60 bg-white/80 px-3 py-1 font-semibold text-amber-950 transition-colors hover:bg-white dark:bg-black/30 dark:text-amber-100"
-          >
-            {showEnglishOriginal
-              ? t("result_show_amharic_btn")
-              : t("result_show_english_btn")}
-          </button>
-        </div>
-      )}
-
-      {/* Applicability Banner */}
-      <section className={`rounded-xl border p-5 ${bannerStyles}`}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-5 pb-20 sm:pb-6 print:space-y-4">
+      {/* a) Status Banner */}
+      <section
+        data-result-block="status-banner"
+        className={`rounded-xl border p-4 sm:p-5 space-y-2 ${bannerStyles}`}
+      >
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <BannerIcon applies={answer.applies} />
             <h2 className="text-lg font-bold">{bannerTitle}</h2>
           </div>
-          <span
-            lang="en"
-            className="rounded-full border border-current/30 px-2.5 py-0.5 text-xs font-semibold uppercase"
+          <button
+            type="button"
+            onClick={() => onOpenEvidence(bannerArticle, bannerSub, "text")}
+            className="no-print shrink-0 text-xs font-semibold underline hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded"
           >
-            {answer.applies}
-          </span>
+            {t("result_see_article")}
+          </button>
         </div>
-        <p lang={summaryField.fieldLang} className="mt-2.5 text-sm leading-relaxed">
-          {summaryField.text}
-        </p>
-        {summaryField.isFallback && (
-          <p className="mt-1 text-[11px] font-medium opacity-85">
-            {t("result_field_fallback_notice")}
-          </p>
-        )}
 
-        {!isApplicable && answer.key_points.length > 0 && (
-          <div className="mt-4 space-y-2.5 border-t border-current/15 pt-3">
-            <p className="text-xs text-current/80">
-              {t("law_text_english_note")}
-            </p>
-            {answer.key_points.map((kp, i) => (
-              <div
-                key={i}
-                lang="en"
-                className="rounded-lg bg-white/75 p-3 text-xs text-neutral-900 dark:bg-black/30 dark:text-neutral-100"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onOpenEvidence(kp.article, kp.sub_article)}
-                    className="inline-flex min-h-[30px] items-center rounded-md bg-[var(--accent)] px-2.5 py-1 font-mono text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                  >
-                    {formatChipLabel(kp.article, kp.sub_article)}
-                  </button>
-                </div>
-                <p className="mt-1.5 italic leading-relaxed">
-                  &ldquo;{kp.quote}&rdquo;
-                </p>
-              </div>
-            ))}
-          </div>
+        {!isApplicable && (
+          <p lang={summaryField.fieldLang} className="text-sm leading-relaxed">
+            {summaryField.text}
+          </p>
         )}
       </section>
 
-      {isApplicable && (
-        <>
-          {/* Controls bar: Verification Badge, Role Switch, Print */}
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
-                <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
-                {t("verification_badge", {
-                  count: verifier_report.passed_citations,
-                })}
-              </div>
+      {/* e) Non-applicable / unclear: only quoted provisions, labour office pointer, and PDF highlight */}
+      {!isApplicable && (
+        <div className="space-y-5">
+          {answer.key_points.length > 0 && (
+            <section
+              data-result-block="quoted-provisions"
+              className="rounded-xl bg-[var(--surface)] p-4 sm:p-5 space-y-3 border border-[var(--border)]"
+            >
               <p className="text-xs text-[var(--muted)]">
-                {t("verification_details", {
-                  removed: verifier_report.removed_count,
-                  nonLegal: verifier_report.non_legal_items,
-                })}
+                {t("law_text_english_note")}
               </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                disabled={switchingRole}
-                onClick={() => onSwitchRole(otherRole)}
-                className="min-h-[38px] rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                {switchingRole
-                  ? t("result_switching_role", { role: otherRole })
-                  : otherRole === "employer"
-                  ? t("result_switch_to_employer")
-                  : t("result_switch_to_worker")}
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="min-h-[38px] rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                {t("result_print_btn")}
-              </button>
-            </div>
-          </div>
-
-          {has_unreviewed_rules && (
-            <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-950 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-200">
-              {t("warning_unreviewed_rules")}
-            </div>
+              {answer.key_points.map((kp, i) => (
+                <div
+                  key={i}
+                  lang="en"
+                  className="rounded-lg bg-[var(--surface-muted)]/60 p-3 text-sm space-y-1.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onOpenEvidence(kp.article, kp.sub_article)}
+                    className="inline-flex min-h-[32px] items-center rounded-md bg-[var(--accent)] px-2.5 py-1 font-mono text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+                  >
+                    {formatChipLabel(kp.article, kp.sub_article)}
+                  </button>
+                  <p className="italic text-[var(--foreground)]">
+                    &ldquo;{kp.quote}&rdquo;
+                  </p>
+                </div>
+              ))}
+            </section>
           )}
 
-          {!has_unreviewed_rules && has_auto_checked_only_rules && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-              {t("warning_auto_checked_rules")}
-            </div>
-          )}
-
-          {has_partly_supported_rules && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-              {t("warning_partly_supported_rules")}
-            </div>
-          )}
-
-          <p className="text-xs text-[var(--muted)]">
-            {t("law_text_english_note")}
+          <p
+            data-result-block="labour-office-pointer"
+            className="text-sm text-[var(--muted)]"
+          >
+            {t("result_labour_office_pointer")}
           </p>
 
-          {/* Key Points with clickable article chips */}
-          <section className="print-break-inside-avoid rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
-            <h3 className="text-base font-semibold">
-              {t("result_key_points_heading")}
-            </h3>
-            {answer.key_points.length === 0 ? (
-              <p className="text-sm text-[var(--muted)]">—</p>
-            ) : (
+          {pointerArticles.length > 0 && (
+            <section
+              data-result-block="beyond-pointers"
+              className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-4"
+            >
+              <div>
+                <h3 className="text-base font-semibold">{t("beyond_title")}</h3>
+                <p className="mt-1 text-xs text-[var(--muted)]">
+                  {t("beyond_subtitle")}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {pointerArticles.map((artNum) => (
+                  <button
+                    key={artNum}
+                    type="button"
+                    lang="en"
+                    onClick={() => setActivePointerArt(artNum)}
+                    className={`min-h-[36px] rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors ${
+                      activePointerArt === artNum
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                        : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]"
+                    }`}
+                  >
+                    Art. {artNum}
+                  </button>
+                ))}
+              </div>
+              {activePointerArt !== null && pointerLocations[activePointerArt] && (
+                <PdfPageViewer
+                  articleNumber={activePointerArt}
+                  regions={pointerLocations[activePointerArt].regions}
+                  pages={pointerLocations[activePointerArt].pages}
+                  totalPages={pointerLocations[activePointerArt].totalPages}
+                />
+              )}
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* b) "Your answer" card (short summary + top 3 steps) */}
+      {isApplicable && (
+        <>
+          <section
+            data-result-block="your-answer"
+            className="print-break-inside-avoid rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-4"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-bold text-[var(--foreground)]">
+                  {t("result_your_answer")}
+                </h3>
+                {lang === "am" && amTranslation && (
+                  <button
+                    type="button"
+                    onClick={() => setShowEnglishOriginal((v) => !v)}
+                    className="no-print min-h-[32px] rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--accent)] hover:bg-[var(--surface-muted)]"
+                  >
+                    {showEnglishOriginal
+                      ? t("result_show_amharic_btn")
+                      : t("result_show_english_btn")}
+                  </button>
+                )}
+              </div>
+              {lang === "am" && translatingAnswer && (
+                <p className="text-xs text-[var(--muted)]">
+                  {t("result_translating_answer")}
+                </p>
+              )}
+              <p
+                lang={summaryField.fieldLang}
+                className="text-base leading-relaxed text-[var(--foreground)]"
+              >
+                {summaryField.text}
+              </p>
+              {summaryField.isFallback && (
+                <p className="text-xs text-amber-700 dark:text-amber-300">
+                  {t("result_field_fallback_notice")}
+                </p>
+              )}
+            </div>
+
+            {topSteps.length > 0 && (
+              <div className="border-t border-[var(--border)] pt-3 space-y-2">
+                <h4 className="text-sm font-semibold text-[var(--foreground)]">
+                  {t("result_what_to_do_next")}
+                </h4>
+                <ol className="list-decimal pl-5 space-y-1.5 text-sm text-[var(--foreground)]">
+                  {topSteps.map((chk, idx) => {
+                    const chkField = getFieldText(
+                      `chk_${idx}`,
+                      chk.item,
+                      amTranslation?.translated.checklist_items[idx]
+                    );
+                    return (
+                      <li key={idx}>
+                        <span lang={chkField.fieldLang}>{chkField.text}</span>
+                        {chk.article && (
+                          <button
+                            type="button"
+                            lang="en"
+                            onClick={() => onOpenEvidence(chk.article!)}
+                            className="ml-1.5 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
+                          >
+                            [Art. {chk.article}]
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
+          </section>
+
+          {/* d) Consolidated single compact notice below the answer card */}
+          {warningMessages.length > 0 && (
+            <div
+              data-result-block="consolidated-notice"
+              className="no-print rounded-lg bg-[var(--surface-muted)] px-3.5 py-2.5 text-xs text-[var(--muted)]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span>{t("result_combined_notice")}</span>
+                <button
+                  type="button"
+                  aria-expanded={noticeDetailsOpen}
+                  onClick={() => setNoticeDetailsOpen((v) => !v)}
+                  className="font-semibold text-[var(--accent)] underline"
+                >
+                  {t("result_notice_details")}
+                </button>
+              </div>
+              {noticeDetailsOpen && (
+                <ul className="mt-2 list-disc pl-4 space-y-1 text-[var(--foreground)]">
+                  {warningMessages.map((msg, i) => (
+                    <li key={i}>{msg}</li>
+                  ))}
+                  <li>{t("law_text_english_note")}</li>
+                </ul>
+              )}
+            </div>
+          )}
+
+          {/* c) Collapsed accordions (all closed by default) */}
+          <div
+            data-result-block="accordions"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 sm:px-5"
+          >
+            <Accordion
+              id="acc-why"
+              title={t("result_why_accordion", {
+                count: answer.key_points.length,
+              })}
+            >
+              <p className="mb-3 text-xs text-[var(--muted)]">
+                {t("law_text_english_note")}
+              </p>
               <ul className="space-y-3">
                 {answer.key_points.map((kp, i) => {
                   const claimField = getFieldText(
@@ -467,31 +602,21 @@ export function ResultView({
                     amTranslation?.translated.key_points_claims[i]
                   );
                   return (
-                    <li
-                      key={i}
-                      className="rounded-lg border border-[var(--border)] p-3.5 space-y-2"
-                    >
+                    <li key={i} className="space-y-1.5 border-b border-[var(--border)]/60 pb-3 last:border-b-0 last:pb-0">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="flex-1 space-y-1">
-                          <p
-                            lang={claimField.fieldLang}
-                            className="text-sm font-medium text-[var(--foreground)]"
-                          >
-                            {claimField.text}
-                          </p>
-                          {claimField.isFallback && (
-                            <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                              {t("result_field_fallback_notice")}
-                            </p>
-                          )}
-                        </div>
+                        <p
+                          lang={claimField.fieldLang}
+                          className="text-sm font-medium text-[var(--foreground)]"
+                        >
+                          {claimField.text}
+                        </p>
                         <button
                           type="button"
                           lang="en"
                           onClick={() =>
                             onOpenEvidence(kp.article, kp.sub_article)
                           }
-                          className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                          className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
                         >
                           {formatChipLabel(kp.article, kp.sub_article)}
                         </button>
@@ -506,91 +631,55 @@ export function ResultView({
                   );
                 })}
               </ul>
-            )}
-          </section>
+            </Accordion>
 
-          {/* Checklist */}
-          <section className="print-break-inside-avoid rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-5">
-            <h3 className="text-base font-semibold">
-              {t("result_checklist_heading")}
-            </h3>
+            <Accordion
+              id="acc-checklist"
+              title={t("result_checklist_accordion", {
+                count: answer.checklist.length,
+              })}
+            >
+              <ul className="space-y-2 text-sm">
+                {answer.checklist.map((chk, idx) => {
+                  const chkField = getFieldText(
+                    `chk_${idx}`,
+                    chk.item,
+                    amTranslation?.translated.checklist_items[idx]
+                  );
+                  return (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-[var(--surface-muted)]/60 p-3 text-sm"
+                    >
+                      <span lang={chkField.fieldLang}>{chkField.text}</span>
+                      {chk.article ? (
+                        <button
+                          type="button"
+                          lang="en"
+                          onClick={() => onOpenEvidence(chk.article!)}
+                          className="ml-1.5 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
+                        >
+                          [Art. {chk.article}]
+                        </button>
+                      ) : (
+                        <span className="mt-1 block text-xs text-amber-700 dark:text-amber-300">
+                          {t("result_general_practice_badge")}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </Accordion>
 
-            <div className="grid gap-5 md:grid-cols-3 print:grid-cols-3">
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  {t("result_checklist_heading")}
-                </h4>
-                <ul className="mt-2 space-y-2 text-sm">
-                  {answer.checklist.map((chk, idx) => {
-                    const chkField = getFieldText(
-                      `chk_${idx}`,
-                      chk.item,
-                      amTranslation?.translated.checklist_items[idx]
-                    );
-                    return (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                      >
-                        <span lang={chkField.fieldLang}>{chkField.text}</span>
-                        {chk.article ? (
-                          <button
-                            type="button"
-                            lang="en"
-                            onClick={() => onOpenEvidence(chk.article!)}
-                            className="ml-1.5 inline-block font-mono font-semibold text-[var(--accent)] hover:underline"
-                          >
-                            [Art. {chk.article}]
-                          </button>
-                        ) : (
-                          <span className="mt-1 block text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                            {t("result_general_practice_badge")}
-                          </span>
-                        )}
-                        {chkField.isFallback && (
-                          <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-300">
-                            {t("result_field_fallback_notice")}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  {t("result_who_to_approach_heading")}
-                </h4>
-                <ul className="mt-2 space-y-2 text-sm">
-                  {answer.who_to_approach.map((w, idx) => {
-                    const whoField = getFieldText(
-                      `who_${idx}`,
-                      w,
-                      amTranslation?.translated.who_to_approach[idx]
-                    );
-                    return (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                      >
-                        <span lang={whoField.fieldLang}>{whoField.text}</span>
-                        {whoField.isFallback && (
-                          <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-300">
-                            {t("result_field_fallback_notice")}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                  {t("result_deadlines_heading")}
-                </h4>
-                <ul className="mt-2 space-y-2 text-sm">
+            <Accordion
+              id="acc-deadlines"
+              title={t("result_deadlines_accordion", {
+                count: answer.deadlines.length,
+              })}
+            >
+              <div className="space-y-4">
+                <ul className="space-y-2 text-sm">
                   {answer.deadlines.map((d, idx) => {
                     const dlField = getFieldText(
                       `dl_${idx}`,
@@ -598,182 +687,265 @@ export function ResultView({
                       amTranslation?.translated.deadlines_texts[idx]
                     );
                     return (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                      >
+                      <li key={idx} className="rounded-lg bg-[var(--surface-muted)]/60 p-3">
                         <span lang={dlField.fieldLang}>{dlField.text}</span>{" "}
                         <button
                           type="button"
                           lang="en"
                           onClick={() => onOpenEvidence(d.article)}
-                          className="font-mono font-semibold text-[var(--accent)] hover:underline"
+                          className="font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
                         >
                           [Art. {d.article}]
                         </button>
-                        {dlField.isFallback && (
-                          <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-300">
-                            {t("result_field_fallback_notice")}
-                          </span>
-                        )}
                       </li>
                     );
                   })}
                 </ul>
-              </div>
-            </div>
-          </section>
 
-          {/* Deadline Helper */}
-          <section className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="text-base font-semibold">
-                  {t("result_deadline_helper_heading")}
-                </h3>
-                <p className="text-xs text-[var(--muted)]">
-                  {t("result_deadline_helper_desc")}
+                <div className="border-t border-[var(--border)] pt-3 space-y-2">
+                  <label
+                    htmlFor="deadline-event-date"
+                    className="block text-xs font-semibold text-[var(--foreground)]"
+                  >
+                    {t("result_deadline_helper_heading")}
+                  </label>
+                  <p className="text-xs text-[var(--muted)]">
+                    {t("result_deadline_helper_desc")}
+                  </p>
+                  <input
+                    id="deadline-event-date"
+                    type="date"
+                    value={eventDate}
+                    onChange={(e) => setEventDate(e.target.value)}
+                    className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm"
+                  />
+                  {eventDate && (
+                    <div className="space-y-2 pt-2">
+                      {(rules_used ?? [])
+                        .filter((r) => r.id.startsWith("tl_"))
+                        .map((r) => {
+                          const canCompute =
+                            r.verified_level === "auto_checked" ||
+                            r.verified_level === "human_verified";
+                          const computed = canCompute
+                            ? computeDeadlineFromQuote(eventDate, r.source_quote)
+                            : null;
+                          return (
+                            <div
+                              key={r.id}
+                              lang="en"
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
+                            >
+                              <span>
+                                <strong>{r.outcome}</strong> —{" "}
+                                {r.article_refs.join(", ")}
+                                {computed && (
+                                  <span className="ml-2 font-mono text-[var(--accent)]">
+                                    ({computed.formula} → {computed.dateStr})
+                                  </span>
+                                )}
+                              </span>
+                              <span className="text-amber-700 dark:text-amber-300">
+                                {computed ? "Checked" : `See ${r.article_refs[0]}`}
+                              </span>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </Accordion>
+
+            <Accordion
+              id="acc-who"
+              title={t("result_who_accordion", {
+                count: answer.who_to_approach.length,
+              })}
+            >
+              <ul className="space-y-2 text-sm">
+                {answer.who_to_approach.map((w, idx) => {
+                  const whoField = getFieldText(
+                    `who_${idx}`,
+                    w,
+                    amTranslation?.translated.who_to_approach[idx]
+                  );
+                  return (
+                    <li
+                      key={idx}
+                      lang={whoField.fieldLang}
+                      className="rounded-lg bg-[var(--surface-muted)]/60 p-3"
+                    >
+                      {whoField.text}
+                    </li>
+                  );
+                })}
+              </ul>
+            </Accordion>
+
+            <Accordion id="acc-checked" title={t("result_checked_accordion")}>
+              <div className="space-y-2 text-xs text-[var(--muted)]">
+                <p className="font-medium text-[var(--foreground)]">
+                  {t("result_checked_summary", {
+                    passed: verifier_report.passed_citations,
+                    removed: verifier_report.removed_count,
+                    nonLegal: verifier_report.non_legal_items,
+                  })}
+                </p>
+                {warningMessages.map((msg, i) => (
+                  <p key={i}>{msg}</p>
+                ))}
+                <p lang="en">
+                  {t("result_model_info", {
+                    model:
+                      lang === "am"
+                        ? `${GENERATION_MODEL} + ${TRANSLATION_MODEL}`
+                        : GENERATION_MODEL,
+                  })}
                 </p>
               </div>
-              <input
-                type="date"
-                value={eventDate}
-                onChange={(e) => setEventDate(e.target.value)}
-                aria-label={t("result_deadline_event_label")}
-                className="min-h-[38px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm"
-              />
-            </div>
+            </Accordion>
 
-            {eventDate && (
-              <div className="space-y-2 pt-2">
-                {(rules_used ?? [])
-                  .filter((r) => r.id.startsWith("tl_"))
-                  .map((r) => {
-                    const canCompute =
-                      r.verified_level === "auto_checked" ||
-                      r.verified_level === "human_verified";
-                    const computed = canCompute
-                      ? computeDeadlineFromQuote(eventDate, r.source_quote)
-                      : null;
-                    return (
-                      <div
-                        key={r.id}
-                        lang="en"
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
-                      >
-                        <div>
-                          <span className="font-semibold">{r.outcome}</span>{" "}
-                          <span className="text-[var(--muted)]">
-                            — {r.article_refs.join(", ")}
-                          </span>
-                          {computed && (
-                            <span className="ml-2 font-mono text-[var(--accent)]">
-                              ({computed.formula} → {computed.dateStr})
-                            </span>
-                          )}
-                        </div>
-                        <span className="font-medium text-amber-700 dark:text-amber-300">
-                          {computed
-                            ? r.verified_level === "human_verified"
-                              ? "Human verified"
-                              : "Auto-checked"
-                            : `See ${r.article_refs[0]}`}
-                        </span>
-                      </div>
-                    );
-                  })}
+            <Accordion
+              id="acc-role"
+              title={t("result_role_accordion", { role: otherRoleLabel })}
+            >
+              <button
+                type="button"
+                disabled={switchingRole}
+                onClick={() => onSwitchRole(otherRole)}
+                className="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] hover:border-[var(--accent)] disabled:opacity-50"
+              >
+                {switchingRole
+                  ? t("result_switching_role", { role: otherRole })
+                  : otherRole === "employer"
+                  ? t("result_switch_to_employer")
+                  : t("result_switch_to_worker")}
+              </button>
+            </Accordion>
+
+            <Accordion
+              id="acc-find-more"
+              title={t("result_find_more_accordion")}
+            >
+              <div className="space-y-4">
+                <LookupBox
+                  onSelectArticle={(art) =>
+                    onOpenEvidence(art, undefined, "official")
+                  }
+                />
+                {showBeyondPointers && pointerArticles.length > 0 && (
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold">{t("beyond_title")}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {pointerArticles.map((artNum) => (
+                        <button
+                          key={artNum}
+                          type="button"
+                          lang="en"
+                          onClick={() => setActivePointerArt(artNum)}
+                          className={`min-h-[34px] rounded-md border px-3 py-1 font-mono text-xs font-semibold ${
+                            activePointerArt === artNum
+                              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                              : "border-[var(--border)] bg-[var(--surface-muted)]"
+                          }`}
+                        >
+                          Art. {artNum}
+                        </button>
+                      ))}
+                    </div>
+                    {activePointerArt !== null &&
+                      pointerLocations[activePointerArt] && (
+                        <PdfPageViewer
+                          articleNumber={activePointerArt}
+                          regions={pointerLocations[activePointerArt].regions}
+                          pages={pointerLocations[activePointerArt].pages}
+                          totalPages={
+                            pointerLocations[activePointerArt].totalPages
+                          }
+                        />
+                      )}
+                  </div>
+                )}
               </div>
+            </Accordion>
+
+            <Accordion id="acc-report" title={t("result_report_accordion")}>
+              <div className="space-y-3 text-xs">
+                <p className="text-[var(--muted)]">{t("result_report_title")}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label={t("result_report_issue_label")}
+                    value={reportIssue}
+                    onChange={(e) => setReportIssue(e.target.value)}
+                    className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+                  >
+                    <option value="Incorrect citation">
+                      {t("result_report_issue_citation")}
+                    </option>
+                    <option value="Missing article">
+                      {t("result_report_issue_missing")}
+                    </option>
+                    <option value="Wrong applicability">
+                      {t("result_report_issue_applicability")}
+                    </option>
+                    <option value="Other">
+                      {t("result_report_issue_other")}
+                    </option>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={copyProblemReport}
+                    className="min-h-[40px] rounded-lg bg-[var(--accent)] px-3.5 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
+                  >
+                    {copied ? t("result_report_copied") : t("result_report_copy")}
+                  </button>
+                </div>
+              </div>
+            </Accordion>
+          </div>
+
+          {/* Desktop Print / Ask Another buttons */}
+          <div className="no-print hidden sm:flex items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="min-h-[44px] rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+            >
+              {t("result_save_print")}
+            </button>
+            {onAskAnother && (
+              <button
+                type="button"
+                onClick={onAskAnother}
+                className="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+              >
+                {t("result_ask_another")}
+              </button>
             )}
-          </section>
+          </div>
         </>
       )}
 
-      {/* Automatic "Beyond the explanation" highlighted PDF pointers */}
-      {showBeyondPointers && pointerArticles.length > 0 && (
-        <section className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
-          <div>
-            <h3 className="text-base font-semibold text-[var(--foreground)]">
-              {t("beyond_title")}
-            </h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              {t("beyond_subtitle")}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {pointerArticles.map((artNum) => (
-              <button
-                key={artNum}
-                type="button"
-                lang="en"
-                onClick={() => setActivePointerArt(artNum)}
-                className={`min-h-[34px] rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors ${
-                  activePointerArt === artNum
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                    : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)] hover:border-[var(--accent)]"
-                }`}
-              >
-                Art. {artNum}
-                {pointerLocations[artNum]?.title
-                  ? `: ${pointerLocations[artNum].title}`
-                  : ""}
-              </button>
-            ))}
-          </div>
-
-          {activePointerArt !== null && pointerLocations[activePointerArt] && (
-            <PdfPageViewer
-              articleNumber={activePointerArt}
-              regions={pointerLocations[activePointerArt].regions}
-              pages={pointerLocations[activePointerArt].pages}
-              totalPages={pointerLocations[activePointerArt].totalPages}
-            />
-          )}
-        </section>
-      )}
-
-      {/* Local-only problem report */}
-      <div className="no-print flex flex-col items-start gap-2 pt-1">
-        <button
-          type="button"
-          onClick={() => setReportOpen((o) => !o)}
-          className="text-xs font-medium text-[var(--muted)] underline hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
-        >
-          {t("result_report_btn")}
-        </button>
-
-        {reportOpen && (
-          <div className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 text-xs">
-            <p className="font-semibold text-[var(--foreground)]">
-              {t("result_report_title")}
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                aria-label={t("result_report_issue_label")}
-                value={reportIssue}
-                onChange={(e) => setReportIssue(e.target.value)}
-                className="min-h-[36px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
-              >
-                <option value="Incorrect citation">
-                  {t("result_report_issue_citation")}
-                </option>
-                <option value="Missing article">
-                  {t("result_report_issue_missing")}
-                </option>
-                <option value="Wrong applicability">
-                  {t("result_report_issue_applicability")}
-                </option>
-                <option value="Other">{t("result_report_issue_other")}</option>
-              </select>
-              <button
-                type="button"
-                onClick={copyProblemReport}
-                className="min-h-[36px] rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
-              >
-                {copied ? t("result_report_copied") : t("result_report_copy")}
-              </button>
-            </div>
-          </div>
+      {/* f) Sticky bottom bar on mobile */}
+      <div className="no-print fixed inset-x-0 bottom-0 z-20 flex items-center gap-2 border-t border-[var(--border)] bg-[var(--surface)]/95 px-4 py-2.5 backdrop-blur sm:hidden">
+        {isApplicable && (
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="min-h-[44px] flex-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white"
+          >
+            {t("result_save_print")}
+          </button>
+        )}
+        {onAskAnother && (
+          <button
+            type="button"
+            onClick={onAskAnother}
+            className="min-h-[44px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--foreground)]"
+          >
+            {t("result_ask_another")}
+          </button>
         )}
       </div>
     </div>
