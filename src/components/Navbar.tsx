@@ -44,7 +44,7 @@ export function Navbar() {
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap sm:px-6">
         <Link
           href="/"
           className="flex items-center gap-2.5 font-semibold tracking-tight text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
@@ -59,7 +59,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="flex flex-1 items-center justify-end gap-1 sm:gap-1.5 overflow-x-auto"
+          className="order-last flex w-full items-center justify-between gap-1 border-t border-[var(--border)]/60 pt-2 sm:order-none sm:w-auto sm:flex-1 sm:justify-end sm:border-t-0 sm:pt-0 sm:gap-1.5"
         >
           {navLinks.map((item) => {
             const active =
@@ -69,7 +69,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs sm:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                className={`whitespace-nowrap rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                   active
                     ? "bg-[var(--accent)]/12 text-[var(--accent)]"
                     : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
@@ -79,11 +79,13 @@ export function Navbar() {
               </Link>
             );
           })}
+        </nav>
 
+        <div className="flex items-center gap-1.5">
           <div
             role="group"
             aria-label={t("nav_lang_switch_label")}
-            className="ml-1 inline-flex shrink-0 items-center rounded-md border border-[var(--border)] bg-[var(--surface-muted)] p-0.5"
+            className="inline-flex shrink-0 items-center rounded-md border border-[var(--border)] bg-[var(--surface-muted)] p-0.5"
           >
             <button
               type="button"
@@ -117,11 +119,11 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={dark ? t("nav_switch_to_light") : t("nav_switch_to_dark")}
-            className="ml-0.5 shrink-0 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="shrink-0 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             {dark ? t("nav_light") : t("nav_dark")}
           </button>
-        </nav>
+        </div>
       </div>
     </header>
   );
