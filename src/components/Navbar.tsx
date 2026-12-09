@@ -45,13 +45,29 @@ export function Navbar() {
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
+          aria-label="HigLeSira — ህግ ለሥራ"
           className="flex items-center gap-2.5 font-semibold text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-bold text-white">
-            HL
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v18" />
+              <path d="M5 7h14" />
+              <path d="M3 14l2-7 2 7a2.5 2.5 0 0 1-4 0z" />
+              <path d="M17 14l2-7 2 7a2.5 2.5 0 0 1-4 0z" />
+              <path d="M8 21h8" />
+            </svg>
           </span>
-          <span className="text-base sm:text-lg" lang="en">
-            HigLeSira
+          <span className="text-base sm:text-lg font-bold" lang="am">
+            ህግ ለሥራ
           </span>
         </Link>
 

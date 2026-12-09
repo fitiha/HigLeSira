@@ -2,13 +2,37 @@
 
 import { useT } from "@/i18n/context";
 
-export function AboutClient({ sourceText }: { sourceText: string }) {
+export interface SourceItem {
+  label: string;
+  value: string;
+}
+
+function renderValueWithLinks(val: string) {
+  const parts = val.split(/(https?:\/\/[^\s)]+)/g);
+  return parts.map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[var(--accent)] underline break-all hover:text-[var(--accent-hover)]"
+      >
+        {part}
+      </a>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  );
+}
+
+export function AboutClient({ sourceItems }: { sourceItems: SourceItem[] }) {
   const { t } = useT();
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
           {t("about_eyebrow")}
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
@@ -30,14 +54,27 @@ export function AboutClient({ sourceText }: { sourceText: string }) {
         </p>
       </section>
 
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4">
         <h2 className="text-lg font-semibold">{t("about_source_heading")}</h2>
-        <pre
-          lang="en"
-          className="whitespace-pre-wrap rounded-lg bg-[var(--surface-muted)] p-4 font-mono text-xs text-[var(--foreground)]"
-        >
-          {sourceText}
-        </pre>
+        {sourceItems.length === 0 ? (
+          <p className="text-sm text-[var(--muted)]">Source record not found.</p>
+        ) : (
+          <dl lang="en" className="divide-y divide-[var(--border)] text-sm">
+            {sourceItems.map((item) => (
+              <div
+                key={item.label}
+                className="py-2.5 first:pt-0 last:pb-0 sm:grid sm:grid-cols-3 sm:gap-4"
+              >
+                <dt className="font-semibold text-[var(--foreground)]">
+                  {item.label}
+                </dt>
+                <dd className="mt-0.5 text-[var(--muted)] sm:col-span-2 sm:mt-0">
+                  {renderValueWithLinks(item.value)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </section>
 
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
