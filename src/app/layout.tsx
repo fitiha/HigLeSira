@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { AdaptiveProvider } from "@/adapt/AdaptiveContext";
 import { Disclaimer } from "@/components/Disclaimer";
 import { Navbar } from "@/components/Navbar";
 import { I18nProvider } from "@/i18n/context";
@@ -21,15 +22,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <I18nProvider>
-          <Suspense
-            fallback={
-              <div className="h-14 border-b border-[var(--border)] bg-[var(--surface)]" />
-            }
-          >
-            <Navbar />
-          </Suspense>
-          <main className="flex-1">{children}</main>
-          <Disclaimer />
+          <AdaptiveProvider>
+            <Suspense
+              fallback={
+                <div className="h-14 border-b border-[var(--border)] bg-[var(--surface)]" />
+              }
+            >
+              <Navbar />
+            </Suspense>
+            <main className="flex-1">{children}</main>
+            <Disclaimer />
+          </AdaptiveProvider>
         </I18nProvider>
       </body>
     </html>
