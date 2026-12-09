@@ -13,7 +13,7 @@ export function DisclaimerClient({
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-6 text-xs text-[var(--muted)]">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-2">
+      <div className="mx-auto max-w-2xl px-4 sm:px-6 space-y-2">
         <p className="font-semibold text-[var(--foreground)]">
           {t("legal_disclaimer_title")}
         </p>

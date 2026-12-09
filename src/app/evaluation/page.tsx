@@ -150,6 +150,9 @@ export default function EvaluationPage() {
           <p className="mt-1 text-sm text-[var(--muted)]">
             {t("eval_subtitle")}
           </p>
+          <p className="mt-2 max-w-2xl text-sm text-[var(--foreground)]">
+            {t("eval_plain_summary", { n: sampleN })}
+          </p>
         </div>
         <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs">
           {(

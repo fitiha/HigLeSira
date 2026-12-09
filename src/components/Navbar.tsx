@@ -8,14 +8,9 @@ import { useT } from "@/i18n/context";
 export function Navbar() {
   const pathname = usePathname();
   const [dark, setDark] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang, t } = useT();
-
-  const navLinks = [
-    { href: "/guide", label: t("nav_guide") },
-    { href: "/law", label: t("nav_law") },
-    { href: "/evaluation", label: t("nav_evaluation") },
-    { href: "/about", label: t("nav_about") },
-  ];
 
   useEffect(() => {
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -42,14 +37,17 @@ export function Navbar() {
     }
   };
 
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname?.startsWith(href));
+
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap sm:px-6">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-semibold tracking-tight text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
+          className="flex items-center gap-2.5 font-semibold text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-bold text-white shadow-xs">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-bold text-white">
             HL
           </span>
           <span className="text-base sm:text-lg" lang="en">
@@ -57,31 +55,77 @@ export function Navbar() {
           </span>
         </Link>
 
+        {/* Desktop nav: Guide, Law, More dropdown */}
         <nav
           aria-label="Primary"
-          className="order-last flex w-full items-center justify-between gap-1 border-t border-[var(--border)]/60 pt-2 sm:order-none sm:w-auto sm:flex-1 sm:justify-end sm:border-t-0 sm:pt-0 sm:gap-1.5"
+          className="hidden sm:flex items-center gap-1"
         >
-          {navLinks.map((item) => {
-            const active =
-              pathname === item.href ||
-              (item.href !== "/" && pathname?.startsWith(item.href));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`whitespace-nowrap rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-                  active
-                    ? "bg-[var(--accent)]/12 text-[var(--accent)]"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          <Link
+            href="/guide"
+            className={`min-h-[40px] inline-flex items-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              isActive("/guide")
+                ? "bg-[var(--accent)]/12 text-[var(--accent)]"
+                : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+            }`}
+          >
+            {t("nav_guide")}
+          </Link>
+          <Link
+            href="/law"
+            className={`min-h-[40px] inline-flex items-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              isActive("/law")
+                ? "bg-[var(--accent)]/12 text-[var(--accent)]"
+                : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+            }`}
+          >
+            {t("nav_law")}
+          </Link>
+
+          <div className="relative">
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((v) => !v)}
+              className="min-h-[40px] inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              <span>{t("nav_more")}</span>
+              <span aria-hidden="true" className="text-xs">
+                ▾
+              </span>
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 mt-1 w-44 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 shadow-md">
+                <Link
+                  href="/evaluation"
+                  onClick={() => setMoreOpen(false)}
+                  className="block rounded-md px-3 py-2 text-sm text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                >
+                  {t("nav_evaluation")}
+                </Link>
+                <Link
+                  href="/about"
+                  onClick={() => setMoreOpen(false)}
+                  className="block rounded-md px-3 py-2 text-sm text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                >
+                  {t("nav_about")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    toggleTheme();
+                    setMoreOpen(false);
+                  }}
+                  className="w-full rounded-md px-3 py-2 text-left text-sm text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                >
+                  {dark ? t("nav_light") : t("nav_dark")}
+                </button>
+              </div>
+            )}
+          </div>
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        {/* Always-reachable language switch + mobile menu button */}
+        <div className="flex items-center gap-2">
           <div
             role="group"
             aria-label={t("nav_lang_switch_label")}
@@ -92,9 +136,9 @@ export function Navbar() {
               onClick={() => setLang("en")}
               aria-pressed={lang === "en"}
               lang="en"
-              className={`rounded px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              className={`min-h-[34px] rounded px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                 lang === "en"
-                  ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
+                  ? "bg-[var(--surface)] text-[var(--foreground)]"
                   : "text-[var(--muted)] hover:text-[var(--foreground)]"
               }`}
             >
@@ -105,9 +149,9 @@ export function Navbar() {
               onClick={() => setLang("am")}
               aria-pressed={lang === "am"}
               lang="am"
-              className={`rounded px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              className={`min-h-[34px] rounded px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                 lang === "am"
-                  ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
+                  ? "bg-[var(--surface)] text-[var(--foreground)]"
                   : "text-[var(--muted)] hover:text-[var(--foreground)]"
               }`}
             >
@@ -117,14 +161,61 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={dark ? t("nav_switch_to_light") : t("nav_switch_to_dark")}
-            className="shrink-0 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="sm:hidden min-h-[38px] rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            {dark ? t("nav_light") : t("nav_dark")}
+            {t("nav_menu")}
           </button>
         </div>
       </div>
+
+      {/* Compact mobile drawer */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile"
+          className="sm:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-2 space-y-1"
+        >
+          <Link
+            href="/guide"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+          >
+            {t("nav_guide")}
+          </Link>
+          <Link
+            href="/law"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+          >
+            {t("nav_law")}
+          </Link>
+          <Link
+            href="/evaluation"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+          >
+            {t("nav_evaluation")}
+          </Link>
+          <Link
+            href="/about"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+          >
+            {t("nav_about")}
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              toggleTheme();
+              setMobileMenuOpen(false);
+            }}
+            className="flex min-h-[44px] w-full items-center rounded-md px-3 text-left text-sm font-medium text-[var(--muted)] hover:bg-[var(--surface-muted)]"
+          >
+            {dark ? t("nav_light") : t("nav_dark")}
+          </button>
+        </nav>
+      )}
     </header>
   );
 }
