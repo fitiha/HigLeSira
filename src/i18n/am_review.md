@@ -13,7 +13,7 @@
 | `legal_disclaimer_body` | HigLeSira helps you find relevant articles of Ethiopia's Labour Proclamation No. 1156/2019. Always verify your specific situation with the local labour office or a qualified legal professional. The Amharic text published in the Federal Negarit Gazette is authoritative; this tool uses an English translation. | HigLeSira የኢትዮጵያን የሰራተኛ አዋጅ ቁጥር 1156/2019 አግባብነት ያላቸውን አንቀጾች እንዲያገኙ ይረዳዎታል። ሁልጊዜም የእርስዎን ልዩ ሁኔታ ከአካባቢው የስራና ክህሎት ቢሮ ወይም ብቁ ከሆኑ የህግ ባለሙያዎች ጋር ያረጋግጡ። በፌደራል ነጋሪት ጋዜጣ የታተመው የአማርኛ ጽሁፍ ተሰሚነት አለው፤ ይህ መሳሪያ የእንግሊዝኛ ትርጉም ይጠቀማል። | machine-translated, not yet reviewed |
 | `legal_source_line` | Law text source: {source} (downloaded {date}). | የህጉ ጽሁፍ ምንጭ፡ {source} (የወረደበት ቀን {date}). | machine-translated, not yet reviewed |
 | `law_text_english_note` | The law text is shown in English (translation). The Amharic text of the law is authoritative. | የህጉ ጽሁፍ በእንግሊዝኛ (ትርጉም) ቀርቧል። የህጉ የአማርኛ ጽሁፍ ተሰሚነት አለው። | machine-translated, not yet reviewed |
-| `am_machine_translated_notice` | The Amharic interface text is machine-translated and may contain errors. | የአማርኛ በይነገጽ ጽሁፍ በማሽን የተተረጎመ ሲሆን ስህተቶች ሊኖሩት ይችላሉ። | machine-translated, not yet reviewed |
+| `am_machine_translated_notice` | The Amharic interface text is machine-translated and may contain errors. | የዚህ ድረ-ገጽ የአማርኛ ጽሁፍ በኮምፒውተር የተተረጎመ ስለሆነ ስህተቶች ሊኖሩበት ይችላሉ። | machine-translated, not yet reviewed |
 | `privacy_notice_api` | Your question is sent to Google's Gemini API to generate the answer. Do not enter names, ID numbers, employer names or other identifying details. | መልሱን ለማመንጨት ጥያቄዎ ወደ ጎግል ጀሚኒ (Gemini) ኤፒአይ ይላካል። ስሞችን፣ የመታወቂያ ቁጥሮችን፣ የአሰሪ ስሞችን ወይም ሌሎች መለዮዎችን አያስገቡ። | machine-translated, not yet reviewed |
 | `privacy_notice_browser` | User profiles remain in browser memory only and are never stored or logged on the server. | የተጠቃሚ መገለጫዎች በአሳሽ ማህደረ ትውስታ ውስጥ ብቻ የሚቆዩ ሲሆን በአገልጋዩ ላይ ፈጽሞ አይቀመጡም ወይም አይመዝገቡም። | machine-translated, not yet reviewed |
 | `banner_applies_yes` | The law applies | ህጉ ተፈጻሚነት አለው | machine-translated, not yet reviewed |
@@ -52,7 +52,7 @@
 | `nav_switch_to_dark` | Switch to dark mode | ወደ ጨለማ ዘዴ ቀይር | machine-translated, not yet reviewed |
 | `nav_lang_en` | English | English | machine-translated, not yet reviewed |
 | `nav_lang_am` | አማርኛ | አማርኛ | machine-translated, not yet reviewed |
-| `nav_lang_switch_label` | Switch interface language | የበይነገጽ ቋንቋ ቀይር | machine-translated, not yet reviewed |
+| `nav_lang_switch_label` | Switch interface language | ቋንቋ ቀይር | machine-translated, not yet reviewed |
 | `home_eyebrow` | Ethiopia · Labour Proclamation No. 1156/2019 | ኢትዮጵያ · የሰራተኛ አዋጅ ቁጥር 1156/2019 | machine-translated, not yet reviewed |
 | `home_title` | Understand your workplace rights and obligations, article by article. | የስራ ቦታ መብቶችዎን እና ግዴታዎችዎን አንቀጽ በአንቀጽ ይረዱ። | machine-translated, not yet reviewed |
 | `home_subtitle` | HigLeSira helps workers and small employers in Ethiopia check whether the Labour Proclamation applies to their work, find the exact articles that govern their situation, and see practical next steps with verifiable citations. | HigLeSira ሰራተኞች እና ትናንሽ ቀጣሪዎች አዋጁ በስራቸው ላይ ተፈጻሚነት እንዳለው እንዲያረጋግጡ፣ ሁኔታቸውን የሚመሩትን ትክክለኛ አንቀጾች እንዲያገኙ እና ሊወሰዱ የሚገባቸውን ተግባራዊቀጣይ እርምጃዎች በማስረጃ ማጣቀሻዎች እንዲመለከቱ ይረዳል። | machine-translated, not yet reviewed |
