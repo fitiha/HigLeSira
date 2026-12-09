@@ -124,6 +124,7 @@ export default function LawExplorerPage() {
         </p>
       </div>
 
+      {/* Search Box First + Collapsed Browse Tree */}
       <LookupBox
         onSelectArticle={(artNum) => {
           setSelectedNum(artNum);
@@ -131,96 +132,100 @@ export default function LawExplorerPage() {
         }}
       />
 
-      {/* Search & Filters */}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          runSearch();
-        }}
-        className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3"
-      >
-        <div className="flex flex-wrap gap-2">
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("law_search_placeholder")}
-            className="min-h-[42px] min-w-[220px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-          />
-          <button
-            type="submit"
-            disabled={loading}
-            className="min-h-[42px] rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
-          >
-            {loading ? t("law_searching") : t("law_search_btn")}
-          </button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5">
-            {(
-              [
-                ["hybrid", t("law_mode_hybrid")],
-                ["keyword", t("law_mode_bm25")],
-                ["vector", t("law_mode_vector")],
-              ] as const
-            ).map(([m, label]) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setMode(m);
-                  if (query.trim()) runSearch(query, m, partFilter, chapterFilter);
-                }}
-                className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium ${
-                  mode === m
-                    ? "bg-[var(--accent)] text-white"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+      <details className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+        <summary className="cursor-pointer text-sm font-semibold text-[var(--foreground)] select-none">
+          {t("law_browse_tree")}
+        </summary>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            runSearch();
+          }}
+          className="mt-3 space-y-3 border-t border-[var(--border)] pt-3"
+        >
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("law_search_placeholder")}
+              className="min-h-[42px] min-w-[200px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="min-h-[42px] rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            >
+              {loading ? t("law_searching") : t("law_search_btn")}
+            </button>
           </div>
 
-          <select
-            aria-label={t("law_all_parts")}
-            value={partFilter}
-            onChange={(e) => {
-              const p = e.target.value;
-              setPartFilter(p);
-              setChapterFilter("");
-              runSearch(query, mode, p, "");
-            }}
-            className="min-h-[34px] max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
-          >
-            <option value="">{t("law_all_parts")}</option>
-            {parts.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5">
+              {(
+                [
+                  ["hybrid", t("law_mode_hybrid")],
+                  ["keyword", t("law_mode_bm25")],
+                  ["vector", t("law_mode_vector")],
+                ] as const
+              ).map(([m, label]) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    setMode(m);
+                    if (query.trim()) runSearch(query, m, partFilter, chapterFilter);
+                  }}
+                  className={`min-h-[32px] rounded-md px-2.5 py-1 font-medium ${
+                    mode === m
+                      ? "bg-[var(--accent)] text-white"
+                      : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
 
-          <select
-            aria-label={t("law_all_chapters")}
-            value={chapterFilter}
-            onChange={(e) => {
-              const c = e.target.value;
-              setChapterFilter(c);
-              runSearch(query, mode, partFilter, c);
-            }}
-            className="min-h-[34px] max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
-          >
-            <option value="">{t("law_all_chapters")}</option>
-            {chapters.map(([raw, disp]) => (
-              <option key={raw} value={raw}>
-                {disp}
-              </option>
-            ))}
-          </select>
-        </div>
-      </form>
+            <select
+              aria-label={t("law_all_parts")}
+              value={partFilter}
+              onChange={(e) => {
+                const p = e.target.value;
+                setPartFilter(p);
+                setChapterFilter("");
+                runSearch(query, mode, p, "");
+              }}
+              className="min-h-[36px] max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+            >
+              <option value="">{t("law_all_parts")}</option>
+              {parts.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label={t("law_all_chapters")}
+              value={chapterFilter}
+              onChange={(e) => {
+                const c = e.target.value;
+                setChapterFilter(c);
+                runSearch(query, mode, partFilter, c);
+              }}
+              className="min-h-[36px] max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+            >
+              <option value="">{t("law_all_chapters")}</option>
+              {chapters.map(([raw, disp]) => (
+                <option key={raw} value={raw}>
+                  {disp}
+                </option>
+              ))}
+            </select>
+          </div>
+        </form>
+      </details>
 
       {error && (
         <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">

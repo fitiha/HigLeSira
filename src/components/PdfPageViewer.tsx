@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useT } from "@/i18n/context";
 import type { PageDimension, PdfRegion } from "@/lib/locations";
 
@@ -24,15 +24,45 @@ export function PdfPageViewer({
   );
   const startPage = articlePages[0] ?? 2;
 
-  const [currentPage, setCurrentPage] = useState<number>(startPage);
-  const [zoom, setZoom] = useState<number>(1);
-  const [imgLoaded, setImgLoaded] = useState<boolean>(false);
+  const [viewState, setViewState] = useState<{
+    artNum: number;
+    page: number;
+    zoom: number;
+    loaded: boolean;
+  }>({
+    artNum: articleNumber,
+    page: startPage,
+    zoom: 1,
+    loaded: false,
+  });
 
-  useEffect(() => {
-    setCurrentPage(startPage);
-    setZoom(1);
-    setImgLoaded(false);
-  }, [articleNumber, startPage]);
+  const currentPage =
+    viewState.artNum === articleNumber ? viewState.page : startPage;
+  const zoom = viewState.artNum === articleNumber ? viewState.zoom : 1;
+  const imgLoaded = viewState.artNum === articleNumber ? viewState.loaded : false;
+
+  const setZoom = (fn: ((prev: number) => number) | number) => {
+    setViewState((prev) => {
+      const baseZoom = prev.artNum === articleNumber ? prev.zoom : 1;
+      const basePage = prev.artNum === articleNumber ? prev.page : startPage;
+      const baseLoaded = prev.artNum === articleNumber ? prev.loaded : false;
+      const nextZoom = typeof fn === "function" ? fn(baseZoom) : fn;
+      return {
+        artNum: articleNumber,
+        page: basePage,
+        zoom: nextZoom,
+        loaded: baseLoaded,
+      };
+    });
+  };
+  const setImgLoaded = (loaded: boolean) => {
+    setViewState((prev) => ({
+      artNum: articleNumber,
+      page: prev.artNum === articleNumber ? prev.page : startPage,
+      zoom: prev.artNum === articleNumber ? prev.zoom : 1,
+      loaded,
+    }));
+  };
 
   const pageRegions = useMemo(
     () => regions.filter((r) => r.page === currentPage),
@@ -46,8 +76,12 @@ export function PdfPageViewer({
   const goPage = (p: number) => {
     const clamped = Math.max(1, Math.min(totalPages, p));
     if (clamped !== currentPage) {
-      setImgLoaded(false);
-      setCurrentPage(clamped);
+      setViewState({
+        artNum: articleNumber,
+        page: clamped,
+        zoom,
+        loaded: false,
+      });
     }
   };
 
@@ -71,91 +105,73 @@ export function PdfPageViewer({
         }
       }}
     >
-      {/* Legend */}
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]/60 p-3 text-xs space-y-2">
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="inline-block h-3 w-3 rounded-xs border-2 border-teal-700 bg-teal-500/25 dark:border-teal-300" />
-            {t("pdf_legend_en")}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="inline-block h-3 w-3 rounded-xs border-2 border-amber-700 bg-amber-500/25 dark:border-amber-300" />
-            {t("pdf_legend_am")}
-          </span>
-          {pageRegions.some((r) => r.approx) && (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-950 dark:bg-amber-950/60 dark:text-amber-200">
-              {t("pdf_legend_approx")}
-            </span>
-          )}
-        </div>
-        <p className="text-[11px] font-semibold text-[var(--foreground)]">
+      {/* One-line legend */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-[var(--surface-muted)]/60 px-3 py-2 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <span className="inline-block h-3 w-3 rounded-xs border-2 border-teal-700 bg-teal-500/25 dark:border-teal-300" />
+          {t("pdf_legend_en")}
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <span className="inline-block h-3 w-3 rounded-xs border-2 border-amber-700 bg-amber-500/25 dark:border-amber-300" />
+          {t("pdf_legend_am")}
+        </span>
+        <span className="font-semibold text-[var(--foreground)]">
           {t("pdf_legend_authoritative")}
-        </p>
+        </span>
       </div>
 
-      {/* Article Page Tabs (if article spans multiple pages) */}
-      {articlePages.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          {articlePages.map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => goPage(p)}
-              className={`min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                currentPage === p
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
-              }`}
-            >
-              p. {p}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Controls */}
+      {/* Compact toolbar: page tabs + prev/next + zoom */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-1.5">
+          {articlePages.length > 1 &&
+            articlePages.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => goPage(p)}
+                className={`min-h-[34px] rounded-md border px-2 py-1 font-medium ${
+                  currentPage === p
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                    : "border-[var(--border)] bg-[var(--surface)]"
+                }`}
+              >
+                p.{p}
+              </button>
+            ))}
           <button
             type="button"
             disabled={currentPage <= 1}
             onClick={() => goPage(currentPage - 1)}
+            aria-label={t("pdf_prev_page")}
             className="min-h-[34px] rounded-md border border-[var(--border)] px-2.5 py-1 font-medium hover:bg-[var(--surface-muted)] disabled:opacity-40"
           >
-            {t("pdf_prev_page")}
+            ←
           </button>
-          <span className="px-1.5 font-mono text-[var(--muted)]">
-            {t("pdf_page_of", { page: currentPage, total: totalPages })}
+          <span className="px-1 font-mono text-[var(--muted)]">
+            {currentPage}/{totalPages}
           </span>
           <button
             type="button"
             disabled={currentPage >= totalPages}
             onClick={() => goPage(currentPage + 1)}
+            aria-label={t("pdf_next_page")}
             className="min-h-[34px] rounded-md border border-[var(--border)] px-2.5 py-1 font-medium hover:bg-[var(--surface-muted)] disabled:opacity-40"
           >
-            {t("pdf_next_page")}
+            →
           </button>
-          {currentPage !== startPage && (
-            <button
-              type="button"
-              onClick={() => goPage(startPage)}
-              className="min-h-[34px] rounded-md border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2.5 py-1 font-medium text-[var(--accent)] hover:bg-[var(--accent)]/20"
-            >
-              {t("pdf_jump_start", { page: startPage })}
-            </button>
-          )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
+            aria-label={t("pdf_zoom_out")}
             onClick={() =>
               setZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))
             }
             disabled={zoom <= 1}
             className="min-h-[34px] rounded-md border border-[var(--border)] px-2.5 py-1 font-medium hover:bg-[var(--surface-muted)] disabled:opacity-40"
           >
-            {t("pdf_zoom_out")}
+            −
           </button>
           <button
             type="button"
@@ -166,13 +182,14 @@ export function PdfPageViewer({
           </button>
           <button
             type="button"
+            aria-label={t("pdf_zoom_in")}
             onClick={() =>
               setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))
             }
             disabled={zoom >= 2.5}
             className="min-h-[34px] rounded-md border border-[var(--border)] px-2.5 py-1 font-medium hover:bg-[var(--surface-muted)] disabled:opacity-40"
           >
-            {t("pdf_zoom_in")}
+            +
           </button>
         </div>
       </div>

@@ -46,16 +46,19 @@ export function EvidenceDrawer({
   onClose,
 }: EvidenceDrawerProps) {
   const { t } = useT();
-  const [tab, setTab] = useState<"text" | "official">(initialTab);
+  const tabKey = `${articleNumber}-${initialTab}`;
+  const [tabState, setTabState] = useState<{
+    key: string;
+    tab: "text" | "official";
+  }>({ key: tabKey, tab: initialTab });
+  const tab = tabState.key === tabKey ? tabState.tab : initialTab;
+  const setTab = (next: "text" | "official") =>
+    setTabState({ key: tabKey, tab: next });
   const [fetched, setFetched] = useState<{
     num: number;
     article: ArticleDetail | null;
     error: string | null;
   } | null>(null);
-
-  useEffect(() => {
-    setTab(initialTab);
-  }, [articleNumber, initialTab]);
 
   useEffect(() => {
     if (articleNumber === null) return;
@@ -107,9 +110,9 @@ export function EvidenceDrawer({
         className="w-full max-h-[84vh] overflow-y-auto rounded-t-2xl border-t border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl md:h-full md:max-h-full md:w-[500px] md:rounded-none md:border-l md:border-t-0 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
-          <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-3">
+          <div className="space-y-0.5">
+            <p className="text-xs font-semibold text-[var(--accent)]">
               {t("evidence_eyebrow", { article: articleNumber })}
             </p>
             {article && (
@@ -125,20 +128,15 @@ export function EvidenceDrawer({
             type="button"
             onClick={onClose}
             aria-label={t("evidence_close")}
-            className="min-h-[36px] rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="min-h-[40px] rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
           >
             {t("evidence_close")}
           </button>
         </div>
 
-        <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]/60 px-3 py-2 text-xs text-[var(--muted)]">
-          {t("law_text_english_note")}
-        </p>
-
         {loading && (
           <div className="mt-6 space-y-3" aria-busy="true" aria-label={t("evidence_loading")}>
             <div className="h-4 w-3/4 animate-pulse rounded bg-[var(--surface-muted)]" />
-            <div className="h-20 w-full animate-pulse rounded-lg bg-[var(--surface-muted)]" />
             <div className="h-20 w-full animate-pulse rounded-lg bg-[var(--surface-muted)]" />
           </div>
         )}
@@ -150,37 +148,24 @@ export function EvidenceDrawer({
 
         {article && !loading && (
           <div className="mt-4 space-y-4">
-            {/* Tabs: English text | Show in the official law */}
-            <div
-              role="tablist"
-              className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-0.5 text-xs"
-            >
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                role="tab"
-                aria-selected={tab === "text"}
-                onClick={() => setTab("text")}
-                className={`min-h-[34px] rounded-md px-3 py-1 font-semibold transition-colors ${
-                  tab === "text"
-                    ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
-                }`}
+                onClick={() => setTab(tab === "official" ? "text" : "official")}
+                className="min-h-[40px] rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/20"
               >
-                {t("evidence_tab_text")}
+                {tab === "official"
+                  ? t("evidence_show_text")
+                  : t("evidence_show_pdf")}
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === "official"}
-                onClick={() => setTab("official")}
-                className={`min-h-[34px] rounded-md px-3 py-1 font-semibold transition-colors ${
-                  tab === "official"
-                    ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
-                }`}
+              <Link
+                href={`/law/${article.article_number}`}
+                className="text-xs font-medium text-[var(--muted)] underline hover:text-[var(--foreground)]"
               >
-                {t("evidence_tab_official")}
-              </button>
+                {t("evidence_open_explorer", {
+                  article: article.article_number,
+                })}
+              </Link>
             </div>
 
             {tab === "official" && article.locations ? (
@@ -191,26 +176,22 @@ export function EvidenceDrawer({
                 totalPages={article.locations.totalPages}
               />
             ) : (
-              <>
-                <div
-                  lang="en"
-                  className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--muted)] space-y-0.5"
-                >
-                  {article.part && <div>{article.part}</div>}
-                  {article.chapter_display && <div>{article.chapter_display}</div>}
-                </div>
+              <div className="space-y-3">
+                <p className="text-xs text-[var(--muted)]">
+                  {t("law_text_english_note")}
+                </p>
 
                 {article.sub_articles.length > 0 ? (
-                  <div lang="en" className="space-y-3">
+                  <div lang="en" className="space-y-2.5">
                     {article.sub_articles.map((sub) => {
                       const isHighlighted = targetSub === sub.number;
                       return (
                         <div
                           key={sub.number}
-                          className={`rounded-lg border p-3.5 text-sm leading-relaxed whitespace-pre-wrap transition-colors ${
+                          className={`rounded-lg p-3 text-sm leading-relaxed whitespace-pre-wrap ${
                             isHighlighted
-                              ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--foreground)]"
-                              : "border-[var(--border)]/60 bg-transparent text-[var(--foreground)]"
+                              ? "border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--foreground)]"
+                              : "bg-[var(--surface-muted)]/50 text-[var(--foreground)]"
                           }`}
                         >
                           <span className="font-semibold text-[var(--accent)]">
@@ -229,19 +210,8 @@ export function EvidenceDrawer({
                     {article.text}
                   </div>
                 )}
-              </>
+              </div>
             )}
-
-            <div className="border-t border-[var(--border)] pt-3">
-              <Link
-                href={`/law/${article.article_number}`}
-                className="inline-flex min-h-[36px] items-center text-xs font-semibold text-[var(--accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
-              >
-                {t("evidence_open_explorer", {
-                  article: article.article_number,
-                })}
-              </Link>
-            </div>
           </div>
         )}
       </div>

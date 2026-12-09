@@ -68,35 +68,15 @@ export function ArticleDetailClient({
           </p>
         </header>
 
-        <div
-          role="tablist"
-          className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-0.5 text-xs"
-        >
+        <div>
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === "text"}
-            onClick={() => setTab("text")}
-            className={`min-h-[34px] rounded-md px-3 py-1 font-semibold transition-colors ${
-              tab === "text"
-                ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
-                : "text-[var(--muted)] hover:text-[var(--foreground)]"
-            }`}
+            onClick={() => setTab(tab === "official" ? "text" : "official")}
+            className="min-h-[40px] rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-4 py-1.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/20"
           >
-            {t("evidence_tab_text")}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "official"}
-            onClick={() => setTab("official")}
-            className={`min-h-[34px] rounded-md px-3 py-1 font-semibold transition-colors ${
-              tab === "official"
-                ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
-                : "text-[var(--muted)] hover:text-[var(--foreground)]"
-            }`}
-          >
-            {t("evidence_tab_official")}
+            {tab === "official"
+              ? t("evidence_show_text")
+              : t("evidence_show_pdf")}
           </button>
         </div>
 
