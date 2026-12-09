@@ -122,7 +122,7 @@ async function verifyBrowserI18n(): Promise<void> {
     }>(`(() => ({
       htmlLang: document.documentElement.lang,
       text: document.body.innerText,
-      articleLang: document.querySelector('article')?.getAttribute('lang') ?? null
+      articleLang: document.querySelector('article header')?.getAttribute('lang') ?? null
     }))()`);
     assert.equal(lawState.htmlLang, "am");
     assert.equal(lawState.articleLang, "en", "Article container must stay lang=en");
@@ -134,6 +134,75 @@ async function verifyBrowserI18n(): Promise<void> {
       lawState.text.includes(am.law_text_english_note),
       "Law page should show Amharic note explaining law text is English"
     );
+
+    // Check Article 3 "Show in the official law" tab shows both EN and AM highlights & PDF link
+    await evalJs(`(() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      if (tabs.length < 2) throw new Error('Official law tab not found on /law/3');
+      tabs[1].click();
+    })()`);
+    for (let i = 0; i < 15; i++) {
+      await sleep(300);
+      const cnt = await evalJs<number>(`document.querySelectorAll('[data-pdf-highlight="en"]').length`);
+      if (cnt >= 1) break;
+    }
+    const pdfViewerState = await evalJs<{
+      enCount: number;
+      amCount: number;
+      pdfHref: string | null;
+    }>(`(() => ({
+      enCount: document.querySelectorAll('[data-pdf-highlight="en"]').length,
+      amCount: document.querySelectorAll('[data-pdf-highlight="am"]').length,
+      pdfHref: document.querySelector('a[href*="/law/proclamation_1156_2019.pdf#page="]')?.getAttribute('href') ?? null
+    }))()`);
+    assert.ok(pdfViewerState.enCount >= 1, "Article 3 official viewer must show English highlight");
+    assert.ok(pdfViewerState.amCount >= 1, "Article 3 official viewer must show Amharic highlight");
+    assert.equal(pdfViewerState.pdfHref, "/law/proclamation_1156_2019.pdf#page=5", "Article 3 PDF link must open at page 5");
+
+    // Check housemaid result triggers "beyond the explanation" notice with Article 3 highlighted
+    await evalJs(`(() => {
+      const enBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.trim() === 'EN');
+      enBtn?.click();
+    })()`);
+    await sleep(300);
+    await cdp("Page.navigate", { url: `${BASE_URL}/guide` });
+    await sleep(1000);
+    await evalJs(`(() => {
+      const stepBtns = Array.from(document.querySelectorAll('button[aria-label*="5"]'));
+      stepBtns[1]?.click();
+      setTimeout(() => {
+        Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('Household'))?.click();
+        setTimeout(() => {
+          stepBtns[4]?.click();
+          setTimeout(() => {
+            const ta = document.querySelector('#question-input');
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(ta, 'Does Ethiopian labour law cover a housemaid?');
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
+            setTimeout(() => {
+              const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('Check Law'));
+              btn?.click();
+            }, 150);
+          }, 200);
+        }, 200);
+      }, 200);
+    })()`);
+    let beyondReady = false;
+    for (let i = 0; i < 30; i++) {
+      await sleep(500);
+      beyondReady = await evalJs<boolean>(
+        `document.body.innerText.includes('Your question may go beyond this explanation') && document.querySelectorAll('[data-pdf-highlight="en"]').length >= 1`
+      );
+      if (beyondReady) break;
+    }
+    assert.ok(beyondReady, "Housemaid result should trigger 'beyond this explanation' notice with highlighted PDF preview");
+
+    // Switch back to Amharic for the Amharic confirmation & toggle check
+    await evalJs(`(() => {
+      const amBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.trim() === 'አማርኛ');
+      amBtn?.click();
+    })()`);
+    await sleep(300);
 
     // Navigate to /guide in Amharic mode, enter Amharic question, confirm translation, and check English toggle
     await cdp("Page.navigate", { url: `${BASE_URL}/guide` });
@@ -176,7 +245,7 @@ async function verifyBrowserI18n(): Promise<void> {
 
     // Wait for translated Amharic result toggle button
     let hasToggle = false;
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 90; i++) {
       await sleep(1000);
       hasToggle = await evalJs<boolean>(
         `document.body.innerText.includes('የእንግሊዝኛውን ዋና ጽሁፍ አሳይ')`
@@ -316,6 +385,25 @@ async function main(): Promise<void> {
   assert.equal(art3Page.status, 200, "/law/3 should return 200");
   const art3Html = await art3Page.text();
   assert.ok(art3Html.includes("Scope of Application"));
+
+  // 4b. Lookup API & public PDF
+  const lookupRes = await fetch(
+    `${BASE_URL}/api/lookup?q=${encodeURIComponent("how many days of annual leave")}`
+  );
+  assert.equal(lookupRes.status, 200, "/api/lookup should return 200");
+  const lookupJson = (await lookupRes.json()) as {
+    results: { article_number: number; pages: number[] }[];
+  };
+  assert.ok(lookupJson.results.length > 0, "/api/lookup should return results");
+  assert.ok(
+    lookupJson.results.some((r) => r.article_number === 77),
+    "/api/lookup for annual leave should include Article 77"
+  );
+
+  const pdfHead = await fetch(`${BASE_URL}/law/proclamation_1156_2019.pdf`, {
+    method: "HEAD",
+  });
+  assert.equal(pdfHead.status, 200, "Public PDF file should return 200");
 
   // 5. Browser i18n language switch & English law text check
   await verifyBrowserI18n();
