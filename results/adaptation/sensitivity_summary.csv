@@ -1,0 +1,6 @@
+attribute,n_variants,gate_changed,chapters_changed,top5_changed,top1_changed,rules_changed,checklist_changed,mean_top5_jaccard
+role,46,0,0,0,0,0.8043,0.6957,1
+work_type,185,1,1,1,1,1,0.8108,0
+situations,322,0,0.618,0.2857,0.0963,0.5311,0.4596,0.8622
+contract_type,184,0,0,0,0,0.2174,0,1
+tenure,138,0,0,0,0,0.7609,0,1
