@@ -37,10 +37,36 @@ body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
+:lang(am) {
+  font-family: var(--font-amharic), "Noto Sans Ethiopic", "Abyssinica SIL", var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+html:lang(am) {
+  font-size: 17px;
+}
+
+:lang(en) {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media print {
   body {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+  :lang(am) {
+    font-family: var(--font-amharic), "Noto Sans Ethiopic", "Abyssinica SIL", sans-serif !important;
+    line-height: 1.7 !important;
   }
   .no-print {
     display: none !important;
