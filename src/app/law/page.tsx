@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { EvidenceDrawer } from "@/components/EvidenceDrawer";
+import { LookupBox } from "@/components/LookupBox";
 import { useT } from "@/i18n/context";
 
 interface SearchArticleItem {
@@ -39,6 +41,7 @@ export default function LawExplorerPage() {
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pdfModalArticle, setPdfModalArticle] = useState<number | null>(null);
 
   useEffect(() => {
     fetch("/api/search")
@@ -120,6 +123,13 @@ export default function LawExplorerPage() {
           {t("law_text_english_note")}
         </p>
       </div>
+
+      <LookupBox
+        onSelectArticle={(artNum) => {
+          setSelectedNum(artNum);
+          setPdfModalArticle(artNum);
+        }}
+      />
 
       {/* Search & Filters */}
       <form
@@ -316,6 +326,12 @@ export default function LawExplorerPage() {
           )}
         </div>
       </div>
+
+      <EvidenceDrawer
+        articleNumber={pdfModalArticle}
+        initialTab="official"
+        onClose={() => setPdfModalArticle(null)}
+      />
     </div>
   );
 }

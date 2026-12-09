@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { PdfPageViewer } from "@/components/PdfPageViewer";
 import { useT } from "@/i18n/context";
 import type { PipelineResult } from "@/lib/generate";
+import type { PageDimension, PdfRegion } from "@/lib/locations";
 import type { Role } from "@/lib/profile";
 import type {
   TranslatableAnswerPayload,
@@ -247,6 +249,68 @@ export function ResultView({
       : t("banner_applies_no");
 
   const otherRole: Role = role === "worker" ? "employer" : "worker";
+
+  const showBeyondPointers =
+    answer.cannot_answer ||
+    answer.confidence === "low" ||
+    answer.applies === "unclear" ||
+    answer.applies === "no" ||
+    answer.summary.includes("Failed to parse structured JSON");
+
+  const pointerArticles = useMemo(
+    () =>
+      Array.from(
+        new Set([
+          ...(result.retrieved_articles ?? []),
+          ...answer.key_points.map((k) => k.article),
+        ])
+      ).slice(0, 3),
+    [result.retrieved_articles, answer.key_points]
+  );
+
+  const [activePointerArt, setActivePointerArt] = useState<number | null>(
+    pointerArticles[0] ?? null
+  );
+  const [pointerLocations, setPointerLocations] = useState<
+    Record<
+      number,
+      {
+        title: string;
+        regions: PdfRegion[];
+        pages: Record<string, PageDimension>;
+        totalPages: number;
+      }
+    >
+  >({});
+
+  useEffect(() => {
+    setActivePointerArt(pointerArticles[0] ?? null);
+  }, [pointerArticles]);
+
+  useEffect(() => {
+    if (!showBeyondPointers || activePointerArt === null) return;
+    if (pointerLocations[activePointerArt]) return;
+    let cancelled = false;
+    fetch(`/api/article/${activePointerArt}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d?.locations) {
+          setPointerLocations((prev) => ({
+            ...prev,
+            [activePointerArt]: {
+              title: d.title,
+              ...d.locations,
+            },
+          }));
+        }
+      })
+      .catch(() => {
+        // ignore
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [showBeyondPointers, activePointerArt, pointerLocations]);
 
   return (
     <div className="space-y-6 print:space-y-4">
@@ -622,6 +686,50 @@ export function ResultView({
             )}
           </section>
         </>
+      )}
+
+      {/* Automatic "Beyond the explanation" highlighted PDF pointers */}
+      {showBeyondPointers && pointerArticles.length > 0 && (
+        <section className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
+          <div>
+            <h3 className="text-base font-semibold text-[var(--foreground)]">
+              {t("beyond_title")}
+            </h3>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              {t("beyond_subtitle")}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {pointerArticles.map((artNum) => (
+              <button
+                key={artNum}
+                type="button"
+                lang="en"
+                onClick={() => setActivePointerArt(artNum)}
+                className={`min-h-[34px] rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors ${
+                  activePointerArt === artNum
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                    : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)] hover:border-[var(--accent)]"
+                }`}
+              >
+                Art. {artNum}
+                {pointerLocations[artNum]?.title
+                  ? `: ${pointerLocations[artNum].title}`
+                  : ""}
+              </button>
+            ))}
+          </div>
+
+          {activePointerArt !== null && pointerLocations[activePointerArt] && (
+            <PdfPageViewer
+              articleNumber={activePointerArt}
+              regions={pointerLocations[activePointerArt].regions}
+              pages={pointerLocations[activePointerArt].pages}
+              totalPages={pointerLocations[activePointerArt].totalPages}
+            />
+          )}
+        </section>
       )}
 
       {/* Local-only problem report */}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { EvidenceDrawer } from "@/components/EvidenceDrawer";
+import { LookupBox } from "@/components/LookupBox";
 import { ResultView } from "@/components/ResultView";
 import { useT } from "@/i18n/context";
 import type { TranslationKey } from "@/i18n/en";
@@ -125,6 +126,7 @@ export default function GuidePage() {
   const [evidenceTarget, setEvidenceTarget] = useState<{
     article: number;
     sub?: string;
+    tab?: "text" | "official";
   } | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
@@ -680,22 +682,30 @@ export default function GuidePage() {
       )}
 
       {result && !isBusy && (
-        <ResultView
-          result={result}
-          role={role}
-          switchingRole={switchingRole}
-          amTranslation={amTranslation}
-          translatingAnswer={translatingAnswer}
-          onSwitchRole={(nextRole) => submitQuery(nextRole, true)}
-          onOpenEvidence={(article, sub) =>
-            setEvidenceTarget({ article, sub })
-          }
-        />
+        <>
+          <ResultView
+            result={result}
+            role={role}
+            switchingRole={switchingRole}
+            amTranslation={amTranslation}
+            translatingAnswer={translatingAnswer}
+            onSwitchRole={(nextRole) => submitQuery(nextRole, true)}
+            onOpenEvidence={(article, sub) =>
+              setEvidenceTarget({ article, sub, tab: "text" })
+            }
+          />
+          <LookupBox
+            onSelectArticle={(article) =>
+              setEvidenceTarget({ article, tab: "official" })
+            }
+          />
+        </>
       )}
 
       <EvidenceDrawer
         articleNumber={evidenceTarget?.article ?? null}
         highlightSubArticle={evidenceTarget?.sub}
+        initialTab={evidenceTarget?.tab ?? "text"}
         onClose={() => setEvidenceTarget(null)}
       />
     </div>
