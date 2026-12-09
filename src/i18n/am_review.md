@@ -218,3 +218,32 @@
 | `about_limit_4_body` | Time-limit and checklist rules in data/rules/ carry a verification level until reviewed by a person; unreviewed and auto-checked rules are labelled in the UI. | በ መረጃ/ደንቦች/ (data/rules/) ውስጥ ያሉት የጊዜ ገደብ እና የፍተሻ ዝርዝር ደንቦች በሰው እስኪገመገሙ ድረስ የማረጋገጫ ደረጃ ይይዛሉ፤ ያልተገመገሙ እና በራስ-ሰር የተፈተሹ ደንቦች በመተግበሪያው ላይ ተለይተው ይታያሉ። | machine-translated, not yet reviewed |
 | `about_limit_5_label` | Regulations and directives not included: | ደንቦች እና መመሪያዎች አልተካተቱም: | machine-translated, not yet reviewed |
 | `about_limit_5_body` | Council of Ministers Regulations, Ministry directives, collective agreements, and Federal Supreme Court Cassation decisions are not included. | የሚኒስትሮች ምክር ቤት ደንቦች፣ የሚኒስቴር መመሪያዎች፣ የጋራ ስምምነቶች እና የፌዴራል ጠቅላይ ፍርድ ቤት የሰበር ውሳኔዎች አልተካተቱም። | machine-translated, not yet reviewed |
+
+## 3. Official PDF Viewer & Lookup Strings
+
+| Key | English | Amharic | Status |
+| :--- | :--- | :--- | :--- |
+| `evidence_tab_text` | English text | የእንግሊዝኛ ጽሑፍ | machine-translated, not yet reviewed |
+| `evidence_tab_official` | Show in the official law | በኦፊሴላዊው ሕግ ላይ አሳይ | machine-translated, not yet reviewed |
+| `pdf_legend_en` | English region | የእንግሊዝኛ ክፍል | machine-translated, not yet reviewed |
+| `pdf_legend_am` | Amharic region | የአማርኛ ክፍል | machine-translated, not yet reviewed |
+| `pdf_legend_approx` | approximate position | ግምታዊ ቦታ | machine-translated, not yet reviewed |
+| `pdf_legend_authoritative` | The Amharic text of the law is authoritative. | የሕጉ የአማርኛ ጽሑፍ ሕጋዊ የበላይነት አለው። | machine-translated, not yet reviewed |
+| `pdf_prev_page` | Prev page | የቀደመው ገጽ | machine-translated, not yet reviewed |
+| `pdf_next_page` | Next page | ቀጣይ ገጽ | machine-translated, not yet reviewed |
+| `pdf_page_of` | Page {page} of {total} | ገጽ {page} ከ {total} | machine-translated, not yet reviewed |
+| `pdf_zoom_in` | Zoom in | አጉላ | machine-translated, not yet reviewed |
+| `pdf_zoom_out` | Zoom out | አሳንስ | machine-translated, not yet reviewed |
+| `pdf_zoom_reset` | Reset | ወደ ነበረበት መልስ | machine-translated, not yet reviewed |
+| `pdf_jump_start` | Jump to start (p. {page}) | ወደ መጀመሪያው ሂድ (ገጽ {page}) | machine-translated, not yet reviewed |
+| `pdf_open_full` | Open full PDF at page {page} | ሙሉውን PDF በገጽ {page} ክፈት | machine-translated, not yet reviewed |
+| `pdf_loading` | Loading official law page… | ኦፊሴላዊውን የሕግ ገጽ በመጫን ላይ… | machine-translated, not yet reviewed |
+| `pdf_page_alt` | Official Federal Negarit Gazette page {page} | ኦፊሴላዊ የፌዴራል ነጋሪት ጋዜጣ ገጽ {page} | machine-translated, not yet reviewed |
+| `lookup_title` | Find it in the law | በሕጉ ውስጥ ፈልግ | machine-translated, not yet reviewed |
+| `lookup_placeholder` | Search the proclamation (e.g. annual leave days, overtime)... | አዋጁን ፈልግ (ለምሳሌ፡ የዓመት ዕረፍት ቀናት፣ የትርፍ ሰዓት)... | machine-translated, not yet reviewed |
+| `lookup_btn` | Look up | ፈልግ | machine-translated, not yet reviewed |
+| `lookup_loading` | Searching articles… | አንቀጾችን በመፈለግ ላይ… | machine-translated, not yet reviewed |
+| `lookup_empty` | No matching articles found. | ተዛማጅ አንቀጾች አልተገኙም። | machine-translated, not yet reviewed |
+| `lookup_pages_label` | p. {pages} | ገጽ {pages} | machine-translated, not yet reviewed |
+| `beyond_title` | Your question may go beyond this explanation. Here is where the law covers it | ጥያቄዎ ከዚህ ማብራሪያ አልፎ ሊሄድ ይችላል። ሕጉ የሚሸፍነው እዚህ ላይ ነው | machine-translated, not yet reviewed |
+| `beyond_subtitle` | These pointers show the closest matching articles in the official proclamation. | እነዚህ ጠቋሚዎች በኦፊሴላዊው አዋጅ ውስጥ በጣም ተዛማጅ የሆኑ አንቀጾችን ያሳያሉ። | machine-translated, not yet reviewed |
