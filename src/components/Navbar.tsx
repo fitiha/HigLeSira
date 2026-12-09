@@ -39,9 +39,9 @@ export function Navbar() {
           className="flex items-center gap-2 font-semibold tracking-tight text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
         >
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-xs font-bold text-white">
-            LL
+            HL
           </span>
-          <span className="text-base sm:text-lg">LabourLens</span>
+          <span className="text-base sm:text-lg">HigLeSira</span>
         </Link>
 
         <nav

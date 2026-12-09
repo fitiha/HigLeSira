@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LabourLens — Ethiopian Labour Proclamation No. 1156/2019 Guide",
+  title: "HigLeSira — Ethiopian Labour Proclamation No. 1156/2019 Guide",
   description:
     "Understand Ethiopia's Labour Proclamation No. 1156/2019, personalized to your situation with every claim linked to the exact article.",
 };

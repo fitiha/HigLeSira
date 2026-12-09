@@ -25,7 +25,7 @@ export function Disclaimer() {
           Legal information, not legal advice.
         </p>
         <p>
-          LabourLens helps you find relevant articles of Ethiopia&apos;s Labour
+          HigLeSira helps you find relevant articles of Ethiopia&apos;s Labour
           Proclamation No. 1156/2019. Always verify your specific situation with
           the local labour office or a qualified legal professional. The Amharic
           text published in the Federal Negarit Gazette is authoritative; this

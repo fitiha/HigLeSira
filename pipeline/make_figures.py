@@ -39,7 +39,7 @@ def plot_summary_metrics(summary: list[dict[str, str]]) -> None:
     plt.xticks(x, versions)
     plt.ylim(0, 1.08)
     plt.ylabel("Score")
-    plt.title("LabourLens Evaluation Metrics by Version")
+    plt.title("HigLeSira Evaluation Metrics by Version")
     plt.legend()
     save_fig("fig1_metrics_by_version")
 

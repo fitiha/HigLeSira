@@ -1,4 +1,4 @@
-# LabourLens
+# HigLeSira
 
 A web application that helps workers and small employers in Ethiopia understand **Labour Proclamation No. 1156/2019**, personalized to their situation, with every claim linked to the exact article.
 

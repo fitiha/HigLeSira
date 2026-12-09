@@ -17,7 +17,7 @@ export default function HomePage() {
           Understand your workplace rights and obligations, article by article.
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-          LabourLens helps workers and small employers in Ethiopia check whether
+          HigLeSira helps workers and small employers in Ethiopia check whether
           the Labour Proclamation applies to their work, find the exact
           articles that govern their situation, and see practical next steps
           with verifiable citations.
@@ -51,7 +51,7 @@ export default function HomePage() {
             1. Applicability First
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-            Before giving any rights summary, LabourLens checks Articles 2 and 3
+            Before giving any rights summary, HigLeSira checks Articles 2 and 3
             to see whether the Proclamation covers your type of work or if a
             separate regulation may apply.
           </p>

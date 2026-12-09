@@ -17,14 +17,14 @@ export default function AboutPage() {
           About &amp; Limitations
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
-          How LabourLens works
+          How HigLeSira works
         </h1>
       </div>
 
       <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
         <h2 className="text-lg font-semibold">Method Summary</h2>
         <p className="text-sm leading-relaxed text-[var(--muted)]">
-          LabourLens combines a structured applicability gate (Articles 2 and 3),
+          HigLeSira combines a structured applicability gate (Articles 2 and 3),
           chapter-scoped hybrid search (BM25 keyword matching + Gemini text
           embeddings fused with Reciprocal Rank Fusion), and a deterministic
           citation verifier. Every claim in the final answer is checked against

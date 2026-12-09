@@ -144,7 +144,7 @@ export default function EvaluationPage() {
             Evaluation Dashboard
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            V1 vs V2 vs V3 (LabourLens)
+            V1 vs V2 vs V3 (HigLeSira)
           </h1>
         </div>
         <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs">
