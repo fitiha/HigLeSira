@@ -13,6 +13,10 @@ import type {
   Tenure,
   WorkType,
 } from "@/lib/profile";
+import type {
+  TranslatableAnswerPayload,
+  TranslationGuardStats,
+} from "@/lib/translationGuard";
 
 const WORK_TYPE_OPTIONS: {
   value: WorkType;
@@ -93,7 +97,7 @@ const SITUATION_OPTIONS: { value: Situation; labelKey: TranslationKey }[] = [
 ];
 
 export default function GuidePage() {
-  const { t } = useT();
+  const { lang, t } = useT();
   const [step, setStep] = useState(1);
   const [role, setRole] = useState<Role>("worker");
   const [workType, setWorkType] = useState<WorkType>("regular_employee");
@@ -103,10 +107,21 @@ export default function GuidePage() {
   const [freeText, setFreeText] = useState("");
   const [question, setQuestion] = useState("");
 
+  // Amharic -> English confirmation state
+  const [translatingQ, setTranslatingQ] = useState(false);
+  const [awaitingConfirm, setAwaitingConfirm] = useState(false);
+  const [translatedQuestion, setTranslatedQuestion] = useState("");
+  const [translatedFreeText, setTranslatedFreeText] = useState("");
+
   const [loading, setLoading] = useState(false);
+  const [translatingAnswer, setTranslatingAnswer] = useState(false);
   const [switchingRole, setSwitchingRole] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PipelineResult | null>(null);
+  const [amTranslation, setAmTranslation] = useState<{
+    translated: TranslatableAnswerPayload;
+    stats: TranslationGuardStats;
+  } | null>(null);
   const [evidenceTarget, setEvidenceTarget] = useState<{
     article: number;
     sub?: string;
@@ -120,11 +135,103 @@ export default function GuidePage() {
     );
   };
 
-  const submitQuery = async (targetRole: Role, isSwitch = false) => {
-    const activeSituations: Situation[] =
-      situations.length > 0 ? situations : ["other"];
+  const translateQuestionForConfirm = async () => {
     const q = question.trim() || freeText.trim();
     if (!q) {
+      setError(t("guide_err_empty_question"));
+      return;
+    }
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setTranslatingQ(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/translate-question", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          text: q,
+          ...(freeText.trim() ? { free_text: freeText.trim() } : {}),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (res.status === 429) throw new Error(t("guide_err_rate_limit"));
+        throw new Error(data.error || t("guide_err_generic"));
+      }
+      setTranslatedQuestion(data.english || q);
+      setTranslatedFreeText(data.free_text_english || "");
+      setAwaitingConfirm(true);
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === "AbortError") {
+        setError(t("guide_err_cancelled"));
+      } else {
+        setError(err instanceof Error ? err.message : t("guide_err_generic"));
+      }
+    } finally {
+      setTranslatingQ(false);
+    }
+  };
+
+  const translateAnswerToAm = async (
+    pipelineRes: PipelineResult,
+    signal: AbortSignal
+  ) => {
+    setTranslatingAnswer(true);
+    try {
+      const payload: TranslatableAnswerPayload = {
+        summary: pipelineRes.answer.summary,
+        key_points_claims: pipelineRes.answer.key_points.map((k) => k.claim),
+        checklist_items: pipelineRes.answer.checklist.map((c) => c.item),
+        deadlines_texts: pipelineRes.answer.deadlines.map((d) => d.text),
+        who_to_approach: pipelineRes.answer.who_to_approach,
+      };
+      const res = await fetch("/api/translate-answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal,
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          translated: TranslatableAnswerPayload;
+          stats: TranslationGuardStats;
+        };
+        setAmTranslation(data);
+      }
+    } catch {
+      // If answer translation fails or is aborted, ResultView still shows English safely
+    } finally {
+      setTranslatingAnswer(false);
+    }
+  };
+
+  const submitQuery = async (
+    targetRole: Role,
+    isSwitch = false,
+    overrideQuestion?: string,
+    overrideFreeText?: string
+  ) => {
+    const activeSituations: Situation[] =
+      situations.length > 0 ? situations : ["other"];
+    const q = (
+      overrideQuestion ??
+      (lang === "am" && translatedQuestion.trim()
+        ? translatedQuestion
+        : question)
+    ).trim();
+    const ft = (
+      overrideFreeText ??
+      (lang === "am" && translatedFreeText.trim()
+        ? translatedFreeText
+        : freeText)
+    ).trim();
+
+    if (!q && !ft) {
       setError(t("guide_err_empty_question"));
       return;
     }
@@ -136,6 +243,7 @@ export default function GuidePage() {
     if (isSwitch) setSwitchingRole(true);
     else setLoading(true);
     setError(null);
+    setAmTranslation(null);
 
     try {
       const res = await fetch("/api/answer", {
@@ -149,9 +257,9 @@ export default function GuidePage() {
             contract_type: contractType,
             tenure,
             situations: activeSituations,
-            ...(freeText.trim() ? { free_text: freeText.trim() } : {}),
+            ...(ft ? { free_text: ft } : {}),
           },
-          question: q,
+          question: q || ft,
         }),
       });
 
@@ -162,8 +270,13 @@ export default function GuidePage() {
         }
         throw new Error(data.error || t("guide_err_generic"));
       }
+      const pipelineRes = data as PipelineResult;
       setRole(targetRole);
-      setResult(data as PipelineResult);
+      setResult(pipelineRes);
+
+      if (lang === "am") {
+        await translateAnswerToAm(pipelineRes, controller.signal);
+      }
     } catch (err: unknown) {
       if (err instanceof Error && err.name === "AbortError") {
         setError(t("guide_err_cancelled"));
@@ -178,13 +291,24 @@ export default function GuidePage() {
     }
   };
 
+  const handlePrimaryStep5 = () => {
+    if (lang === "am" && !awaitingConfirm) {
+      void translateQuestionForConfirm();
+    } else {
+      void submitQuery(role, false);
+    }
+  };
+
   const handleCancel = () => {
     abortRef.current?.abort();
     setLoading(false);
+    setTranslatingQ(false);
+    setTranslatingAnswer(false);
     setSwitchingRole(false);
   };
 
   const progressPct = Math.round((step / 5) * 100);
+  const isBusy = loading || translatingQ;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-8">
@@ -211,7 +335,7 @@ export default function GuidePage() {
                   key={n}
                   type="button"
                   onClick={() => setStep(n)}
-                  aria-label={`${t("guide_step_counter", { step: n })}`}
+                  aria-label={t("guide_step_counter", { step: n })}
                   className={`h-2.5 w-8 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                     n <= step ? "bg-[var(--accent)]" : "bg-[var(--border)]"
                   }`}
@@ -378,42 +502,109 @@ export default function GuidePage() {
               </div>
             </div>
 
-            <div>
-              <p className="mb-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
-                {t("privacy_notice_api")}
-              </p>
-              <label
-                htmlFor="question-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
-              >
-                {t("guide_question_label")}
-              </label>
-              <textarea
-                id="question-input"
-                rows={3}
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder={t("guide_question_placeholder")}
-                className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              />
-            </div>
+            {!awaitingConfirm ? (
+              <>
+                <div>
+                  <p className="mb-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+                    {t("privacy_notice_api")}
+                  </p>
+                  <label
+                    htmlFor="question-input"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
+                  >
+                    {t("guide_question_label")}
+                  </label>
+                  <textarea
+                    id="question-input"
+                    rows={3}
+                    value={question}
+                    onChange={(e) => {
+                      setQuestion(e.target.value);
+                      setAwaitingConfirm(false);
+                    }}
+                    placeholder={t("guide_question_placeholder")}
+                    className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  />
+                </div>
 
-            <div>
-              <label
-                htmlFor="freetext-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
-              >
-                {t("guide_free_text_label")}
-              </label>
-              <input
-                id="freetext-input"
-                type="text"
-                value={freeText}
-                onChange={(e) => setFreeText(e.target.value)}
-                placeholder={t("guide_free_text_placeholder")}
-                className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              />
-            </div>
+                <div>
+                  <label
+                    htmlFor="freetext-input"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
+                  >
+                    {t("guide_free_text_label")}
+                  </label>
+                  <input
+                    id="freetext-input"
+                    type="text"
+                    value={freeText}
+                    onChange={(e) => {
+                      setFreeText(e.target.value);
+                      setAwaitingConfirm(false);
+                    }}
+                    placeholder={t("guide_free_text_placeholder")}
+                    className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  />
+                </div>
+              </>
+            ) : (
+              <div className="space-y-4 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/5 p-4">
+                <div>
+                  <p className="text-xs font-semibold text-[var(--muted)]">
+                    {t("guide_original_am_label")}
+                  </p>
+                  <p className="mt-1 rounded-lg bg-[var(--surface)] px-3 py-2 text-sm">
+                    {question}
+                  </p>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="translated-question-input"
+                    className="block text-xs font-semibold text-[var(--accent)]"
+                  >
+                    {t("guide_translated_confirm_label")}
+                  </label>
+                  <textarea
+                    id="translated-question-input"
+                    lang="en"
+                    rows={3}
+                    value={translatedQuestion}
+                    onChange={(e) => setTranslatedQuestion(e.target.value)}
+                    className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  />
+                </div>
+
+                {freeText.trim() && (
+                  <div>
+                    <label
+                      htmlFor="translated-freetext-input"
+                      className="block text-xs font-semibold text-[var(--accent)]"
+                    >
+                      {t("guide_translated_freetext_label")}
+                    </label>
+                    <input
+                      id="translated-freetext-input"
+                      lang="en"
+                      type="text"
+                      value={translatedFreeText}
+                      onChange={(e) => setTranslatedFreeText(e.target.value)}
+                      className="mt-1.5 min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAwaitingConfirm(false)}
+                    className="min-h-[38px] rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                  >
+                    {t("guide_edit_am_btn")}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -436,7 +627,7 @@ export default function GuidePage() {
               >
                 {t("guide_btn_next")}
               </button>
-            ) : loading ? (
+            ) : isBusy ? (
               <button
                 type="button"
                 onClick={handleCancel}
@@ -451,10 +642,14 @@ export default function GuidePage() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => submitQuery(role, false)}
+                  onClick={handlePrimaryStep5}
                   className="min-h-[44px] rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 >
-                  {t("guide_btn_submit")}
+                  {lang === "am"
+                    ? awaitingConfirm
+                      ? t("guide_confirm_run_btn")
+                      : t("guide_translate_btn")
+                    : t("guide_btn_submit")}
                 </button>
               </div>
             )}
@@ -462,13 +657,13 @@ export default function GuidePage() {
         </div>
       </div>
 
-      {loading && (
+      {isBusy && (
         <div
           className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3"
           aria-busy="true"
         >
           <p className="text-sm font-medium text-[var(--muted)]">
-            {t("guide_loading_msg")}
+            {translatingQ ? t("guide_translating_msg") : t("guide_loading_msg")}
           </p>
           <div className="h-4 w-2/3 animate-pulse rounded bg-[var(--surface-muted)]" />
           <div className="h-24 w-full animate-pulse rounded-lg bg-[var(--surface-muted)]" />
@@ -484,11 +679,13 @@ export default function GuidePage() {
         </div>
       )}
 
-      {result && !loading && (
+      {result && !isBusy && (
         <ResultView
           result={result}
           role={role}
           switchingRole={switchingRole}
+          amTranslation={amTranslation}
+          translatingAnswer={translatingAnswer}
           onSwitchRole={(nextRole) => submitQuery(nextRole, true)}
           onOpenEvidence={(article, sub) =>
             setEvidenceTarget({ article, sub })

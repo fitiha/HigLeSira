@@ -4,11 +4,20 @@ import { useState } from "react";
 import { useT } from "@/i18n/context";
 import type { PipelineResult } from "@/lib/generate";
 import type { Role } from "@/lib/profile";
+import type {
+  TranslatableAnswerPayload,
+  TranslationGuardStats,
+} from "@/lib/translationGuard";
 
 interface ResultViewProps {
   result: PipelineResult;
   role: Role;
   switchingRole: boolean;
+  amTranslation?: {
+    translated: TranslatableAnswerPayload;
+    stats: TranslationGuardStats;
+  } | null;
+  translatingAnswer?: boolean;
   onSwitchRole: (nextRole: Role) => void;
   onOpenEvidence: (article: number, subArticle?: string) => void;
 }
@@ -155,14 +164,17 @@ export function ResultView({
   result,
   role,
   switchingRole,
+  amTranslation,
+  translatingAnswer = false,
   onSwitchRole,
   onOpenEvidence,
 }: ResultViewProps) {
-  const { t } = useT();
+  const { lang, t } = useT();
   const [eventDate, setEventDate] = useState("");
   const [reportOpen, setReportOpen] = useState(false);
   const [reportIssue, setReportIssue] = useState("Incorrect citation");
   const [copied, setCopied] = useState(false);
+  const [showEnglishOriginal, setShowEnglishOriginal] = useState(false);
 
   const {
     answer,
@@ -173,6 +185,30 @@ export function ResultView({
     rules_used,
   } = result;
   const isApplicable = answer.applies === "yes";
+
+  const useAmAnswer =
+    lang === "am" && Boolean(amTranslation) && !showEnglishOriginal;
+  const fallbackSet = new Set(amTranslation?.stats.fallbackFields ?? []);
+
+  const getFieldText = (
+    key: string,
+    enText: string,
+    amText?: string
+  ): { text: string; fieldLang: "en" | "am"; isFallback: boolean } => {
+    if (!useAmAnswer || !amText) {
+      return { text: enText, fieldLang: "en", isFallback: false };
+    }
+    if (fallbackSet.has(key)) {
+      return { text: enText, fieldLang: "en", isFallback: true };
+    }
+    return { text: amText, fieldLang: "am", isFallback: false };
+  };
+
+  const summaryField = getFieldText(
+    "summary",
+    answer.summary,
+    amTranslation?.translated.summary
+  );
 
   const copyProblemReport = async () => {
     const citedArticles = Array.from(
@@ -214,6 +250,27 @@ export function ResultView({
 
   return (
     <div className="space-y-6 print:space-y-4">
+      {lang === "am" && translatingAnswer && (
+        <div className="no-print rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--muted)]">
+          {t("result_translating_answer")}
+        </div>
+      )}
+
+      {lang === "am" && amTranslation && (
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+          <span className="font-medium">{t("result_am_machine_warning")}</span>
+          <button
+            type="button"
+            onClick={() => setShowEnglishOriginal((v) => !v)}
+            className="min-h-[34px] shrink-0 rounded-lg border border-amber-400/60 bg-white/80 px-3 py-1 font-semibold text-amber-950 transition-colors hover:bg-white dark:bg-black/30 dark:text-amber-100"
+          >
+            {showEnglishOriginal
+              ? t("result_show_amharic_btn")
+              : t("result_show_english_btn")}
+          </button>
+        </div>
+      )}
+
       {/* Applicability Banner */}
       <section className={`rounded-xl border p-5 ${bannerStyles}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -228,9 +285,14 @@ export function ResultView({
             {answer.applies}
           </span>
         </div>
-        <p lang="en" className="mt-2.5 text-sm leading-relaxed">
-          {answer.summary}
+        <p lang={summaryField.fieldLang} className="mt-2.5 text-sm leading-relaxed">
+          {summaryField.text}
         </p>
+        {summaryField.isFallback && (
+          <p className="mt-1 text-[11px] font-medium opacity-85">
+            {t("result_field_fallback_notice")}
+          </p>
+        )}
 
         {!isApplicable && answer.key_points.length > 0 && (
           <div className="mt-4 space-y-2.5 border-t border-current/15 pt-3">
@@ -333,31 +395,52 @@ export function ResultView({
             {answer.key_points.length === 0 ? (
               <p className="text-sm text-[var(--muted)]">—</p>
             ) : (
-              <ul lang="en" className="space-y-3">
-                {answer.key_points.map((kp, i) => (
-                  <li
-                    key={i}
-                    className="rounded-lg border border-[var(--border)] p-3.5 space-y-2"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <p className="text-sm font-medium text-[var(--foreground)]">
-                        {kp.claim}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenEvidence(kp.article, kp.sub_article)
-                        }
-                        className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              <ul className="space-y-3">
+                {answer.key_points.map((kp, i) => {
+                  const claimField = getFieldText(
+                    `kp_${i}`,
+                    kp.claim,
+                    amTranslation?.translated.key_points_claims[i]
+                  );
+                  return (
+                    <li
+                      key={i}
+                      className="rounded-lg border border-[var(--border)] p-3.5 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="flex-1 space-y-1">
+                          <p
+                            lang={claimField.fieldLang}
+                            className="text-sm font-medium text-[var(--foreground)]"
+                          >
+                            {claimField.text}
+                          </p>
+                          {claimField.isFallback && (
+                            <p className="text-[11px] text-amber-700 dark:text-amber-300">
+                              {t("result_field_fallback_notice")}
+                            </p>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          lang="en"
+                          onClick={() =>
+                            onOpenEvidence(kp.article, kp.sub_article)
+                          }
+                          className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        >
+                          {formatChipLabel(kp.article, kp.sub_article)}
+                        </button>
+                      </div>
+                      <p
+                        lang="en"
+                        className="border-l-2 border-[var(--border)] pl-3 text-xs italic text-[var(--muted)]"
                       >
-                        {formatChipLabel(kp.article, kp.sub_article)}
-                      </button>
-                    </div>
-                    <p className="border-l-2 border-[var(--border)] pl-3 text-xs italic text-[var(--muted)]">
-                      &ldquo;{kp.quote}&rdquo;
-                    </p>
-                  </li>
-                ))}
+                        &ldquo;{kp.quote}&rdquo;
+                      </p>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>
@@ -374,28 +457,40 @@ export function ResultView({
                   {t("result_checklist_heading")}
                 </h4>
                 <ul className="mt-2 space-y-2 text-sm">
-                  {answer.checklist.map((chk, idx) => (
-                    <li
-                      key={idx}
-                      className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                    >
-                      <span lang="en">{chk.item}</span>
-                      {chk.article ? (
-                        <button
-                          type="button"
-                          lang="en"
-                          onClick={() => onOpenEvidence(chk.article!)}
-                          className="ml-1.5 inline-block font-mono font-semibold text-[var(--accent)] hover:underline"
-                        >
-                          [Art. {chk.article}]
-                        </button>
-                      ) : (
-                        <span className="mt-1 block text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                          {t("result_general_practice_badge")}
-                        </span>
-                      )}
-                    </li>
-                  ))}
+                  {answer.checklist.map((chk, idx) => {
+                    const chkField = getFieldText(
+                      `chk_${idx}`,
+                      chk.item,
+                      amTranslation?.translated.checklist_items[idx]
+                    );
+                    return (
+                      <li
+                        key={idx}
+                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
+                      >
+                        <span lang={chkField.fieldLang}>{chkField.text}</span>
+                        {chk.article ? (
+                          <button
+                            type="button"
+                            lang="en"
+                            onClick={() => onOpenEvidence(chk.article!)}
+                            className="ml-1.5 inline-block font-mono font-semibold text-[var(--accent)] hover:underline"
+                          >
+                            [Art. {chk.article}]
+                          </button>
+                        ) : (
+                          <span className="mt-1 block text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                            {t("result_general_practice_badge")}
+                          </span>
+                        )}
+                        {chkField.isFallback && (
+                          <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-300">
+                            {t("result_field_fallback_notice")}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -403,15 +498,27 @@ export function ResultView({
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                   {t("result_who_to_approach_heading")}
                 </h4>
-                <ul lang="en" className="mt-2 space-y-2 text-sm">
-                  {answer.who_to_approach.map((w, idx) => (
-                    <li
-                      key={idx}
-                      className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                    >
-                      {w}
-                    </li>
-                  ))}
+                <ul className="mt-2 space-y-2 text-sm">
+                  {answer.who_to_approach.map((w, idx) => {
+                    const whoField = getFieldText(
+                      `who_${idx}`,
+                      w,
+                      amTranslation?.translated.who_to_approach[idx]
+                    );
+                    return (
+                      <li
+                        key={idx}
+                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
+                      >
+                        <span lang={whoField.fieldLang}>{whoField.text}</span>
+                        {whoField.isFallback && (
+                          <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-300">
+                            {t("result_field_fallback_notice")}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -419,22 +526,35 @@ export function ResultView({
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                   {t("result_deadlines_heading")}
                 </h4>
-                <ul lang="en" className="mt-2 space-y-2 text-sm">
-                  {answer.deadlines.map((d, idx) => (
-                    <li
-                      key={idx}
-                      className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
-                    >
-                      <span>{d.text}</span>{" "}
-                      <button
-                        type="button"
-                        onClick={() => onOpenEvidence(d.article)}
-                        className="font-mono font-semibold text-[var(--accent)] hover:underline"
+                <ul className="mt-2 space-y-2 text-sm">
+                  {answer.deadlines.map((d, idx) => {
+                    const dlField = getFieldText(
+                      `dl_${idx}`,
+                      d.text,
+                      amTranslation?.translated.deadlines_texts[idx]
+                    );
+                    return (
+                      <li
+                        key={idx}
+                        className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-xs leading-relaxed"
                       >
-                        [Art. {d.article}]
-                      </button>
-                    </li>
-                  ))}
+                        <span lang={dlField.fieldLang}>{dlField.text}</span>{" "}
+                        <button
+                          type="button"
+                          lang="en"
+                          onClick={() => onOpenEvidence(d.article)}
+                          className="font-mono font-semibold text-[var(--accent)] hover:underline"
+                        >
+                          [Art. {d.article}]
+                        </button>
+                        {dlField.isFallback && (
+                          <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-300">
+                            {t("result_field_fallback_notice")}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
