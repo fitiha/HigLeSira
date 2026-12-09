@@ -1,0 +1,122 @@
+{
+  "version": "v3",
+  "answer": {
+    "applies": "unclear",
+    "summary": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+    "key_points": [
+      {
+        "claim": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(1)",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "claim": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(2)",
+        "quote": "2/ This Proclamation shall not, however, be\napplicable to the following employment\nrelations:\na) contracts for the purpose of upbringing,\ntreatment, care or rehabilitation;\nb) contracts for the purpose of educating\nor training other than apprentice;\nc) where the employee is a managerial\nemployee ;\nd) contracts of personal service ;\ne) contracts relating to persons such as\nmembers of the Armed Force, members of\nthe Police Force, employees of state\nadministration, judges of courts of law,\nprosecutors and others whose employment\nrelationship is governed by special laws;\nf) Contracts relating to a person who performs\nan act, for consideration, at his own business\nor professional responsibility."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [
+      "Labour office (to check if a Council of Ministers regulation applies)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "pre_verification_answer": {
+    "applies": "unclear",
+    "summary": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+    "key_points": [
+      {
+        "claim": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(1)",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "claim": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+        "article": 3,
+        "sub_article": "3(2)",
+        "quote": "2/ This Proclamation shall not, however, be\napplicable to the following employment\nrelations:\na) contracts for the purpose of upbringing,\ntreatment, care or rehabilitation;\nb) contracts for the purpose of educating\nor training other than apprentice;\nc) where the employee is a managerial\nemployee ;\nd) contracts of personal service ;\ne) contracts relating to persons such as\nmembers of the Armed Force, members of\nthe Police Force, employees of state\nadministration, judges of courts of law,\nprosecutors and others whose employment\nrelationship is governed by special laws;\nf) Contracts relating to a person who performs\nan act, for consideration, at his own business\nor professional responsibility."
+      }
+    ],
+    "checklist": [],
+    "deadlines": [],
+    "who_to_approach": [
+      "Labour office (to check if a Council of Ministers regulation applies)"
+    ],
+    "confidence": "high",
+    "cannot_answer": false
+  },
+  "retrieved_articles": [
+    3
+  ],
+  "allowed_articles": [
+    3
+  ],
+  "gate_result": {
+    "result": "unclear",
+    "reason": "Coverage under Proclamation No. 1156/2019 depends on whether there is a contract of employment and whether any exclusion or Council of Ministers regulation under Article 3 applies. Please check with the labour office.",
+    "quotes": [
+      {
+        "article_number": 3,
+        "sub_article": "3(1)",
+        "title": "Scope of Application",
+        "quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess."
+      },
+      {
+        "article_number": 3,
+        "sub_article": "3(2)",
+        "title": "Scope of Application",
+        "quote": "2/ This Proclamation shall not, however, be\napplicable to the following employment\nrelations:\na) contracts for the purpose of upbringing,\ntreatment, care or rehabilitation;\nb) contracts for the purpose of educating\nor training other than apprentice;\nc) where the employee is a managerial\nemployee ;\nd) contracts of personal service ;\ne) contracts relating to persons such as\nmembers of the Armed Force, members of\nthe Police Force, employees of state\nadministration, judges of courts of law,\nprosecutors and others whose employment\nrelationship is governed by special laws;\nf) Contracts relating to a person who performs\nan act, for consideration, at his own business\nor professional responsibility."
+      }
+    ]
+  },
+  "verifier_report": {
+    "total_citations": 2,
+    "passed_citations": 2,
+    "failed_citations": 0,
+    "fabricated_citations": 0,
+    "unsupported_context_citations": 0,
+    "non_legal_items": 0,
+    "removed_count": 0,
+    "details": [
+      {
+        "kind": "key_point",
+        "index": 0,
+        "article": 3,
+        "sub_article": "3(1)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      },
+      {
+        "kind": "key_point",
+        "index": 1,
+        "article": 3,
+        "sub_article": "3(2)",
+        "passed": true,
+        "article_exists": true,
+        "sub_article_exists": true,
+        "in_allowed_context": true,
+        "quote_found": true,
+        "is_fabricated": false,
+        "is_unsupported_context": false,
+        "reasons": []
+      }
+    ]
+  },
+  "latency_ms": 2,
+  "tokens": {
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  }
+}
