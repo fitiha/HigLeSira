@@ -5,8 +5,9 @@ import { GoogleGenAI } from "@google/genai";
 import { EMBEDDING_MODEL, GENERATION_MODEL } from "./config.ts";
 
 const CACHE_DIR = path.resolve(process.cwd(), "data/cache");
-const DEFAULT_MIN_DELAY_MS = Number(process.env.GEMINI_MIN_DELAY_MS ?? "650");
-const MAX_RETRIES = 5;
+const DEFAULT_EMBED_DELAY_MS = Number(process.env.GEMINI_MIN_DELAY_MS ?? "650");
+const DEFAULT_GENERATE_DELAY_MS = Number(process.env.GEMINI_GEN_DELAY_MS ?? "4200");
+const MAX_RETRIES = 6;
 
 let envLoaded = false;
 let clientInstance: GoogleGenAI | null = null;
@@ -103,6 +104,16 @@ function isRetryableError(err: unknown): boolean {
   return false;
 }
 
+function parseRetryDelayMs(err: unknown): number | null {
+  if (err instanceof Error) {
+    const m1 = err.message.match(/retry in\s+(\d+(?:\.\d+)?)s/i);
+    if (m1) return Math.ceil(Number(m1[1]) * 1000) + 1000;
+    const m2 = err.message.match(/"retryDelay"\s*:\s*"(\d+)s"/i);
+    if (m2) return Number(m2[1]) * 1000 + 1000;
+  }
+  return null;
+}
+
 async function callWithRateLimitAndRetry<T>(
   fn: () => Promise<T>,
   minDelayMs: number
@@ -121,7 +132,10 @@ async function callWithRateLimitAndRetry<T>(
       if (!isRetryableError(err) || attempt === MAX_RETRIES) {
         throw err;
       }
-      const backoffMs = Math.min(30000, 1000 * 2 ** attempt) + Math.floor(Math.random() * 400);
+      const serverDelay = parseRetryDelayMs(err);
+      const expBackoff =
+        Math.min(60000, 2000 * 2 ** attempt) + Math.floor(Math.random() * 500);
+      const backoffMs = serverDelay ? Math.max(serverDelay, expBackoff) : expBackoff;
       await sleep(backoffMs);
     }
   }
@@ -144,7 +158,7 @@ export async function embedText(
   const model = options.model ?? EMBEDDING_MODEL;
   const taskType = options.taskType ?? "RETRIEVAL_DOCUMENT";
   const outputDimensionality = options.outputDimensionality ?? 768;
-  const minDelayMs = options.minDelayMs ?? DEFAULT_MIN_DELAY_MS;
+  const minDelayMs = options.minDelayMs ?? DEFAULT_EMBED_DELAY_MS;
   const bypassCache = options.bypassCache ?? false;
 
   const key = cacheKey({
@@ -211,7 +225,7 @@ export async function generateTextWithUsage(
   options: GenerateOptions = {}
 ): Promise<GenerateResult> {
   const model = options.model ?? GENERATION_MODEL;
-  const minDelayMs = options.minDelayMs ?? DEFAULT_MIN_DELAY_MS;
+  const minDelayMs = options.minDelayMs ?? DEFAULT_GENERATE_DELAY_MS;
   const bypassCache = options.bypassCache ?? false;
 
   const key = cacheKey({

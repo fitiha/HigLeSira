@@ -32,7 +32,9 @@ export interface AppliedRuleSummary {
   outcome: string;
   article_refs: string[];
   plain_explanation: string;
-  verified: boolean;
+  source_quote: string;
+  verified_level: "unreviewed" | "auto_checked" | "human_verified";
+  auto_check?: "supported" | "partly_supported" | "unsupported" | "failed";
 }
 
 export interface PipelineResult {
@@ -44,6 +46,9 @@ export interface PipelineResult {
   chapters_display?: string[];
   rules_used?: AppliedRuleSummary[];
   has_unverified_rules?: boolean;
+  has_unreviewed_rules?: boolean;
+  has_auto_checked_only_rules?: boolean;
+  has_partly_supported_rules?: boolean;
   gate_result: ApplicabilityAssessment | null;
   verifier_report: VerifierReport;
   latency_ms: number;
@@ -62,10 +67,13 @@ interface RuleRecord {
   outcome: string;
   article_refs: string[];
   plain_explanation: string;
+  source_quote?: string;
   what_to_document?: string[];
   who_to_approach?: string[];
   steps_in_order?: string[];
-  verified: boolean;
+  verified_level?: "unreviewed" | "auto_checked" | "human_verified";
+  auto_check?: "supported" | "partly_supported" | "unsupported" | "failed";
+  enabled?: boolean;
 }
 
 function loadPrompt(name: string, promptsDir?: string): string {
@@ -155,11 +163,11 @@ function loadMatchingRulesText(
     fs.readFileSync(path.join(dir, "checklists.json"), "utf-8")
   ) as RuleRecord[];
 
-  const matchedTime = timeLimits.filter((r) =>
-    ruleMatchesProfile(r, profile, activeTopics)
+  const matchedTime = timeLimits.filter(
+    (r) => r.enabled !== false && ruleMatchesProfile(r, profile, activeTopics)
   );
-  const matchedCheck = checklists.filter((r) =>
-    ruleMatchesProfile(r, profile, activeTopics)
+  const matchedCheck = checklists.filter(
+    (r) => r.enabled !== false && ruleMatchesProfile(r, profile, activeTopics)
   );
 
   const ruleArticleSet = new Set<number>();
@@ -174,28 +182,44 @@ function loadMatchingRulesText(
   const lines: string[] = [];
   for (const r of matchedTime) {
     collectRefs(r.article_refs);
+    const vLevel = r.verified_level ?? "unreviewed";
     rulesUsed.push({
       id: r.id,
       outcome: r.outcome,
       article_refs: r.article_refs,
       plain_explanation: r.plain_explanation,
-      verified: r.verified,
+      source_quote: r.source_quote ?? "",
+      verified_level: vLevel,
+      auto_check: r.auto_check,
     });
-    const tag = r.verified ? "[Verified]" : "[Unverified rule]";
+    const tag =
+      vLevel === "human_verified"
+        ? "[Human verified]"
+        : vLevel === "auto_checked"
+        ? "[Auto checked]"
+        : "[Unreviewed rule]";
     lines.push(
       `${tag} (${r.id}) ${r.article_refs.join(", ")}: ${r.outcome} — ${r.plain_explanation}`
     );
   }
   for (const r of matchedCheck) {
     collectRefs(r.article_refs);
+    const vLevel = r.verified_level ?? "unreviewed";
     rulesUsed.push({
       id: r.id,
       outcome: r.outcome,
       article_refs: r.article_refs,
       plain_explanation: r.plain_explanation,
-      verified: r.verified,
+      source_quote: r.source_quote ?? "",
+      verified_level: vLevel,
+      auto_check: r.auto_check,
     });
-    const tag = r.verified ? "[Verified]" : "[Unverified rule]";
+    const tag =
+      vLevel === "human_verified"
+        ? "[Human verified]"
+        : vLevel === "auto_checked"
+        ? "[Auto checked]"
+        : "[Unreviewed rule]";
     lines.push(`${tag} (${r.id}) ${r.article_refs.join(", ")}: ${r.plain_explanation}`);
     if (r.what_to_document?.length) {
       lines.push(`  Document: ${r.what_to_document.join(" | ")}`);
@@ -406,7 +430,10 @@ export async function runPipeline(
     allowed_articles: allowedArticles,
     chapters_display: scoped.chapters_display,
     rules_used: rulesUsed,
-    has_unverified_rules: rulesUsed.some((r) => !r.verified),
+    has_unverified_rules: rulesUsed.some((r) => r.verified_level !== "human_verified"),
+    has_unreviewed_rules: rulesUsed.some((r) => r.verified_level === "unreviewed"),
+    has_auto_checked_only_rules: rulesUsed.some((r) => r.verified_level === "auto_checked"),
+    has_partly_supported_rules: rulesUsed.some((r) => r.auto_check === "partly_supported"),
     gate_result: gate,
     verifier_report: updatedReport,
     latency_ms: Date.now() - start,

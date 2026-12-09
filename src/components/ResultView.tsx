@@ -21,6 +21,91 @@ function formatChipLabel(article: number, sub?: string): string {
   return `Art. ${article}(${cleanSub})`;
 }
 
+function computeDeadlineFromQuote(
+  eventDateStr: string,
+  sourceQuote: string
+): { dateStr: string; formula: string } | null {
+  const base = new Date(`${eventDateStr}T00:00:00`);
+  if (Number.isNaN(base.getTime())) return null;
+
+  const q = sourceQuote.toLowerCase();
+  const wordNums: Record<string, number> = {
+    one: 1,
+    two: 2,
+    three: 3,
+    six: 6,
+    seven: 7,
+    fifteen: 15,
+    thirty: 30,
+    sixty: 60,
+    ninety: 90,
+  };
+
+  // Match explicit day counts (calendar/consecutive or working days)
+  const dayMatch = q.match(
+    /\b(\d+|one|two|three|six|seven|fifteen|thirty|sixty|ninety)\s+(?:consecutive\s+|working\s+)?days?\b/
+  );
+  if (dayMatch) {
+    const rawN = dayMatch[1];
+    const n = /^\d+$/.test(rawN) ? Number(rawN) : wordNums[rawN];
+    if (n) {
+      const isWorking = dayMatch[0].includes("working");
+      const target = new Date(base);
+      if (isWorking) {
+        let added = 0;
+        while (added < n) {
+          target.setDate(target.getDate() + 1);
+          const dow = target.getDay();
+          if (dow !== 0) added += 1; // Sun off; working days approximation
+        }
+        return {
+          dateStr: target.toISOString().slice(0, 10),
+          formula: `+ ${n} working days (approx., excluding Sundays)`,
+        };
+      }
+      target.setDate(target.getDate() + n);
+      return {
+        dateStr: target.toISOString().slice(0, 10),
+        formula: `+ ${n} days`,
+      };
+    }
+  }
+
+  // Match explicit month counts
+  const monthMatch = q.match(
+    /\b(\d+|one|two|three|six)\s+months?\b/
+  );
+  if (monthMatch) {
+    const rawN = monthMatch[1];
+    const n = /^\d+$/.test(rawN) ? Number(rawN) : wordNums[rawN];
+    if (n) {
+      const target = new Date(base);
+      target.setMonth(target.getMonth() + n);
+      return {
+        dateStr: target.toISOString().slice(0, 10),
+        formula: `+ ${n} month(s)`,
+      };
+    }
+  }
+
+  // Match explicit year counts
+  const yearMatch = q.match(/\b(\d+|one)\s+year\b/);
+  if (yearMatch) {
+    const rawN = yearMatch[1];
+    const n = /^\d+$/.test(rawN) ? Number(rawN) : wordNums[rawN];
+    if (n) {
+      const target = new Date(base);
+      target.setFullYear(target.getFullYear() + n);
+      return {
+        dateStr: target.toISOString().slice(0, 10),
+        formula: `+ ${n} year`,
+      };
+    }
+  }
+
+  return null;
+}
+
 export function ResultView({
   result,
   role,
@@ -32,7 +117,14 @@ export function ResultView({
   const [reportOpen, setReportOpen] = useState(false);
   const [reportIssue, setReportIssue] = useState("Incorrect citation");
   const [copied, setCopied] = useState(false);
-  const { answer, verifier_report, has_unverified_rules, rules_used } = result;
+  const {
+    answer,
+    verifier_report,
+    has_unreviewed_rules,
+    has_auto_checked_only_rules,
+    has_partly_supported_rules,
+    rules_used,
+  } = result;
   const isApplicable = answer.applies === "yes";
 
   const copyProblemReport = async () => {
@@ -151,14 +243,33 @@ export function ResultView({
             </div>
           </div>
 
-          {has_unverified_rules && (
+          {has_unreviewed_rules && (
+            <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-950 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-200">
+              <span className="font-semibold">
+                Contains unreviewed rules:
+              </span>{" "}
+              Some rules used in this response have not yet been checked or
+              reviewed. Verify directly against the cited articles.
+            </div>
+          )}
+
+          {!has_unreviewed_rules && has_auto_checked_only_rules && (
             <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
               <span className="font-semibold">
-                Contains rules not yet reviewed:
+                Checked automatically, not yet reviewed by a person:
               </span>{" "}
-              Some time-limit or checklist rules used in this response are still
-              marked <code className="font-mono">verified: false</code> and are
-              awaiting manual review against the proclamation.
+              The matching time-limit or checklist rules were checked
+              automatically against the law text and are awaiting human review.
+            </div>
+          )}
+
+          {has_partly_supported_rules && (
+            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+              <span className="font-semibold">
+                Partly supported rule included:
+              </span>{" "}
+              At least one matched rule was flagged as partly supported during
+              automated verification; check the cited article text directly.
             </div>
           )}
 
@@ -325,24 +436,39 @@ export function ResultView({
                 ) : (
                   (rules_used ?? [])
                     .filter((r) => r.id.startsWith("tl_"))
-                    .map((r) => (
-                      <div
-                        key={r.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
-                      >
-                        <div>
-                          <span className="font-semibold">{r.outcome}</span>{" "}
-                          <span className="text-[var(--muted)]">
-                            — {r.article_refs.join(", ")}
+                    .map((r) => {
+                      const canCompute =
+                        r.verified_level === "auto_checked" ||
+                        r.verified_level === "human_verified";
+                      const computed = canCompute
+                        ? computeDeadlineFromQuote(eventDate, r.source_quote)
+                        : null;
+                      return (
+                        <div
+                          key={r.id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
+                        >
+                          <div>
+                            <span className="font-semibold">{r.outcome}</span>{" "}
+                            <span className="text-[var(--muted)]">
+                              — {r.article_refs.join(", ")}
+                            </span>
+                            {computed && (
+                              <span className="ml-2 font-mono text-[var(--accent)]">
+                                ({computed.formula} → {computed.dateStr})
+                              </span>
+                            )}
+                          </div>
+                          <span className="font-medium text-amber-700 dark:text-amber-300">
+                            {computed
+                              ? r.verified_level === "human_verified"
+                                ? "Human verified"
+                                : "Auto-checked"
+                              : `See ${r.article_refs[0]}`}
                           </span>
                         </div>
-                        <span className="font-medium text-amber-700 dark:text-amber-300">
-                          {r.verified
-                            ? "Verified"
-                            : `Unverified — see ${r.article_refs[0]}`}
-                        </span>
-                      </div>
-                    ))
+                      );
+                    })
                 )}
               </div>
             )}

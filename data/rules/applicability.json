@@ -12,7 +12,10 @@
     ],
     "plain_explanation": "Proclamation No. 1156/2019 applies to employment relations based on a contract of employment between a worker and an employer.",
     "source_quote": "1/ Without prejudice to Sub-Article (2) of this\nArticle, this Proclamation shall be applicable\nto employment relations based on a contract\nof employment that exist between a worker\nand an employer including recruitment\nprocess.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation directly reflects the provisions of Article 3(1) of the Proclamation.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_managerial_employee",
@@ -26,7 +29,10 @@
     ],
     "plain_explanation": "The Proclamation does not apply where the employee is a managerial employee as defined in Article 2(10).",
     "source_quote": "c) where the employee is a managerial\nemployee ;\n\n10/ “Managerial employee” means an employee\nwho, by law or delegation of the employer, is\nvested with powers to lay down and execute\nmanagement policies, and depending on the\ntype of activities of the undertaking, with or\nwithout the aforementioned powers an\nemployee who is vested with the power to\nhire, transfer, suspend, layoff, dismiss or\nassign employees, and includes a legal\nservice head who recommend measures to\nbe taken by the employer regarding such\nmanagerial issues, using his independent\njudgment, in the interest of the employer.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "Article 3(2)(c) excludes managerial employees from the application of the Proclamation.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_household_private_service",
@@ -41,7 +47,10 @@
     ],
     "plain_explanation": "Contracts of personal service are excluded from this Proclamation under Article 3(2)(d), and Article 3(3)(c) states the Council of Ministers shall issue a Regulation for personal services. A separate regulation may exist; check with the labour office.",
     "source_quote": "d) contracts of personal service ;\n\nc) the Council of Ministers shall issue Regulation\ngoverning conditions of work applicable to personal\nservices\n\n16/ “emplyment of private service” means an\nemployment of a non profite careening,\ncleaning guardianship,gardening, driving and\nother related services for the employer and\nhis family consumption.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation accurately reflects Article 3(2)(d) and Article 3(3)(c) regarding contracts of personal service.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_public_security_judge",
@@ -54,7 +63,10 @@
     ],
     "plain_explanation": "The Proclamation does not apply to members of the Armed Force, Police Force, state administration employees, judges, prosecutors, and others governed by special laws.",
     "source_quote": "e) contracts relating to persons such as\nmembers of the Armed Force, members of\nthe Police Force, employees of state\nadministration, judges of courts of law,\nprosecutors and others whose employment\nrelationship is governed by special laws;",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation and outcome directly reflect the exceptions listed in Article 3(2)(e) of the Proclamation.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_independent_contractor",
@@ -67,7 +79,10 @@
     ],
     "plain_explanation": "The Proclamation does not apply to a person who performs an act for consideration at their own business or professional responsibility.",
     "source_quote": "f) Contracts relating to a person who performs\nan act, for consideration, at his own business\nor professional responsibility.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation accurately reflects the exclusion under Article 3(2)(f) of the Proclamation.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_trainee_education",
@@ -80,7 +95,10 @@
     ],
     "plain_explanation": "Contracts for educating or training other than an apprentice are excluded. Applicability depends on whether the arrangement is an apprenticeship.",
     "source_quote": "b) contracts for the purpose of educating\nor training other than apprentice;",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation accurately reflects Article 3(2)(b) which excludes contracts for educating or training other than apprentices.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_religious_charitable",
@@ -93,7 +111,10 @@
     ],
     "plain_explanation": "The Council of Ministers may, by Regulation, determine the inapplicability of the Proclamation to religious or charitable organizations. A separate regulation may exist; check with the labour office.",
     "source_quote": "b) the Council of Ministers may, by Regulation,\ndetermine the inapplicability of this Proclamation\nto employment relations established by religious\nor charitable organizations;",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation accurately reflects Article 3(3)(b) that the Council of Ministers may by Regulation determine inapplicability to religious or charitable organizations.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "app_diplomatic_international",
@@ -106,6 +127,9 @@
     ],
     "plain_explanation": "Employment relations between Ethiopian nationals and foreign diplomatic missions or international organizations are governed by this Proclamation unless a Council of Ministers regulation or international agreement provides otherwise. Check with the labour office.",
     "source_quote": "a) unless the Council of Ministers by regulation\ndecides, or an international agreement to\nwhich Ethiopia is a signatory provides\notherwise, employment relations between\nEthiopian nationals and foreign diplomatic\nmissions or international organizations\noperating with in the territory of Ethiopia shall\nbe governed by this Proclamation;",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation directly reflects the provisions of Article 3(3)(a) of the Proclamation.",
+    "verified_level": "auto_checked",
+    "enabled": true
   }
 ]

@@ -32,7 +32,10 @@
       "4. File a claim with the labour division court within 3 months for reinstatement (Article 163(2)) or 6 months for termination payments (Article 163(4))."
     ],
     "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\n2/ Any claim by a worker to be reinstated shall\nbe barred after three months from the date of\ntermination of the contract of employment.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "Every legal claim and article citation in the explanation is directly supported by the provided text.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "chk_employer_dismissed",
@@ -66,7 +69,10 @@
       "4. Pay wages and termination dues within 7 working days (Article 36)."
     ],
     "source_quote": "2/ Where an employer terminates a contract of\nemployment in accordance with this Article, he\nshall give written statement specifying the\nreasons for and the date of termination.\n\n3/ The right of an employer to terminate contract\nof employment in accordance with this\nArticle, shall lapse after thrity working days\nfrom the date the employer knew the\nexistence of a ground for the termination.\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "All legal claims and citations in the explanation are directly supported by the provided text.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "chk_worker_unpaid_wages",
@@ -99,7 +105,10 @@
       "3. File a claim within 6 months from the date the wage or overtime payment became due (Article 163(3))."
     ],
     "source_quote": "2/ To pay the worker wages and other benefits\nin accordance with this Proclamation or the\ncollective agreement;\n\n3/ Claim by a worker for payment of wage,\nover time or any other payment shall be\nbarred after six months from the date it\nbecomes due.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "The explanation accurately cites Article 163(3) regarding the six-month period of limitation for wage and overtime claims.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "chk_worker_resigning",
@@ -133,7 +142,10 @@
       "3. Request certificate of service (Article 12(8)) and final payment within 7 working days (Article 36)."
     ],
     "source_quote": "A worker's right to terminate his contract of\nemployment in accordance with Article 32 (1) of\nthis Proclamation shall expire after fifteen\nworking days from the date on which the act\noccurred or ceased to exist.\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "Every legal claim, procedure, and timeline in the explanation is directly supported by the cited articles of the Proclamation.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "chk_employer_resigning",
@@ -163,7 +175,10 @@
       "3. Issue free certificate of service (Article 12(8)) and pay within 7 working days (Article 36)."
     ],
     "source_quote": "2/ termination of employment by agreement\nshall be effective and binding on the\nworker only where it is made in writing.\n\n8/ Up on termination of a contract of\nemployment or whenever the worker so\nrequests, to provide the worker, free of\ncharge, with a certificate stating the type of\nwork he performed, the length of service\nand the wage she was earning;\n\nWhere a contract of employment is terminated,\nwages and other payments connected with the\ntermination due to the worker shall be paid\nwithin seven working days from the date of\ntermination; provided, however, that the time of\npayment may be extended where the worker\ndelays, because of his own fault, to return\nproperty or any sum of money which he received\nfrom or is due to the employer.",
-    "verified": false
+    "auto_check": "partly_supported",
+    "auto_check_reason": "The explanation cites Article 77(4) which is not present in the provided text.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "chk_worker_pregnancy_maternity",
@@ -195,7 +210,10 @@
       "3. If reassigned or dismissed due to pregnancy, seek assistance from Labour Inspection or the labour court (Articles 26(2)(d), 87, 138)."
     ],
     "source_quote": "1/ An employer shall grant leave to a pregnant\nworker with pay, for medical examination\nconnected with her pregnancy, provided,\nhowever, that she may be required to\npresent a medical certificate of her examination.\n\n3/ A pregnant worker shall be granted a period of\n30 consecutive days of leave with pay of\npre-natal leave and a period of 90 consecutive\ndays of leave post- natal.\n\nd) The worker’s Nation, Sex, Religion,\nPolitical outlook, Marital status, Race,\nColor, Family responsibility, Pregnancy\nDisablement or Social status.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "Every claim and article reference in the explanation is directly supported by the cited text.",
+    "verified_level": "auto_checked",
+    "enabled": true
   },
   {
     "id": "chk_worker_injury",
@@ -227,6 +245,9 @@
       "3. Obtain medical assessment and submit benefit claims under Part Seven, Chapter Three."
     ],
     "source_quote": "1/ For the purpose of this Proclamation,\n“occupational injury” means an employment\naccident or occupational disease.\n\nWhere a worker sustains employment injury,\nthe employer shall cover the following medical\nservice expenses:\n1/ General and specialized medical and surgical\ncare;\n2/ Hospital and pharmaceutical care;\n3/ Any necessary prosthetic or orthopedic\nappliances.",
-    "verified": false
+    "auto_check": "supported",
+    "auto_check_reason": "Every claim in the explanation directly aligns with the cited articles regarding medical care, injury records, and strict liability.",
+    "verified_level": "auto_checked",
+    "enabled": true
   }
 ]
