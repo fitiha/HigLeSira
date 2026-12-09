@@ -50,6 +50,7 @@ export function ProfilePanel({
     <div className="no-print space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
+          id="profile-panel-toggle"
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -76,6 +77,7 @@ export function ProfilePanel({
               {t("adapt_profile_title")}
             </h3>
             <button
+              id="profile-why-toggle"
               type="button"
               aria-expanded={whyOpen}
               onClick={() => setWhyOpen((v) => !v)}
@@ -107,6 +109,7 @@ export function ProfilePanel({
                 work_type ({sourceLabel(userModel.work_type.source)})
               </span>
               <select
+                id="profile-edit-work-type"
                 aria-label="Edit work type"
                 value={userModel.work_type.value}
                 onChange={(e) =>
@@ -205,6 +208,7 @@ export function ProfilePanel({
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
             <button
+              id="profile-rerun-btn"
               type="button"
               onClick={onRerunWithModel}
               className="min-h-[38px] rounded-lg bg-[var(--accent)] px-3.5 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"

@@ -49,15 +49,17 @@ export async function GET(request: Request) {
     const vectorIndex = new VectorIndex(chunks, embeddings);
 
     // Privacy: bypass disk cache for user query embeddings; never log query text.
-    const hits = await hybridSearch(expandedQuery, bm25, vectorIndex, 5, true);
+    const hyb = await hybridSearch(expandedQuery, bm25, vectorIndex, 5, 60, true);
 
-    const results = hits.map((h) => {
+    const results = hyb.hybridTop.map((h) => {
       const art = articleMap.get(h.article_number);
-      const rawText = art?.text ?? h.display_text;
+      const rawText = art?.text ?? h.chunk.display_text;
       return {
         article_number: h.article_number,
         title: h.title,
-        chapter_display: h.chapter ? formatChapterDisplay(h.chapter) : null,
+        chapter_display: h.chunk.chapter
+          ? formatChapterDisplay(h.chunk.chapter)
+          : null,
         snippet: rawText.slice(0, 220).replace(/\s+/g, " ").trim(),
         pages: getArticlePageNumbers(h.article_number),
       };

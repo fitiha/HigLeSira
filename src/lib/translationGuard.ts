@@ -1,5 +1,5 @@
-import { TRANSLATION_MODEL } from "./config";
-import { generateTextWithUsage } from "./gemini";
+import { TRANSLATION_MODEL } from "./config.ts";
+import { generateTextWithUsage } from "./gemini.ts";
 
 export interface TranslatableAnswerPayload {
   summary: string;

@@ -365,15 +365,15 @@ export function ResultView({
     answer.applies === "yes"
       ? "border-emerald-400 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100"
       : answer.applies === "unclear"
-      ? "border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100"
-      : "border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/50 dark:text-rose-100";
+        ? "border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100"
+        : "border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/50 dark:text-rose-100";
 
   const bannerTitle =
     answer.applies === "yes"
       ? t("banner_applies_yes")
       : answer.applies === "unclear"
-      ? t("banner_applies_unclear")
-      : t("banner_applies_no");
+        ? t("banner_applies_unclear")
+        : t("banner_applies_no");
 
   const otherRole: Role = role === "worker" ? "employer" : "worker";
   const otherRoleLabel =
@@ -556,11 +556,10 @@ export function ResultView({
                     type="button"
                     lang="en"
                     onClick={() => setActivePointerArt(artNum)}
-                    className={`min-h-[36px] rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors ${
-                      activePointerArt === artNum
-                        ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                        : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]"
-                    }`}
+                    className={`min-h-[36px] rounded-md border px-3 py-1 font-mono text-xs font-semibold transition-colors ${activePointerArt === artNum
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]"
+                      }`}
                   >
                     Art. {artNum}
                   </button>
@@ -684,7 +683,10 @@ export function ResultView({
 
           {/* Implicit session adaptation notices (with Undo) */}
           {repeatedChapter && chapterSuggestions.length > 0 && (
-            <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/8 px-3.5 py-2 text-xs">
+            <div
+              id="adapt-chapter-suggestion"
+              className="no-print flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/8 px-3.5 py-2 text-xs"
+            >
               <div>
                 <span className="font-semibold">
                   {t("adapt_chapter_suggestion", {
@@ -759,383 +761,382 @@ export function ResultView({
                       count: answer.key_points.length,
                     })}
                   >
-              <p className="mb-3 text-xs text-[var(--muted)]">
-                {t("law_text_english_note")}
-              </p>
-              <ul className="space-y-3">
-                {answer.key_points.map((kp, i) => {
-                  const claimField = getFieldText(
-                    `kp_${i}`,
-                    kp.claim,
-                    amTranslation?.translated.key_points_claims[i]
-                  );
-                  return (
-                    <li key={i} className="space-y-1.5 border-b border-[var(--border)]/60 pb-3 last:border-b-0 last:pb-0">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <p
-                          lang={claimField.fieldLang}
-                          className="text-sm font-medium text-[var(--foreground)]"
-                        >
-                          {claimField.text}
-                        </p>
-                        <button
-                          type="button"
-                          lang="en"
-                          onClick={() =>
-                            onOpenEvidence(kp.article, kp.sub_article)
-                          }
-                          className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
-                        >
-                          {formatChipLabel(kp.article, kp.sub_article)}
-                        </button>
-                      </div>
-                      <p
-                        lang="en"
-                        className="border-l-2 border-[var(--border)] pl-3 text-xs italic text-[var(--muted)]"
-                      >
-                        &ldquo;{kp.quote}&rdquo;
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Accordion>
+                    <p className="mb-3 text-xs text-[var(--muted)]">
+                      {t("law_text_english_note")}
+                    </p>
+                    <ul className="space-y-3">
+                      {answer.key_points.map((kp, i) => {
+                        const claimField = getFieldText(
+                          `kp_${i}`,
+                          kp.claim,
+                          amTranslation?.translated.key_points_claims[i]
+                        );
+                        return (
+                          <li key={i} className="space-y-1.5 border-b border-[var(--border)]/60 pb-3 last:border-b-0 last:pb-0">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <p
+                                lang={claimField.fieldLang}
+                                className="text-sm font-medium text-[var(--foreground)]"
+                              >
+                                {claimField.text}
+                              </p>
+                              <button
+                                type="button"
+                                lang="en"
+                                onClick={() =>
+                                  onOpenEvidence(kp.article, kp.sub_article)
+                                }
+                                className="shrink-0 rounded-md bg-[var(--accent)]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                              >
+                                {formatChipLabel(kp.article, kp.sub_article)}
+                              </button>
+                            </div>
+                            <p
+                              lang="en"
+                              className="border-l-2 border-[var(--border)] pl-3 text-xs italic text-[var(--muted)]"
+                            >
+                              &ldquo;{kp.quote}&rdquo;
+                            </p>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </Accordion>
                 );
               }
               if (accId === "acc-checklist") {
                 return (
-            <Accordion
-              key={accId}
-              id="acc-checklist"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_checklist_accordion", {
-                count: answer.checklist.length,
-              })}
-            >
-              <ul className="space-y-2 text-sm">
-                {answer.checklist.map((chk, idx) => {
-                  const chkField = getFieldText(
-                    `chk_${idx}`,
-                    chk.item,
-                    amTranslation?.translated.checklist_items[idx]
-                  );
-                  return (
-                    <li
-                      key={idx}
-                      className="rounded-lg bg-[var(--surface-muted)]/60 p-3 text-sm"
-                    >
-                      <span lang={chkField.fieldLang}>{chkField.text}</span>
-                      {chk.article ? (
-                        <button
-                          type="button"
-                          lang="en"
-                          onClick={() => onOpenEvidence(chk.article!)}
-                          className="ml-1.5 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
-                        >
-                          [Art. {chk.article}]
-                        </button>
-                      ) : (
-                        <span className="mt-1 block text-xs text-amber-700 dark:text-amber-300">
-                          {t("result_general_practice_badge")}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </Accordion>
+                  <Accordion
+                    key={accId}
+                    id="acc-checklist"
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_checklist_accordion", {
+                      count: answer.checklist.length,
+                    })}
+                  >
+                    <ul className="space-y-2 text-sm">
+                      {answer.checklist.map((chk, idx) => {
+                        const chkField = getFieldText(
+                          `chk_${idx}`,
+                          chk.item,
+                          amTranslation?.translated.checklist_items[idx]
+                        );
+                        return (
+                          <li
+                            key={idx}
+                            className="rounded-lg bg-[var(--surface-muted)]/60 p-3 text-sm"
+                          >
+                            <span lang={chkField.fieldLang}>{chkField.text}</span>
+                            {chk.article ? (
+                              <button
+                                type="button"
+                                lang="en"
+                                onClick={() => onOpenEvidence(chk.article!)}
+                                className="ml-1.5 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
+                              >
+                                [Art. {chk.article}]
+                              </button>
+                            ) : (
+                              <span className="mt-1 block text-xs text-amber-700 dark:text-amber-300">
+                                {t("result_general_practice_badge")}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </Accordion>
                 );
               }
               if (accId === "acc-deadlines") {
                 return (
-            <Accordion
-              key={accId}
-              id="acc-deadlines"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_deadlines_accordion", {
-                count: answer.deadlines.length,
-              })}
-            >
-              <div className="space-y-4">
-                <ul className="space-y-2 text-sm">
-                  {answer.deadlines.map((d, idx) => {
-                    const dlField = getFieldText(
-                      `dl_${idx}`,
-                      d.text,
-                      amTranslation?.translated.deadlines_texts[idx]
-                    );
-                    return (
-                      <li key={idx} className="rounded-lg bg-[var(--surface-muted)]/60 p-3">
-                        <span lang={dlField.fieldLang}>{dlField.text}</span>{" "}
-                        <button
-                          type="button"
-                          lang="en"
-                          onClick={() => onOpenEvidence(d.article)}
-                          className="font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
-                        >
-                          [Art. {d.article}]
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                <div className="border-t border-[var(--border)] pt-3 space-y-2">
-                  <label
-                    htmlFor="deadline-event-date"
-                    className="block text-xs font-semibold text-[var(--foreground)]"
+                  <Accordion
+                    key={accId}
+                    id="acc-deadlines"
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_deadlines_accordion", {
+                      count: answer.deadlines.length,
+                    })}
                   >
-                    {t("result_deadline_helper_heading")}
-                  </label>
-                  <p className="text-xs text-[var(--muted)]">
-                    {t("result_deadline_helper_desc")}
-                  </p>
-                  <input
-                    id="deadline-event-date"
-                    type="date"
-                    value={eventDate}
-                    onChange={(e) => setEventDate(e.target.value)}
-                    className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm"
-                  />
-                  {eventDate && (
-                    <div className="space-y-2 pt-2">
-                      {(rules_used ?? [])
-                        .filter((r) => r.id.startsWith("tl_"))
-                        .map((r) => {
-                          const canCompute =
-                            r.verified_level === "auto_checked" ||
-                            r.verified_level === "human_verified";
-                          const computed = canCompute
-                            ? computeDeadlineFromQuote(eventDate, r.source_quote)
-                            : null;
+                    <div className="space-y-4">
+                      <ul className="space-y-2 text-sm">
+                        {answer.deadlines.map((d, idx) => {
+                          const dlField = getFieldText(
+                            `dl_${idx}`,
+                            d.text,
+                            amTranslation?.translated.deadlines_texts[idx]
+                          );
                           return (
-                            <div
-                              key={r.id}
-                              lang="en"
-                              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
-                            >
-                              <span>
-                                <strong>{r.outcome}</strong> —{" "}
-                                {r.article_refs.join(", ")}
-                                {computed && (
-                                  <span className="ml-2 font-mono text-[var(--accent)]">
-                                    ({computed.formula} → {computed.dateStr})
-                                  </span>
-                                )}
-                              </span>
-                              <span className="text-amber-700 dark:text-amber-300">
-                                {computed ? "Checked" : `See ${r.article_refs[0]}`}
-                              </span>
-                            </div>
+                            <li key={idx} className="rounded-lg bg-[var(--surface-muted)]/60 p-3">
+                              <span lang={dlField.fieldLang}>{dlField.text}</span>{" "}
+                              <button
+                                type="button"
+                                lang="en"
+                                onClick={() => onOpenEvidence(d.article)}
+                                className="font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
+                              >
+                                [Art. {d.article}]
+                              </button>
+                            </li>
                           );
                         })}
+                      </ul>
+
+                      <div className="border-t border-[var(--border)] pt-3 space-y-2">
+                        <label
+                          htmlFor="deadline-event-date"
+                          className="block text-xs font-semibold text-[var(--foreground)]"
+                        >
+                          {t("result_deadline_helper_heading")}
+                        </label>
+                        <p className="text-xs text-[var(--muted)]">
+                          {t("result_deadline_helper_desc")}
+                        </p>
+                        <input
+                          id="deadline-event-date"
+                          type="date"
+                          value={eventDate}
+                          onChange={(e) => setEventDate(e.target.value)}
+                          className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm"
+                        />
+                        {eventDate && (
+                          <div className="space-y-2 pt-2">
+                            {(rules_used ?? [])
+                              .filter((r) => r.id.startsWith("tl_"))
+                              .map((r) => {
+                                const canCompute =
+                                  r.verified_level === "auto_checked" ||
+                                  r.verified_level === "human_verified";
+                                const computed = canCompute
+                                  ? computeDeadlineFromQuote(eventDate, r.source_quote)
+                                  : null;
+                                return (
+                                  <div
+                                    key={r.id}
+                                    lang="en"
+                                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs"
+                                  >
+                                    <span>
+                                      <strong>{r.outcome}</strong> —{" "}
+                                      {r.article_refs.join(", ")}
+                                      {computed && (
+                                        <span className="ml-2 font-mono text-[var(--accent)]">
+                                          ({computed.formula} → {computed.dateStr})
+                                        </span>
+                                      )}
+                                    </span>
+                                    <span className="text-amber-700 dark:text-amber-300">
+                                      {computed ? "Checked" : `See ${r.article_refs[0]}`}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  )}
-                </div>
-              </div>
-            </Accordion>
+                  </Accordion>
                 );
               }
               if (accId === "acc-who") {
                 return (
-            <Accordion
-              key={accId}
-              id="acc-who"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_who_accordion", {
-                count: answer.who_to_approach.length,
-              })}
-            >
-              <ul className="space-y-2 text-sm">
-                {answer.who_to_approach.map((w, idx) => {
-                  const whoField = getFieldText(
-                    `who_${idx}`,
-                    w,
-                    amTranslation?.translated.who_to_approach[idx]
-                  );
-                  return (
-                    <li
-                      key={idx}
-                      lang={whoField.fieldLang}
-                      className="rounded-lg bg-[var(--surface-muted)]/60 p-3"
-                    >
-                      {whoField.text}
-                    </li>
-                  );
-                })}
-              </ul>
-            </Accordion>
+                  <Accordion
+                    key={accId}
+                    id="acc-who"
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_who_accordion", {
+                      count: answer.who_to_approach.length,
+                    })}
+                  >
+                    <ul className="space-y-2 text-sm">
+                      {answer.who_to_approach.map((w, idx) => {
+                        const whoField = getFieldText(
+                          `who_${idx}`,
+                          w,
+                          amTranslation?.translated.who_to_approach[idx]
+                        );
+                        return (
+                          <li
+                            key={idx}
+                            lang={whoField.fieldLang}
+                            className="rounded-lg bg-[var(--surface-muted)]/60 p-3"
+                          >
+                            {whoField.text}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </Accordion>
                 );
               }
               if (accId === "acc-checked") {
                 return (
-            <Accordion
-              key={accId}
-              id="acc-checked"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_checked_accordion")}
-            >
-              <div className="space-y-2 text-xs text-[var(--muted)]">
-                <p className="font-medium text-[var(--foreground)]">
-                  {t("result_checked_summary", {
-                    passed: verifier_report.passed_citations,
-                    removed: verifier_report.removed_count,
-                    nonLegal: verifier_report.non_legal_items,
-                  })}
-                </p>
-                {warningMessages.map((msg, i) => (
-                  <p key={i}>{msg}</p>
-                ))}
-                <p lang="en">
-                  {t("result_model_info", {
-                    model:
-                      lang === "am"
-                        ? `${GENERATION_MODEL} + ${TRANSLATION_MODEL}`
-                        : GENERATION_MODEL,
-                  })}
-                </p>
-              </div>
-            </Accordion>
+                  <Accordion
+                    key={accId}
+                    id="acc-checked"
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_checked_accordion")}
+                  >
+                    <div className="space-y-2 text-xs text-[var(--muted)]">
+                      <p className="font-medium text-[var(--foreground)]">
+                        {t("result_checked_summary", {
+                          passed: verifier_report.passed_citations,
+                          removed: verifier_report.removed_count,
+                          nonLegal: verifier_report.non_legal_items,
+                        })}
+                      </p>
+                      {warningMessages.map((msg, i) => (
+                        <p key={i}>{msg}</p>
+                      ))}
+                      <p lang="en">
+                        {t("result_model_info", {
+                          model:
+                            lang === "am"
+                              ? `${GENERATION_MODEL} + ${TRANSLATION_MODEL}`
+                              : GENERATION_MODEL,
+                        })}
+                      </p>
+                    </div>
+                  </Accordion>
                 );
               }
               if (accId === "acc-role") {
                 return (
-            <Accordion
-              key={accId}
-              id="acc-role"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_role_accordion", { role: otherRoleLabel })}
-            >
-              <button
-                type="button"
-                disabled={switchingRole}
-                onClick={() => onSwitchRole(otherRole)}
-                className="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] hover:border-[var(--accent)] disabled:opacity-50"
-              >
-                {switchingRole
-                  ? t("result_switching_role", { role: otherRole })
-                  : otherRole === "employer"
-                  ? t("result_switch_to_employer")
-                  : t("result_switch_to_worker")}
-              </button>
-            </Accordion>
+                  <Accordion
+                    key={accId}
+                    id="acc-role"
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_role_accordion", { role: otherRoleLabel })}
+                  >
+                    <button
+                      type="button"
+                      disabled={switchingRole}
+                      onClick={() => onSwitchRole(otherRole)}
+                      className="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] hover:border-[var(--accent)] disabled:opacity-50"
+                    >
+                      {switchingRole
+                        ? t("result_switching_role", { role: otherRole })
+                        : otherRole === "employer"
+                          ? t("result_switch_to_employer")
+                          : t("result_switch_to_worker")}
+                    </button>
+                  </Accordion>
                 );
               }
               if (accId === "acc-find-more") {
                 return (
-            <Accordion
-              key={accId}
-              id="acc-find-more"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_find_more_accordion")}
-            >
-              <div className="space-y-4">
-                {relatedArticles.length > 0 && (
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-semibold text-[var(--foreground)]">
-                      {t("adapt_related_articles")}
-                    </h4>
-                    <ul lang="en" className="space-y-1.5">
-                      {relatedArticles.map((rel) => (
-                        <li key={rel.article_number}>
-                          <button
-                            type="button"
-                            onClick={() => onOpenEvidence(rel.article_number)}
-                            className="w-full rounded-lg bg-[var(--surface-muted)]/60 px-3 py-2 text-left text-xs hover:bg-[var(--accent)]/10"
-                          >
-                            <span className="font-mono font-semibold text-[var(--accent)]">
-                              Art. {rel.article_number}: {rel.title}
-                            </span>{" "}
-                            <span className="text-[var(--muted)]">
-                              ({rel.reason})
-                            </span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                <LookupBox
-                  onSelectArticle={(art) =>
-                    onOpenEvidence(art, undefined, "official")
-                  }
-                />
-                {showBeyondPointers && pointerArticles.length > 0 && (
-                  <div className="space-y-3">
-                    <p className="text-xs font-semibold">{t("beyond_title")}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {pointerArticles.map((artNum) => (
-                        <button
-                          key={artNum}
-                          type="button"
-                          lang="en"
-                          onClick={() => setActivePointerArt(artNum)}
-                          className={`min-h-[34px] rounded-md border px-3 py-1 font-mono text-xs font-semibold ${
-                            activePointerArt === artNum
-                              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                              : "border-[var(--border)] bg-[var(--surface-muted)]"
-                          }`}
-                        >
-                          Art. {artNum}
-                        </button>
-                      ))}
-                    </div>
-                    {activePointerArt !== null &&
-                      pointerLocations[activePointerArt] && (
-                        <PdfPageViewer
-                          articleNumber={activePointerArt}
-                          regions={pointerLocations[activePointerArt].regions}
-                          pages={pointerLocations[activePointerArt].pages}
-                          totalPages={
-                            pointerLocations[activePointerArt].totalPages
-                          }
-                        />
+                  <Accordion
+                    key={accId}
+                    id="acc-find-more"
+                    onToggleOpen={handleAccordionToggle}
+                    title={t("result_find_more_accordion")}
+                  >
+                    <div className="space-y-4">
+                      {relatedArticles.length > 0 && (
+                        <div className="space-y-2">
+                          <h4 className="text-xs font-semibold text-[var(--foreground)]">
+                            {t("adapt_related_articles")}
+                          </h4>
+                          <ul lang="en" className="space-y-1.5">
+                            {relatedArticles.map((rel) => (
+                              <li key={rel.article_number}>
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenEvidence(rel.article_number)}
+                                  className="w-full rounded-lg bg-[var(--surface-muted)]/60 px-3 py-2 text-left text-xs hover:bg-[var(--accent)]/10"
+                                >
+                                  <span className="font-mono font-semibold text-[var(--accent)]">
+                                    Art. {rel.article_number}: {rel.title}
+                                  </span>{" "}
+                                  <span className="text-[var(--muted)]">
+                                    ({rel.reason})
+                                  </span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       )}
-                  </div>
-                )}
-              </div>
-            </Accordion>
+                      <LookupBox
+                        onSelectArticle={(art) =>
+                          onOpenEvidence(art, undefined, "official")
+                        }
+                      />
+                      {showBeyondPointers && pointerArticles.length > 0 && (
+                        <div className="space-y-3">
+                          <p className="text-xs font-semibold">{t("beyond_title")}</p>
+                          <div className="flex flex-wrap gap-2">
+                            {pointerArticles.map((artNum) => (
+                              <button
+                                key={artNum}
+                                type="button"
+                                lang="en"
+                                onClick={() => setActivePointerArt(artNum)}
+                                className={`min-h-[34px] rounded-md border px-3 py-1 font-mono text-xs font-semibold ${activePointerArt === artNum
+                                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                                  : "border-[var(--border)] bg-[var(--surface-muted)]"
+                                  }`}
+                              >
+                                Art. {artNum}
+                              </button>
+                            ))}
+                          </div>
+                          {activePointerArt !== null &&
+                            pointerLocations[activePointerArt] && (
+                              <PdfPageViewer
+                                articleNumber={activePointerArt}
+                                regions={pointerLocations[activePointerArt].regions}
+                                pages={pointerLocations[activePointerArt].pages}
+                                totalPages={
+                                  pointerLocations[activePointerArt].totalPages
+                                }
+                              />
+                            )}
+                        </div>
+                      )}
+                    </div>
+                  </Accordion>
                 );
               }
               return (
-            <Accordion
-              key={accId}
-              id="acc-report"
-              onToggleOpen={handleAccordionToggle}
-              title={t("result_report_accordion")}
-            >
-              <div className="space-y-3 text-xs">
-                <p className="text-[var(--muted)]">{t("result_report_title")}</p>
-                <div className="flex flex-wrap items-center gap-2">
-                  <select
-                    aria-label={t("result_report_issue_label")}
-                    value={reportIssue}
-                    onChange={(e) => setReportIssue(e.target.value)}
-                    className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
-                  >
-                    <option value="Incorrect citation">
-                      {t("result_report_issue_citation")}
-                    </option>
-                    <option value="Missing article">
-                      {t("result_report_issue_missing")}
-                    </option>
-                    <option value="Wrong applicability">
-                      {t("result_report_issue_applicability")}
-                    </option>
-                    <option value="Other">
-                      {t("result_report_issue_other")}
-                    </option>
-                  </select>
-                  <button
-                    type="button"
-                    onClick={copyProblemReport}
-                    className="min-h-[40px] rounded-lg bg-[var(--accent)] px-3.5 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
-                  >
-                    {copied ? t("result_report_copied") : t("result_report_copy")}
-                  </button>
-                </div>
-              </div>
-            </Accordion>
+                <Accordion
+                  key={accId}
+                  id="acc-report"
+                  onToggleOpen={handleAccordionToggle}
+                  title={t("result_report_accordion")}
+                >
+                  <div className="space-y-3 text-xs">
+                    <p className="text-[var(--muted)]">{t("result_report_title")}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        aria-label={t("result_report_issue_label")}
+                        value={reportIssue}
+                        onChange={(e) => setReportIssue(e.target.value)}
+                        className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs"
+                      >
+                        <option value="Incorrect citation">
+                          {t("result_report_issue_citation")}
+                        </option>
+                        <option value="Missing article">
+                          {t("result_report_issue_missing")}
+                        </option>
+                        <option value="Wrong applicability">
+                          {t("result_report_issue_applicability")}
+                        </option>
+                        <option value="Other">
+                          {t("result_report_issue_other")}
+                        </option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={copyProblemReport}
+                        className="min-h-[40px] rounded-lg bg-[var(--accent)] px-3.5 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)]"
+                      >
+                        {copied ? t("result_report_copied") : t("result_report_copy")}
+                      </button>
+                    </div>
+                  </div>
+                </Accordion>
               );
             })}
           </div>
