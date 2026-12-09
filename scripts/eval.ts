@@ -40,6 +40,9 @@ interface ScenarioMetrics {
   article_hit: number;
   recall: number;
   precision: number;
+  cited_count: number;
+  gold_count: number;
+  has_fabricated: number;
   fabricated_citation_rate: number;
   unsupported_context_rate: number;
   outside_gold_rate: number;
@@ -56,8 +59,6 @@ const ARTICLES_PATH = path.resolve(process.cwd(), "data/processed/articles.json"
 const CHUNKS_PATH = path.resolve(process.cwd(), "data/processed/chunks.json");
 const EMBEDDINGS_PATH = path.resolve(process.cwd(), "data/processed/embeddings.json");
 const RESULTS_DIR = path.resolve(process.cwd(), "results");
-const PROMPTS_DIR = path.resolve(process.cwd(), "prompts");
-const RULES_DIR = path.resolve(process.cwd(), "data/rules");
 const PROMPT_HASHES_PATH = path.join(RESULTS_DIR, "prompt_hashes.json");
 
 function parseArgs(): {
@@ -184,6 +185,7 @@ function computeMetrics(
   const precision = cited.length > 0 ? hits.length / cited.length : 0;
 
   const totalCit = verifier.total_citations;
+  const has_fabricated = verifier.fabricated_citations > 0 ? 1 : 0;
   const fabricated_citation_rate =
     totalCit > 0 ? verifier.fabricated_citations / totalCit : 0;
   const unsupported_context_rate =
@@ -212,6 +214,9 @@ function computeMetrics(
     article_hit,
     recall,
     precision,
+    cited_count: cited.length,
+    gold_count: gold.size,
+    has_fabricated,
     fabricated_citation_rate,
     unsupported_context_rate,
     outside_gold_rate,
@@ -248,15 +253,24 @@ function bootstrapCI(values: number[], resamples = 1000): [number, number, numbe
   ];
 }
 
-function exactMcNemarPValue(v3Hits: number[], v2Hits: number[]): number {
-  let b = 0;
-  let c = 0;
-  for (let i = 0; i < v3Hits.length; i++) {
-    if (v3Hits[i] === 1 && v2Hits[i] === 0) b++;
-    if (v3Hits[i] === 0 && v2Hits[i] === 1) c++;
+function pairedBootstrapDiffCI(
+  aVals: number[],
+  bVals: number[],
+  resamples = 1000
+): [number, number, number] {
+  const diffs = aVals.map((a, i) => a - bVals[i]);
+  return bootstrapCI(diffs, resamples);
+}
+
+function exactMcNemar(aVals: number[], bVals: number[]): { b: number; c: number; p: number } {
+  let b = 0; // a=1, b=0
+  let c = 0; // a=0, b=1
+  for (let i = 0; i < aVals.length; i++) {
+    if (aVals[i] === 1 && bVals[i] === 0) b++;
+    if (aVals[i] === 0 && bVals[i] === 1) c++;
   }
   const n = b + c;
-  if (n === 0) return 1.0;
+  if (n === 0) return { b, c, p: 1.0 };
   const k = Math.min(b, c);
   let cdf = 0;
   let comb = 1;
@@ -264,7 +278,7 @@ function exactMcNemarPValue(v3Hits: number[], v2Hits: number[]): number {
     if (i > 0) comb = (comb * (n - i + 1)) / i;
     cdf += comb * Math.pow(0.5, n);
   }
-  return Math.min(1.0, 2 * cdf);
+  return { b, c, p: Math.min(1.0, 2 * cdf) };
 }
 
 function toCsv(headers: string[], rows: (string | number | null)[][]): string {
@@ -286,6 +300,32 @@ function isHumanVerifiedStatus(st: string): boolean {
   return st === "human_verified" || st === "verified";
 }
 
+function weightedRrfTop5(
+  bm25Ranked: { chunk: Chunk; rank: number }[],
+  vectorRanked: { chunk: Chunk; rank: number }[],
+  bm25Weight: number,
+  vecWeight: number,
+  k = 60
+): number[] {
+  const bmById = new Map(bm25Ranked.map((r) => [r.chunk.chunk_id, r]));
+  const vecById = new Map(vectorRanked.map((r) => [r.chunk.chunk_id, r]));
+  const fused: { art: number; score: number }[] = [];
+  for (const [id, bm] of bmById.entries()) {
+    const vec = vecById.get(id);
+    if (!vec) continue;
+    const score =
+      bm25Weight * (1 / (k + bm.rank)) + vecWeight * (1 / (k + vec.rank));
+    fused.push({ art: bm.chunk.article_number, score });
+  }
+  fused.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.art - b.art));
+  const top5: number[] = [];
+  for (const item of fused) {
+    if (!top5.includes(item.art)) top5.push(item.art);
+    if (top5.length >= 5) break;
+  }
+  return top5;
+}
+
 async function main(): Promise<void> {
   const { limit, estimateOnly, generateOnly, acceptChanges } = parseArgs();
   const allScenarios = JSON.parse(
@@ -305,9 +345,7 @@ async function main(): Promise<void> {
   const versions: PipelineVersion[] = ["v1", "v2", "v3"];
 
   if (generateOnly) {
-    if (!limit) {
-      recordFreezeHashes();
-    }
+    if (!limit) recordFreezeHashes();
     let successCount = 0;
     let failureCount = 0;
     let skippedCached = 0;
@@ -425,6 +463,9 @@ async function main(): Promise<void> {
         "article_hit",
         "recall",
         "precision",
+        "cited_count",
+        "gold_count",
+        "has_fabricated",
         "fabricated_citation_rate",
         "unsupported_context_rate",
         "outside_gold_rate",
@@ -444,6 +485,9 @@ async function main(): Promise<void> {
         r.article_hit,
         r.recall.toFixed(4),
         r.precision.toFixed(4),
+        r.cited_count,
+        r.gold_count,
+        r.has_fabricated,
         r.fabricated_citation_rate.toFixed(4),
         r.unsupported_context_rate.toFixed(4),
         r.outside_gold_rate.toFixed(4),
@@ -458,7 +502,6 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // Three label scopes: "all", "checked", "human_verified"
   const allVersions = ["v1", "v2", "v3_pre_verifier", "v3"];
   const labelScopes = ["all", "checked", "human_verified"] as const;
   const splits: ("dev" | "heldout" | "all")[] = ["dev", "heldout", "all"];
@@ -489,6 +532,8 @@ async function main(): Promise<void> {
         const dlVals = rows.map((r) => r.deadline_accuracy).filter((x): x is number => x !== null);
         const [dlM] = bootstrapCI(dlVals);
         const totalRemoved = rows.reduce((s, r) => s + r.removed_by_verifier, 0);
+        const avgCited = rows.reduce((s, r) => s + r.cited_count, 0) / rows.length;
+        const avgGold = rows.reduce((s, r) => s + r.gold_count, 0) / rows.length;
         const avgLat = rows.reduce((s, r) => s + r.latency_ms, 0) / rows.length;
         const avgTok = rows.reduce((s, r) => s + r.tokens, 0) / rows.length;
 
@@ -515,7 +560,9 @@ async function main(): Promise<void> {
           appM.toFixed(4),
           appLo.toFixed(4),
           appHi.toFixed(4),
-          dlVals.length > 0 ? dlM.toFixed(4) : "",
+          dlVals.length > 0 ? `${dlM.toFixed(4)} (n=${dlVals.length})` : `N/A (n=0)`,
+          avgCited.toFixed(2),
+          avgGold.toFixed(2),
           Math.round(avgLat),
           Math.round(avgTok),
         ]);
@@ -549,7 +596,9 @@ async function main(): Promise<void> {
         "applicability_mean",
         "applicability_ci_low",
         "applicability_ci_high",
-        "deadline_accuracy_mean",
+        "deadline_accuracy",
+        "avg_cited_articles",
+        "avg_gold_articles",
         "avg_latency_ms",
         "avg_tokens",
       ],
@@ -558,8 +607,8 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // By topic CSV
-  const topics = Array.from(new Set(perScenarioRows.map((r) => r.topic)));
+  // By topic CSV (includes recall)
+  const topics = Array.from(new Set(perScenarioRows.map((r) => r.topic))).sort();
   const byTopicRows: (string | number | null)[][] = [];
   for (const scope of labelScopes) {
     const scopeRows = filterByScope(perScenarioRows, scope);
@@ -568,26 +617,69 @@ async function main(): Promise<void> {
         const rows = scopeRows.filter((r) => r.topic === t && r.version === v);
         if (rows.length === 0) continue;
         const hit = rows.reduce((s, r) => s + r.article_hit, 0) / rows.length;
+        const rec = rows.reduce((s, r) => s + r.recall, 0) / rows.length;
         const app = rows.reduce((s, r) => s + r.applicability_accuracy, 0) / rows.length;
         const fab = rows.reduce((s, r) => s + r.fabricated_citation_rate, 0) / rows.length;
-        byTopicRows.push([scope, t, v, rows.length, hit.toFixed(4), app.toFixed(4), fab.toFixed(4)]);
+        byTopicRows.push([scope, t, v, rows.length, hit.toFixed(4), rec.toFixed(4), app.toFixed(4), fab.toFixed(4)]);
       }
     }
   }
   fs.writeFileSync(
     path.join(RESULTS_DIR, "by_topic.csv"),
     toCsv(
-      ["label_scope", "topic", "version", "n", "article_hit", "applicability_accuracy", "fabricated_citation_rate"],
+      ["label_scope", "topic", "version", "n", "article_hit", "recall", "applicability_accuracy", "fabricated_citation_rate"],
       byTopicRows
     ),
     "utf-8"
   );
 
-  const v3Hits = perScenarioRows.filter((r) => r.version === "v3").map((r) => r.article_hit);
-  const v2Hits = perScenarioRows.filter((r) => r.version === "v2").map((r) => r.article_hit);
-  const pVal = exactMcNemarPValue(v3Hits, v2Hits);
+  // Paired tests for "all" and "checked" scopes
+  const pairedTestLines: string[] = [];
+  for (const scope of ["all", "checked"] as const) {
+    const scopeRows = filterByScope(perScenarioRows, scope);
+    const byVer = (v: string) => scopeRows.filter((r) => r.version === v);
+    const rV1 = byVer("v1");
+    const rV2 = byVer("v2");
+    const rV3Pre = byVer("v3_pre_verifier");
+    const rV3 = byVer("v3");
+    const nSc = rV3.length;
 
-  // Retrieval-level ablation (no generation)
+    const mcHit32 = exactMcNemar(rV3.map((r) => r.article_hit), rV2.map((r) => r.article_hit));
+    const mcHit21 = exactMcNemar(rV2.map((r) => r.article_hit), rV1.map((r) => r.article_hit));
+    const mcApp32 = exactMcNemar(rV3.map((r) => r.applicability_accuracy), rV2.map((r) => r.applicability_accuracy));
+    const mcApp21 = exactMcNemar(rV2.map((r) => r.applicability_accuracy), rV1.map((r) => r.applicability_accuracy));
+    const mcFab3Pre2 = exactMcNemar(rV3Pre.map((r) => r.has_fabricated), rV2.map((r) => r.has_fabricated));
+    const mcFab32 = exactMcNemar(rV3.map((r) => r.has_fabricated), rV2.map((r) => r.has_fabricated));
+    const mcFab21 = exactMcNemar(rV2.map((r) => r.has_fabricated), rV1.map((r) => r.has_fabricated));
+
+    const [dHitM, dHitLo, dHitHi] = pairedBootstrapDiffCI(
+      rV3.map((r) => r.article_hit),
+      rV2.map((r) => r.article_hit)
+    );
+    const [dAppM, dAppLo, dAppHi] = pairedBootstrapDiffCI(
+      rV3.map((r) => r.applicability_accuracy),
+      rV2.map((r) => r.applicability_accuracy)
+    );
+
+    pairedTestLines.push(
+      `### Paired Tests (${scope} scope, n=${nSc})`,
+      "",
+      `| Comparison | Metric | Discordant (b / c) | Exact McNemar p |`,
+      `| :--- | :--- | :--- | ---: |`,
+      `| V3 vs V2 | article_hit | ${mcHit32.b} / ${mcHit32.c} | ${mcHit32.p.toFixed(4)} |`,
+      `| V2 vs V1 | article_hit | ${mcHit21.b} / ${mcHit21.c} | ${mcHit21.p.toFixed(4)} |`,
+      `| V3 vs V2 | applicability_accuracy | ${mcApp32.b} / ${mcApp32.c} | ${mcApp32.p.toFixed(4)} |`,
+      `| V2 vs V1 | applicability_accuracy | ${mcApp21.b} / ${mcApp21.c} | ${mcApp21.p.toFixed(4)} |`,
+      `| V3_pre_verifier vs V2 | has_fabricated_citation | ${mcFab3Pre2.b} / ${mcFab3Pre2.c} | ${mcFab3Pre2.p.toFixed(4)} |`,
+      `| V3 vs V2 | has_fabricated_citation | ${mcFab32.b} / ${mcFab32.c} | ${mcFab32.p.toFixed(4)} |`,
+      `| V2 vs V1 | has_fabricated_citation | ${mcFab21.b} / ${mcFab21.c} | ${mcFab21.p.toFixed(4)} |`,
+      "",
+      `- **Paired Bootstrap 95% CI (V3 minus V2, ${scope}):** \`article_hit\` diff = ${dHitM.toFixed(4)} (${dHitLo.toFixed(4)} to ${dHitHi.toFixed(4)}); \`applicability\` diff = ${dAppM.toFixed(4)} (${dAppLo.toFixed(4)} to ${dAppHi.toFixed(4)})`,
+      ""
+    );
+  }
+
+  // Retrieval-level ablation (frozen) + Exploratory retrieval-only ablation (cached embeddings)
   const chunks = JSON.parse(fs.readFileSync(CHUNKS_PATH, "utf-8")) as Chunk[];
   const embeddings = JSON.parse(fs.readFileSync(EMBEDDINGS_PATH, "utf-8")) as EmbeddingsFile;
   const globalBm25 = new BM25Index(chunks);
@@ -600,9 +692,29 @@ async function main(): Promise<void> {
     "scoped_hybrid_no_expand",
     "scoped_hybrid_with_expand",
   ] as const;
-
   const ablationStats: Record<string, { r5: number[]; h1: number[]; statuses: string[] }> = {};
   for (const m of ablationModes) ablationStats[m] = { r5: [], h1: [], statuses: [] };
+
+  const expModes = [
+    "global_rrf_1_1",
+    "global_rrf_0.5_1",
+    "global_rrf_0.25_1",
+    "scoped_vector_only",
+    "scoped_rrf_1_1",
+    "scoped_rrf_0.5_1",
+    "scoped_rrf_0.25_1",
+  ] as const;
+  const expStats: Record<string, { r5: number[]; h1: number[]; splits: string[] }> = {};
+  for (const m of expModes) expStats[m] = { r5: [], h1: [], splits: [] };
+
+  const dedupeTop5 = (arts: number[]) => {
+    const s: number[] = [];
+    for (const a of arts) {
+      if (!s.includes(a)) s.push(a);
+      if (s.length >= 5) break;
+    }
+    return s;
+  };
 
   for (const scn of scenarios) {
     const gold = new Set(scn.gold_articles);
@@ -636,15 +748,6 @@ async function main(): Promise<void> {
     const { expandedQuery } = expandQuery(scn.question);
     const scopedWithExp = await hybridSearch(expandedQuery, scopedBm25, scopedVec, 5, 60);
 
-    const dedupeTop5 = (arts: number[]) => {
-      const s: number[] = [];
-      for (const a of arts) {
-        if (!s.includes(a)) s.push(a);
-        if (s.length >= 5) break;
-      }
-      return s;
-    };
-
     const modeTop5: Record<string, number[]> = {
       bm25_only: dedupeTop5(bmRes.map((r) => r.chunk.article_number)),
       vector_only: dedupeTop5(vecRes.map((r) => r.chunk.article_number)),
@@ -652,13 +755,32 @@ async function main(): Promise<void> {
       scoped_hybrid_no_expand: scopedNoExp.hybridTop.map((r) => r.article_number),
       scoped_hybrid_with_expand: scopedWithExp.hybridTop.map((r) => r.article_number),
     };
-
     for (const m of ablationModes) {
       const top5 = modeTop5[m];
       const hits = top5.filter((a) => gold.has(a));
       ablationStats[m].r5.push(gold.size > 0 ? hits.length / gold.size : 1);
       ablationStats[m].h1.push(top5.length > 0 && gold.has(top5[0]) ? 1 : 0);
       ablationStats[m].statuses.push(scn.label_status ?? "draft");
+    }
+
+    // Exploratory weighted RRF & scoped vector-only (reusing cached embeddings)
+    const scopedBmExp = scopedBm25.search(expandedQuery);
+    const scopedVecExp = await scopedVec.search(expandedQuery);
+    const expTop5: Record<string, number[]> = {
+      global_rrf_1_1: weightedRrfTop5(bmRes, vecRes, 1, 1),
+      "global_rrf_0.5_1": weightedRrfTop5(bmRes, vecRes, 0.5, 1),
+      "global_rrf_0.25_1": weightedRrfTop5(bmRes, vecRes, 0.25, 1),
+      scoped_vector_only: dedupeTop5(scopedVecExp.map((r) => r.chunk.article_number)),
+      scoped_rrf_1_1: weightedRrfTop5(scopedBmExp, scopedVecExp, 1, 1),
+      "scoped_rrf_0.5_1": weightedRrfTop5(scopedBmExp, scopedVecExp, 0.5, 1),
+      "scoped_rrf_0.25_1": weightedRrfTop5(scopedBmExp, scopedVecExp, 0.25, 1),
+    };
+    for (const m of expModes) {
+      const top5 = expTop5[m];
+      const hits = top5.filter((a) => gold.has(a));
+      expStats[m].r5.push(gold.size > 0 ? hits.length / gold.size : 1);
+      expStats[m].h1.push(top5.length > 0 && gold.has(top5[0]) ? 1 : 0);
+      expStats[m].splits.push(scn.split ?? "dev");
     }
   }
 
@@ -685,12 +807,33 @@ async function main(): Promise<void> {
     "utf-8"
   );
 
-  // Generate results/REPORT_FACTS.md, results/tables.md, results/error_analysis.md
+  // Select best exploratory setting on dev only
+  const evalSplitStats = (m: string, targetSplit: "dev" | "heldout" | "all") => {
+    const idxs = expStats[m].splits
+      .map((sp, i) => (targetSplit === "all" || sp === targetSplit ? i : -1))
+      .filter((i) => i !== -1);
+    const r5 = idxs.reduce((a, i) => a + expStats[m].r5[i], 0) / Math.max(1, idxs.length);
+    const h1 = idxs.reduce((a, i) => a + expStats[m].h1[i], 0) / Math.max(1, idxs.length);
+    return { n: idxs.length, r5, h1 };
+  };
+  const bestDevExp = [...expModes].sort((a, b) => {
+    const sa = evalSplitStats(a, "dev");
+    const sb = evalSplitStats(b, "dev");
+    if (sb.r5 !== sa.r5) return sb.r5 - sa.r5;
+    return sb.h1 - sa.h1;
+  })[0];
+  const bestHeld = evalSplitStats(bestDevExp, "heldout");
+  const bestAll = evalSplitStats(bestDevExp, "all");
+  console.log(
+    `[Exploratory, post-hoc, not part of the frozen system] Best on dev: ${bestDevExp} | heldout (n=${bestHeld.n}): Recall@5=${bestHeld.r5.toFixed(4)}, Hit@1=${bestHeld.h1.toFixed(4)} | all (n=${bestAll.n}): Recall@5=${bestAll.r5.toFixed(4)}, Hit@1=${bestAll.h1.toFixed(4)}`
+  );
+
+  // Generate results/REPORT_FACTS.md
   const articlesCount = (JSON.parse(fs.readFileSync(ARTICLES_PATH, "utf-8")) as unknown[]).length;
   const ruleFiles = ["applicability.json", "time_limits.json", "checklists.json"];
   const ruleLevelCounts: Record<string, number> = { unreviewed: 0, auto_checked: 0, human_verified: 0 };
   for (const rf of ruleFiles) {
-    const arr = JSON.parse(fs.readFileSync(path.join(RULES_DIR, rf), "utf-8")) as { verified_level?: string }[];
+    const arr = JSON.parse(fs.readFileSync(path.join("data/rules", rf), "utf-8")) as { verified_level?: string }[];
     for (const r of arr) {
       const lv = r.verified_level ?? "unreviewed";
       ruleLevelCounts[lv] = (ruleLevelCounts[lv] ?? 0) + 1;
@@ -704,11 +847,16 @@ async function main(): Promise<void> {
 
   const labelCheckPath = path.resolve(process.cwd(), "data/eval/label_check.json");
   const labelCheckInfo = fs.existsSync(labelCheckPath)
-    ? (JSON.parse(fs.readFileSync(labelCheckPath, "utf-8")) as { method: string; model: string; counts: Record<string, number> })
-    : { method: "not run", model: GENERATION_MODEL, counts: {} };
+    ? (JSON.parse(fs.readFileSync(labelCheckPath, "utf-8")) as {
+        method: string;
+        model: string;
+        counts: Record<string, number>;
+        results: { id: string; comparison: string; consensus_articles: number[] }[];
+      })
+    : { method: "not run", model: GENERATION_MODEL, counts: {}, results: [] };
 
   const factsLines: string[] = [
-    "# LabourLens Evaluation Report Facts",
+    "# HigLeSira Evaluation Report Facts",
     "",
     `- **Generated at:** ${new Date().toISOString()}`,
     `- **Law corpus:** ${articlesCount} articles, ${chunks.length} chunks`,
@@ -716,36 +864,78 @@ async function main(): Promise<void> {
     `- **Independent label check:** method="${labelCheckInfo.method}", model=\`${labelCheckInfo.model}\`, counts=${JSON.stringify(labelCheckInfo.counts)}`,
     `- **Rules verification levels:** ${JSON.stringify(ruleLevelCounts)}`,
     `- **Scenario counts:** total=${scenarios.length}, dev=${scenarios.filter((s) => s.split === "dev").length}, heldout=${scenarios.filter((s) => s.split === "heldout").length}, by label_status=${JSON.stringify(labelStatusCounts)}`,
-    `- **Exact McNemar test (V3 vs V2 \`article_hit\`, n=${scenarios.length}):** p = ${pVal.toFixed(4)}`,
     "",
     "## Summary Metrics (all label scopes & splits)",
     "",
-    "| Label Scope | Split | Version | n | Article Hit (95% CI) | Recall (95% CI) | Precision (95% CI) | Fabricated (95% CI) | Unsupported Ctx | Outside Gold | Removed | Applicability (95% CI) | Avg Latency (ms) | Avg Tokens |",
-    "| :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: | ---: |",
+    "| Label Scope | Split | Version | n | Article Hit (95% CI) | Recall (95% CI) | Precision (95% CI) | Fabricated (95% CI) | Unsupported Ctx | Outside Gold | Removed | Applicability (95% CI) | Deadline Acc | Avg Cited | Avg Gold | Avg Latency (ms) | Avg Tokens |",
+    "| :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | ---: | ---: | ---: | ---: |",
   ];
   for (const r of summaryRows) {
     factsLines.push(
-      `| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} (${r[5]}–${r[6]}) | ${r[7]} (${r[8]}–${r[9]}) | ${r[10]} (${r[11]}–${r[12]}) | ${r[13]} (${r[14]}–${r[15]}) | ${r[16]} | ${r[17]} | ${r[18]} | ${r[19]} (${r[20]}–${r[21]}) | ${r[23]} | ${r[24]} |`
+      `| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} (${r[5]}–${r[6]}) | ${r[7]} (${r[8]}–${r[9]}) | ${r[10]} (${r[11]}–${r[12]}) | ${r[13]} (${r[14]}–${r[15]}) | ${r[16]} | ${r[17]} | ${r[18]} | ${r[19]} (${r[20]}–${r[21]}) | ${r[22]} | ${r[23]} | ${r[24]} | ${r[25]} | ${r[26]} |`
     );
   }
-  factsLines.push("", "## Retrieval Ablation (No Generation)", "", "| Label Scope | Method | n | Recall@5 | Hit@1 |", "| :--- | :--- | ---: | ---: | ---: |");
+
+  factsLines.push("", "## By-Topic Breakdown (V1, V2, V3)", "");
+  for (const scope of ["all", "checked"] as const) {
+    factsLines.push(
+      `### By-Topic (${scope} scope)`,
+      "",
+      "| Topic | Version | n | Article Hit | Recall | Applicability |",
+      "| :--- | :--- | ---: | ---: | ---: | ---: |"
+    );
+    for (const r of byTopicRows.filter((row) => row[0] === scope)) {
+      factsLines.push(`| ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} | ${r[5]} | ${r[6]} |`);
+    }
+    factsLines.push("");
+  }
+
+  factsLines.push("## Paired Statistical Tests", "", ...pairedTestLines);
+
+  factsLines.push(
+    "## Retrieval Ablation (Frozen System, No Generation)",
+    "",
+    "| Label Scope | Method | n | Recall@5 | Hit@1 |",
+    "| :--- | :--- | ---: | ---: | ---: |"
+  );
   for (const r of ablationRows) {
     factsLines.push(`| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]} |`);
   }
+
+  factsLines.push(
+    "",
+    "## Exploratory Retrieval-Only Ablation (exploratory, post-hoc, not part of the frozen system)",
+    "",
+    "Selected best setting on `dev` only (`Recall@5`, tie-break `Hit@1`), then evaluated once on `heldout` and `all`.",
+    "",
+    "| Setting | Dev n | Dev Recall@5 | Dev Hit@1 |",
+    "| :--- | ---: | ---: | ---: |"
+  );
+  for (const m of expModes) {
+    const s = evalSplitStats(m, "dev");
+    factsLines.push(`| ${m} | ${s.n} | ${s.r5.toFixed(4)} | ${s.h1.toFixed(4)} |`);
+  }
+  factsLines.push(
+    "",
+    `- **Best setting on dev (exploratory, post-hoc, not part of the frozen system):** \`${bestDevExp}\``,
+    `- **Heldout (n=${bestHeld.n}):** Recall@5 = ${bestHeld.r5.toFixed(4)}, Hit@1 = ${bestHeld.h1.toFixed(4)}`,
+    `- **All (n=${bestAll.n}):** Recall@5 = ${bestAll.r5.toFixed(4)}, Hit@1 = ${bestAll.h1.toFixed(4)}`
+  );
+
   fs.writeFileSync(path.join(RESULTS_DIR, "REPORT_FACTS.md"), factsLines.join("\n") + "\n", "utf-8");
 
-  // results/tables.md (clean Markdown tables ready to paste)
+  // results/tables.md
   const tablesLines = [
     "# Ready-to-Paste Evaluation Tables",
     "",
     "## Table 1: Main Metrics (All Labelled Scenarios, Split = all)",
     "",
-    "| Version | n | Article Hit (95% CI) | Recall (95% CI) | Precision (95% CI) | Fabricated Rate (95% CI) | Applicability Acc | Removed |",
-    "| :--- | ---: | :--- | :--- | :--- | :--- | ---: | ---: |",
+    "| Version | n | Article Hit (95% CI) | Recall (95% CI) | Precision (95% CI) | Fabricated Rate (95% CI) | Applicability Acc | Deadline Acc | Removed |",
+    "| :--- | ---: | :--- | :--- | :--- | :--- | ---: | :--- | ---: |",
   ];
   for (const r of summaryRows.filter((row) => row[0] === "all" && row[1] === "all")) {
     tablesLines.push(
-      `| ${r[2]} | ${r[3]} | ${r[4]} (${r[5]}–${r[6]}) | ${r[7]} (${r[8]}–${r[9]}) | ${r[10]} (${r[11]}–${r[12]}) | ${r[13]} (${r[14]}–${r[15]}) | ${r[19]} | ${r[18]} |`
+      `| ${r[2]} | ${r[3]} | ${r[4]} (${r[5]}–${r[6]}) | ${r[7]} (${r[8]}–${r[9]}) | ${r[10]} (${r[11]}–${r[12]}) | ${r[13]} (${r[14]}–${r[15]}) | ${r[19]} | ${r[22]} | ${r[18]} |`
     );
   }
   tablesLines.push("", "## Table 2: Retrieval Ablation (All Labelled Scenarios)", "", "| Method | n | Recall@5 | Hit@1 |", "| :--- | ---: | ---: | ---: |");
@@ -754,51 +944,146 @@ async function main(): Promise<void> {
   }
   fs.writeFileSync(path.join(RESULTS_DIR, "tables.md"), tablesLines.join("\n") + "\n", "utf-8");
 
-  // results/error_analysis.md
-  const errLines = ["# Error Analysis", ""];
-  const scnById = new Map(scenarios.map((s) => [s.id, s]));
+  // results/error_analysis.md with computed cause categories + count table
+  const lcById = new Map(labelCheckInfo.results.map((x) => [x.id, x]));
+  type ErrorCat =
+    | "retrieval_miss"
+    | "verifier_removed"
+    | "wrong_gate"
+    | "label_disputed"
+    | "over_citation"
+    | "other"
+    | "none";
+
+  function classifyError(
+    scn: EvalScenario,
+    row: ScenarioMetrics,
+    raw: PipelineResult,
+    v: PipelineVersion
+  ): ErrorCat {
+    const gold = scn.gold_articles;
+    const cited = citedArticlesFromAnswer(raw.answer);
+    const citedSet = new Set(cited);
+
+    if (row.applicability_accuracy === 0) return "wrong_gate";
+
+    if (v === "v3" && raw.pre_verification_answer) {
+      const preCited = new Set(citedArticlesFromAnswer(raw.pre_verification_answer));
+      if (gold.some((g) => preCited.has(g) && !citedSet.has(g))) {
+        return "verifier_removed";
+      }
+    }
+
+    if (v !== "v1") {
+      const retSet = new Set(raw.retrieved_articles ?? []);
+      if (gold.some((g) => !retSet.has(g))) {
+        return "retrieval_miss";
+      }
+    }
+
+    const lc = lcById.get(scn.id);
+    if (
+      lc &&
+      (lc.comparison === "partial" || lc.comparison === "conflict") &&
+      lc.consensus_articles.some((ca) => citedSet.has(ca)) &&
+      row.recall < 1
+    ) {
+      return "label_disputed";
+    }
+
+    if (row.recall === 1 && row.precision < 1) return "over_citation";
+    if (row.recall === 1 && row.precision === 1 && row.applicability_accuracy === 1) return "none";
+    return "other";
+  }
+
+  const catOrder: Exclude<ErrorCat, "none">[] = [
+    "retrieval_miss",
+    "over_citation",
+    "wrong_gate",
+    "verifier_removed",
+    "label_disputed",
+    "other",
+  ];
+  const catCounts: Record<PipelineVersion, Record<string, number>> = {
+    v1: {},
+    v2: {},
+    v3: {},
+  };
   for (const v of ["v1", "v2", "v3"] as const) {
-    const vRows = perScenarioRows
-      .filter((r) => r.version === v)
-      .sort((a, b) => {
-        if (a.recall !== b.recall) return a.recall - b.recall;
-        return b.fabricated_citation_rate - a.fabricated_citation_rate;
-      })
-      .slice(0, 5);
-    errLines.push(`## Worst 5 Scenarios — ${v.toUpperCase()}`, "");
-    for (const row of vRows) {
-      const scn = scnById.get(row.id)!;
-      const raw = rawByKey.get(`${v}:${row.id}`)!;
-      const cited = citedArticlesFromAnswer(raw.answer);
-      const reasons = raw.verifier_report.details
-        .filter((d) => !d.passed)
-        .flatMap((d) => d.reasons);
-      errLines.push(`### ${row.id} (${row.topic}, ${row.split})`);
-      errLines.push(`- **Question:** ${scn.question}`);
-      errLines.push(`- **Gold articles:** [${scn.gold_articles.join(", ")}]`);
-      errLines.push(`- **Cited articles:** [${cited.join(", ")}]`);
-      errLines.push(`- **Recall:** ${row.recall.toFixed(2)} | **Fabricated rate:** ${row.fabricated_citation_rate.toFixed(2)}`);
-      errLines.push(`- **Verifier reasons:** ${reasons.length > 0 ? reasons.join("; ") : "None"}`);
-      errLines.push("");
+    for (const c of catOrder) catCounts[v][c] = 0;
+    for (const scn of scenarios) {
+      const row = perScenarioRows.find((r) => r.id === scn.id && r.version === v)!;
+      const raw = rawByKey.get(`${v}:${scn.id}`)!;
+      const cat = classifyError(scn, row, raw, v);
+      if (cat !== "none") catCounts[v][cat] += 1;
     }
   }
 
-  // Scenarios where V3 did worse than V2
-  errLines.push("## Scenarios Where V3 Scored Lower Recall Than V2", "");
-  const worseList: string[] = [];
+  const errLines = [
+    "# Error Analysis",
+    "",
+    "## Cause Category Counts by Version (all 46 scenarios)",
+    "",
+    "| Cause Category | V1 | V2 | V3 |",
+    "| :--- | ---: | ---: | ---: |",
+  ];
+  for (const c of catOrder) {
+    errLines.push(`| ${c} | ${catCounts.v1[c]} | ${catCounts.v2[c]} | ${catCounts.v3[c]} |`);
+  }
+  errLines.push("");
+
+  const scnById = new Map(scenarios.map((s) => [s.id, s]));
+
+  // 8 worst V3 scenarios (by recall, then precision)
+  const v3Worst8 = perScenarioRows
+    .filter((r) => r.version === "v3")
+    .sort((a, b) => {
+      if (a.recall !== b.recall) return a.recall - b.recall;
+      if (a.precision !== b.precision) return a.precision - b.precision;
+      return a.id.localeCompare(b.id);
+    })
+    .slice(0, 8);
+
+  errLines.push("## 8 Worst V3 Scenarios (by recall, then precision)", "");
+  for (const row of v3Worst8) {
+    const scn = scnById.get(row.id)!;
+    const raw = rawByKey.get(`v3:${row.id}`)!;
+    const cited = citedArticlesFromAnswer(raw.answer);
+    const cat = classifyError(scn, row, raw, "v3");
+    const reasons = raw.verifier_report.details
+      .filter((d) => !d.passed)
+      .flatMap((d) => d.reasons);
+    errLines.push(`### ${row.id} (${row.topic}, ${row.split}) — \`${cat}\``);
+    errLines.push(`- **Question:** ${scn.question}`);
+    errLines.push(`- **Gold articles:** [${scn.gold_articles.join(", ")}]`);
+    errLines.push(`- **Cited articles:** [${cited.join(", ")}]`);
+    errLines.push(`- **Recall:** ${row.recall.toFixed(2)} | **Precision:** ${row.precision.toFixed(2)} | **Category:** ${cat}`);
+    errLines.push(`- **Verifier reasons:** ${reasons.length > 0 ? reasons.join("; ") : "None"}`);
+    errLines.push("");
+  }
+
+  // Scenarios where V3 article_hit < V2 article_hit
+  errLines.push("## Scenarios Where V3 Article Hit < V2 Article Hit", "");
+  let hitLossCount = 0;
   for (const scn of scenarios) {
-    const r2 = perScenarioRows.find((r) => r.id === scn.id && r.version === "v2");
-    const r3 = perScenarioRows.find((r) => r.id === scn.id && r.version === "v3");
-    if (r2 && r3 && r3.recall < r2.recall) {
+    const r2 = perScenarioRows.find((r) => r.id === scn.id && r.version === "v2")!;
+    const r3 = perScenarioRows.find((r) => r.id === scn.id && r.version === "v3")!;
+    if (r3.article_hit < r2.article_hit) {
+      hitLossCount += 1;
       const raw3 = rawByKey.get(`v3:${scn.id}`)!;
-      worseList.push(
-        `- **${scn.id}** (${scn.topic}): V2 recall=${r2.recall.toFixed(2)}, V3 recall=${r3.recall.toFixed(2)} | Verifier removed=${raw3.verifier_report.removed_count}`
+      const cited3 = citedArticlesFromAnswer(raw3.answer);
+      const cat = classifyError(scn, r3, raw3, "v3");
+      const reasons = raw3.verifier_report.details
+        .filter((d) => !d.passed)
+        .flatMap((d) => d.reasons);
+      errLines.push(
+        `- **${scn.id}** (${scn.topic}, ${scn.split}) — \`${cat}\` | Gold: [${scn.gold_articles.join(", ")}] | V3 cited: [${cited3.join(", ")}] | Verifier reasons: ${reasons.length > 0 ? reasons.join("; ") : "None"}`
       );
     }
   }
-  errLines.push(worseList.length > 0 ? worseList.join("\n") : "None.");
-  fs.writeFileSync(path.join(RESULTS_DIR, "error_analysis.md"), errLines.join("\n") + "\n", "utf-8");
+  if (hitLossCount === 0) errLines.push("None.");
 
+  fs.writeFileSync(path.join(RESULTS_DIR, "error_analysis.md"), errLines.join("\n") + "\n", "utf-8");
   console.log("Wrote summary.csv, per_scenario.csv, by_topic.csv, ablation.csv, REPORT_FACTS.md, tables.md, error_analysis.md");
 }
 
