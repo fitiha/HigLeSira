@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleDetailClient } from "@/components/ArticleDetailClient";
 import type { Article } from "@/lib/chunks";
+import { getArticleLocations } from "@/lib/locations";
 import { formatChapterDisplay } from "@/lib/router";
 
 async function ArticleContent({
@@ -32,8 +33,15 @@ async function ArticleContent({
   const chapterDisplay = article.chapter
     ? formatChapterDisplay(article.chapter)
     : null;
+  const locations = getArticleLocations(num);
 
-  return <ArticleDetailClient article={article} chapterDisplay={chapterDisplay} />;
+  return (
+    <ArticleDetailClient
+      article={article}
+      chapterDisplay={chapterDisplay}
+      locations={locations}
+    />
+  );
 }
 
 export default function ArticleDetailPage({

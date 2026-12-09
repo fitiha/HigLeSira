@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PdfPageViewer } from "@/components/PdfPageViewer";
 import { useT } from "@/i18n/context";
+import type { PageDimension, PdfRegion } from "@/lib/locations";
 
 interface SubArticle {
   number: string;
@@ -17,11 +19,17 @@ interface ArticleDetail {
   chapter_display: string | null;
   text: string;
   sub_articles: SubArticle[];
+  locations?: {
+    regions: PdfRegion[];
+    pages: Record<string, PageDimension>;
+    totalPages: number;
+  };
 }
 
 interface EvidenceDrawerProps {
   articleNumber: number | null;
   highlightSubArticle?: string;
+  initialTab?: "text" | "official";
   onClose: () => void;
 }
 
@@ -34,14 +42,20 @@ function extractSubNum(ref?: string): string | null {
 export function EvidenceDrawer({
   articleNumber,
   highlightSubArticle,
+  initialTab = "text",
   onClose,
 }: EvidenceDrawerProps) {
   const { t } = useT();
+  const [tab, setTab] = useState<"text" | "official">(initialTab);
   const [fetched, setFetched] = useState<{
     num: number;
     article: ArticleDetail | null;
     error: string | null;
   } | null>(null);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [articleNumber, initialTab]);
 
   useEffect(() => {
     if (articleNumber === null) return;
@@ -136,42 +150,86 @@ export function EvidenceDrawer({
 
         {article && !loading && (
           <div className="mt-4 space-y-4">
+            {/* Tabs: English text | Show in the official law */}
             <div
-              lang="en"
-              className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--muted)] space-y-0.5"
+              role="tablist"
+              className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-0.5 text-xs"
             >
-              {article.part && <div>{article.part}</div>}
-              {article.chapter_display && <div>{article.chapter_display}</div>}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "text"}
+                onClick={() => setTab("text")}
+                className={`min-h-[34px] rounded-md px-3 py-1 font-semibold transition-colors ${
+                  tab === "text"
+                    ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
+                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                {t("evidence_tab_text")}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "official"}
+                onClick={() => setTab("official")}
+                className={`min-h-[34px] rounded-md px-3 py-1 font-semibold transition-colors ${
+                  tab === "official"
+                    ? "bg-[var(--surface)] text-[var(--foreground)] shadow-xs"
+                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                {t("evidence_tab_official")}
+              </button>
             </div>
 
-            {article.sub_articles.length > 0 ? (
-              <div lang="en" className="space-y-3">
-                {article.sub_articles.map((sub) => {
-                  const isHighlighted = targetSub === sub.number;
-                  return (
-                    <div
-                      key={sub.number}
-                      className={`rounded-lg border p-3.5 text-sm leading-relaxed whitespace-pre-wrap transition-colors ${
-                        isHighlighted
-                          ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--foreground)]"
-                          : "border-[var(--border)]/60 bg-transparent text-[var(--foreground)]"
-                      }`}
-                    >
-                      <span className="font-semibold text-[var(--accent)]">
-                        {sub.number}/{" "}
-                      </span>
-                      {sub.text}
-                    </div>
-                  );
-                })}
-              </div>
+            {tab === "official" && article.locations ? (
+              <PdfPageViewer
+                articleNumber={article.article_number}
+                regions={article.locations.regions}
+                pages={article.locations.pages}
+                totalPages={article.locations.totalPages}
+              />
             ) : (
-              <div
-                lang="en"
-                className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--foreground)]"
-              >
-                {article.text}
-              </div>
+              <>
+                <div
+                  lang="en"
+                  className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--muted)] space-y-0.5"
+                >
+                  {article.part && <div>{article.part}</div>}
+                  {article.chapter_display && <div>{article.chapter_display}</div>}
+                </div>
+
+                {article.sub_articles.length > 0 ? (
+                  <div lang="en" className="space-y-3">
+                    {article.sub_articles.map((sub) => {
+                      const isHighlighted = targetSub === sub.number;
+                      return (
+                        <div
+                          key={sub.number}
+                          className={`rounded-lg border p-3.5 text-sm leading-relaxed whitespace-pre-wrap transition-colors ${
+                            isHighlighted
+                              ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--foreground)]"
+                              : "border-[var(--border)]/60 bg-transparent text-[var(--foreground)]"
+                          }`}
+                        >
+                          <span className="font-semibold text-[var(--accent)]">
+                            {sub.number}/{" "}
+                          </span>
+                          {sub.text}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div
+                    lang="en"
+                    className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--foreground)]"
+                  >
+                    {article.text}
+                  </div>
+                )}
+              </>
             )}
 
             <div className="border-t border-[var(--border)] pt-3">

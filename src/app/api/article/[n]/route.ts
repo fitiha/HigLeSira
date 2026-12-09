@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import type { Article } from "@/lib/chunks";
+import { getArticleLocations } from "@/lib/locations";
 import { formatChapterDisplay } from "@/lib/router";
 
 export async function GET(
@@ -33,10 +34,13 @@ export async function GET(
     );
   }
 
+  const locations = getArticleLocations(articleNum);
+
   return NextResponse.json({
     ...article,
     chapter_display: article.chapter
       ? formatChapterDisplay(article.chapter)
       : null,
+    locations,
   });
 }
