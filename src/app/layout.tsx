@@ -17,16 +17,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const naelGoh = localFont({
+const amharicFont = localFont({
   src: [
     {
-      path: "../../public/fonts/Nael_Goh_Regular_8a16f3f517.ttf",
+      path: "../../public/fonts/Brqie_Regular_1592f9c7b4.ttf",
       weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Nael_Goh_Extra_Bold_de0f7b46b6.ttf",
-      weight: "800",
       style: "normal",
     },
   ],
@@ -45,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${naelGoh.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${amharicFont.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
