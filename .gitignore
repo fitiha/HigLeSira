@@ -51,3 +51,6 @@ data/cache/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated PDF page images
+/public/pdf-pages/

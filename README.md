@@ -33,7 +33,13 @@ A web application that helps workers and small employers in Ethiopia understand 
    GEMINI_API_KEY=your_api_key_here
    ```
 
-3. **Run the web app:**
+3. **Build PDF page images (for the official law viewer):**
+
+   ```bash
+   npm run build:pages
+   ```
+
+4. **Run the web app:**
 
    ```bash
    npm run dev

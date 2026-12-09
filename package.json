@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:pages": "pipeline/.venv/bin/python pipeline/render_pages.py"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",
