@@ -135,6 +135,79 @@ async function verifyBrowserI18n(): Promise<void> {
       "Law page should show Amharic note explaining law text is English"
     );
 
+    // Navigate to /guide in Amharic mode, enter Amharic question, confirm translation, and check English toggle
+    await cdp("Page.navigate", { url: `${BASE_URL}/guide` });
+    await sleep(1200);
+    await evalJs(`(() => {
+      const stepBtns = Array.from(document.querySelectorAll('button[aria-label*="5"]'));
+      stepBtns[4]?.click();
+    })()`);
+    await sleep(300);
+    await evalJs(`(() => {
+      const ta = document.querySelector('#question-input');
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+      setter.call(ta, 'አሠሪዬ ያለ ማስጠንቀቂያ ከ2 ዓመት በኋላ አሰናበተኝ።');
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('ተርጉምና አረጋግጥ'));
+      if (!btn) throw new Error('Translate & Review button not found');
+      btn.click();
+    })()`);
+
+    // Wait for confirmation textarea #translated-question-input
+    let translatedVal = "";
+    for (let i = 0; i < 30; i++) {
+      await sleep(500);
+      translatedVal = await evalJs<string>(
+        `document.querySelector('#translated-question-input')?.value ?? ''`
+      );
+      if (translatedVal) break;
+    }
+    assert.ok(
+      translatedVal.length > 5 && translatedVal.includes("2"),
+      `Confirmation box should show translated English question with '2', got: ${translatedVal}`
+    );
+
+    // Confirm & run
+    await evalJs(`(() => {
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('አረጋግጥና ህጉን ፈልግ'));
+      if (!btn) throw new Error('Confirm & Check Law button not found');
+      btn.click();
+    })()`);
+
+    // Wait for translated Amharic result toggle button
+    let hasToggle = false;
+    for (let i = 0; i < 60; i++) {
+      await sleep(1000);
+      hasToggle = await evalJs<boolean>(
+        `document.body.innerText.includes('የእንግሊዝኛውን ዋና ጽሁፍ አሳይ')`
+      );
+      if (hasToggle) break;
+    }
+    assert.ok(hasToggle, "Amharic result should show 'Show English original' toggle");
+
+    // Verify quotes/chips stayed English while UI has Amharic warning
+    const amResultText = await evalJs<string>(`document.body.innerText`);
+    assert.ok(
+      amResultText.includes(am.result_am_machine_warning),
+      "Result should show Amharic machine-translation warning"
+    );
+    assert.ok(
+      amResultText.includes("Art."),
+      "Article chips should stay in English form 'Art.'"
+    );
+
+    // Click toggle to swap to English original
+    await evalJs(`(() => {
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('የእንግሊዝኛውን ዋና ጽሁፍ አሳይ'));
+      btn?.click();
+    })()`);
+    await sleep(300);
+    const toggledText = await evalJs<string>(`document.body.innerText`);
+    assert.ok(
+      toggledText.includes(am.result_show_amharic_btn),
+      "Clicking toggle should switch button to 'Show Amharic translation'"
+    );
+
     ws.close();
   } finally {
     chrome.kill("SIGKILL");
