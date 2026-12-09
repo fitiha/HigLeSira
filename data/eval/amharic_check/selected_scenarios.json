@@ -1,0 +1,288 @@
+[
+  {
+    "id": "scn_01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "household_or_private_service",
+    "contract_type": "unsure",
+    "tenure": "3_to_12_months",
+    "situations": [
+      "other"
+    ],
+    "question": "Does Ethiopian labour law cover a housemaid?",
+    "gold_articles": [
+      2,
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "unclear",
+    "expected_deadline": "none",
+    "topic": "scope",
+    "notes": "Art 3(2)(d) excludes personal service; Art 3(3)(c) refers to Council of Ministers Regulation",
+    "label_status": "ai_checked",
+    "label_source": "drafted before evaluation"
+  },
+  {
+    "id": "s01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "managerial_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "I am a department head who can hire and fire staff. Do I get overtime pay under the labour law?",
+    "gold_articles": [
+      3,
+      2
+    ],
+    "gold_deadline_articles": [],
+    "applies": "no",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": "",
+    "label_status": "ai_checked",
+    "label_source": "drafted before evaluation"
+  },
+  {
+    "id": "t01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "I was dismissed three months ago. Is it too late to file a claim?",
+    "gold_articles": [
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "deadlines",
+    "notes": "",
+    "label_status": "needs_review",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "t02",
+    "split": "heldout",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "How long do I have to claim unpaid overtime?",
+    "gold_articles": [
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "deadlines",
+    "notes": "",
+    "label_status": "ai_checked",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "scn_02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "dismissed"
+    ],
+    "question": "My employer dismissed me without notice after 2 years. What are my rights and deadlines?",
+    "gold_articles": [
+      27,
+      35,
+      36,
+      163
+    ],
+    "gold_deadline_articles": [
+      36,
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "7 working days for final pay; 3 months for reinstatement; 6 months for termination pay",
+    "topic": "dismissed",
+    "notes": "Check Art 27 grounds and Art 36/163 deadlines",
+    "label_status": "needs_review",
+    "label_source": "drafted before evaluation"
+  },
+  {
+    "id": "w01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "unpaid_wages"
+    ],
+    "question": "My employer has not paid my salary for two months. What can I claim?",
+    "gold_articles": [
+      58,
+      163
+    ],
+    "gold_deadline_articles": [
+      163
+    ],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "unpaid_wages",
+    "notes": "",
+    "label_status": "needs_review",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "o01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "overtime"
+    ],
+    "question": "I work ten hours every day. What is the maximum working time allowed?",
+    "gold_articles": [
+      61
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "overtime",
+    "notes": "",
+    "label_status": "ai_checked",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "l01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "3_to_12_months",
+    "situations": [
+      "leave"
+    ],
+    "question": "I have worked for eight months. Can I take annual leave?",
+    "gold_articles": [
+      76,
+      77
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "leave",
+    "notes": "",
+    "label_status": "needs_review",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "r01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "resigning"
+    ],
+    "question": "I got a better job. How much notice must I give before resigning?",
+    "gold_articles": [
+      31,
+      34,
+      35
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "resigning",
+    "notes": "",
+    "label_status": "needs_review",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "scn_03",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "3_to_12_months",
+    "situations": [
+      "pregnancy_maternity"
+    ],
+    "question": "I am pregnant. How much maternity leave do I get and can I be fired for pregnancy?",
+    "gold_articles": [
+      26,
+      87,
+      88
+    ],
+    "gold_deadline_articles": [
+      88
+    ],
+    "applies": "yes",
+    "expected_deadline": "30 consecutive days pre-natal and 90 consecutive days post-natal leave",
+    "topic": "pregnancy_maternity",
+    "notes": "Art 26(2)(d) prohibits dismissal due to pregnancy",
+    "label_status": "needs_review",
+    "label_source": "drafted before evaluation"
+  },
+  {
+    "id": "i01",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "regular_employee",
+    "contract_type": "indefinite",
+    "tenure": "1_to_5_years",
+    "situations": [
+      "injury"
+    ],
+    "question": "I was injured at work and need treatment. Who pays the medical costs?",
+    "gold_articles": [
+      105
+    ],
+    "gold_deadline_articles": [],
+    "applies": "yes",
+    "expected_deadline": "",
+    "topic": "injury",
+    "notes": "",
+    "label_status": "needs_review",
+    "label_source": "assistant-drafted from article titles and general knowledge, pending human verification"
+  },
+  {
+    "id": "s02",
+    "split": "dev",
+    "role": "worker",
+    "work_type": "public_or_security_service_or_judge",
+    "contract_type": "indefinite",
+    "tenure": "over_5_years",
+    "situations": [
+      "other"
+    ],
+    "question": "I am a police officer. Can I use the labour proclamation to claim unpaid allowances?",
+    "gold_articles": [
+      3
+    ],
+    "gold_deadline_articles": [],
+    "applies": "no",
+    "expected_deadline": "",
+    "topic": "scope",
+    "notes": "",
+    "label_status": "needs_review",
+    "label_source": "drafted before evaluation"
+  }
+]
